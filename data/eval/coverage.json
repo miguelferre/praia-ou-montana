@@ -1,0 +1,1449 @@
+{
+ "archivo": "data/forecast-archive",
+ "dias": 179,
+ "destinosCatalogo": 1168,
+ "destinosEntran": 1133,
+ "destinosFuera": 35,
+ "destinosFueraSinEstacion": 35,
+ "playasEntran": 919,
+ "playasCatalogo": 954,
+ "rutasEntran": 214,
+ "rutasCatalogo": 214,
+ "estacionesEmparejadas": 98,
+ "estacionesEntran": 98,
+ "estacionesFuera": 0,
+ "porDia": [
+  {
+   "fecha": "2026-06-25",
+   "catalogo": 1168,
+   "conPrevision": 959,
+   "entran": 897,
+   "sinEstacion": 35,
+   "sinObservacion": 27
+  },
+  {
+   "fecha": "2026-06-26",
+   "catalogo": 1168,
+   "conPrevision": 959,
+   "entran": 897,
+   "sinEstacion": 35,
+   "sinObservacion": 27
+  },
+  {
+   "fecha": "2026-06-27",
+   "catalogo": 1168,
+   "conPrevision": 959,
+   "entran": 897,
+   "sinEstacion": 35,
+   "sinObservacion": 27
+  },
+  {
+   "fecha": "2026-06-28",
+   "catalogo": 1168,
+   "conPrevision": 959,
+   "entran": 897,
+   "sinEstacion": 35,
+   "sinObservacion": 27
+  },
+  {
+   "fecha": "2026-06-29",
+   "catalogo": 1168,
+   "conPrevision": 959,
+   "entran": 897,
+   "sinEstacion": 35,
+   "sinObservacion": 27
+  },
+  {
+   "fecha": "2026-06-30",
+   "catalogo": 1168,
+   "conPrevision": 959,
+   "entran": 897,
+   "sinEstacion": 35,
+   "sinObservacion": 27
+  },
+  {
+   "fecha": "2026-07-01",
+   "catalogo": 1168,
+   "conPrevision": 959,
+   "entran": 897,
+   "sinEstacion": 35,
+   "sinObservacion": 27
+  },
+  {
+   "fecha": "2026-07-02",
+   "catalogo": 1168,
+   "conPrevision": 1155,
+   "entran": 1092,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-07-03",
+   "catalogo": 1168,
+   "conPrevision": 1155,
+   "entran": 1092,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-07-04",
+   "catalogo": 1168,
+   "conPrevision": 1155,
+   "entran": 1092,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-07-05",
+   "catalogo": 1168,
+   "conPrevision": 1155,
+   "entran": 1073,
+   "sinEstacion": 35,
+   "sinObservacion": 47
+  },
+  {
+   "fecha": "2026-07-06",
+   "catalogo": 1168,
+   "conPrevision": 1155,
+   "entran": 1073,
+   "sinEstacion": 35,
+   "sinObservacion": 47
+  },
+  {
+   "fecha": "2026-07-07",
+   "catalogo": 1168,
+   "conPrevision": 1155,
+   "entran": 1092,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-07-08",
+   "catalogo": 1168,
+   "conPrevision": 1155,
+   "entran": 1092,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-07-09",
+   "catalogo": 1168,
+   "conPrevision": 1155,
+   "entran": 1092,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-07-10",
+   "catalogo": 1168,
+   "conPrevision": 1155,
+   "entran": 1092,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-07-11",
+   "catalogo": 1168,
+   "conPrevision": 1155,
+   "entran": 1092,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-07-12",
+   "catalogo": 1168,
+   "conPrevision": 1155,
+   "entran": 1092,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-07-13",
+   "catalogo": 1168,
+   "conPrevision": 1155,
+   "entran": 1092,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-07-14",
+   "catalogo": 1168,
+   "conPrevision": 1155,
+   "entran": 1092,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-07-15",
+   "catalogo": 1168,
+   "conPrevision": 1155,
+   "entran": 1092,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-07-16",
+   "catalogo": 1168,
+   "conPrevision": 1155,
+   "entran": 1092,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-07-17",
+   "catalogo": 1168,
+   "conPrevision": 1155,
+   "entran": 1092,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-07-18",
+   "catalogo": 1168,
+   "conPrevision": 1155,
+   "entran": 1092,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-07-19",
+   "catalogo": 1168,
+   "conPrevision": 1155,
+   "entran": 1092,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-07-20",
+   "catalogo": 1168,
+   "conPrevision": 1155,
+   "entran": 1092,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-07-21",
+   "catalogo": 1168,
+   "conPrevision": 1155,
+   "entran": 1092,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-07-22",
+   "catalogo": 1168,
+   "conPrevision": 1155,
+   "entran": 1092,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-07-23",
+   "catalogo": 1168,
+   "conPrevision": 1155,
+   "entran": 1092,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-07-24",
+   "catalogo": 1168,
+   "conPrevision": 1155,
+   "entran": 1092,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-07-25",
+   "catalogo": 1168,
+   "conPrevision": 1155,
+   "entran": 1092,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-07-26",
+   "catalogo": 1168,
+   "conPrevision": 1155,
+   "entran": 1092,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-07-27",
+   "catalogo": 1168,
+   "conPrevision": 1155,
+   "entran": 1092,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-07-28",
+   "catalogo": 1168,
+   "conPrevision": 1155,
+   "entran": 1092,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-07-29",
+   "catalogo": 1168,
+   "conPrevision": 1155,
+   "entran": 1092,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-07-30",
+   "catalogo": 1168,
+   "conPrevision": 1155,
+   "entran": 1092,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-07-31",
+   "catalogo": 1168,
+   "conPrevision": 1155,
+   "entran": 1092,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-08-01",
+   "catalogo": 1168,
+   "conPrevision": 1164,
+   "entran": 1101,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-08-02",
+   "catalogo": 1168,
+   "conPrevision": 1164,
+   "entran": 1101,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-08-03",
+   "catalogo": 1168,
+   "conPrevision": 1164,
+   "entran": 1101,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-08-04",
+   "catalogo": 1168,
+   "conPrevision": 1164,
+   "entran": 1101,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-08-05",
+   "catalogo": 1168,
+   "conPrevision": 1164,
+   "entran": 1101,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-08-06",
+   "catalogo": 1168,
+   "conPrevision": 1164,
+   "entran": 1101,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-08-07",
+   "catalogo": 1168,
+   "conPrevision": 1164,
+   "entran": 1101,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-08-08",
+   "catalogo": 1168,
+   "conPrevision": 1164,
+   "entran": 1101,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-08-09",
+   "catalogo": 1168,
+   "conPrevision": 1164,
+   "entran": 1101,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-08-10",
+   "catalogo": 1168,
+   "conPrevision": 1164,
+   "entran": 1101,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-08-11",
+   "catalogo": 1168,
+   "conPrevision": 1164,
+   "entran": 1101,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-08-12",
+   "catalogo": 1168,
+   "conPrevision": 1164,
+   "entran": 1101,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-08-13",
+   "catalogo": 1168,
+   "conPrevision": 1164,
+   "entran": 1101,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-08-14",
+   "catalogo": 1168,
+   "conPrevision": 1164,
+   "entran": 1101,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-08-15",
+   "catalogo": 1168,
+   "conPrevision": 1164,
+   "entran": 1101,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-08-16",
+   "catalogo": 1168,
+   "conPrevision": 1164,
+   "entran": 1101,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-08-17",
+   "catalogo": 1168,
+   "conPrevision": 1164,
+   "entran": 1101,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-08-18",
+   "catalogo": 1168,
+   "conPrevision": 1164,
+   "entran": 1101,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-08-19",
+   "catalogo": 1168,
+   "conPrevision": 1164,
+   "entran": 1101,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-08-20",
+   "catalogo": 1168,
+   "conPrevision": 1164,
+   "entran": 1101,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-08-21",
+   "catalogo": 1168,
+   "conPrevision": 1164,
+   "entran": 1101,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-08-22",
+   "catalogo": 1168,
+   "conPrevision": 1164,
+   "entran": 1101,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-08-23",
+   "catalogo": 1168,
+   "conPrevision": 1164,
+   "entran": 1101,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-08-24",
+   "catalogo": 1168,
+   "conPrevision": 1164,
+   "entran": 1101,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-08-25",
+   "catalogo": 1168,
+   "conPrevision": 1164,
+   "entran": 1101,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-08-26",
+   "catalogo": 1168,
+   "conPrevision": 1164,
+   "entran": 1101,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-08-27",
+   "catalogo": 1168,
+   "conPrevision": 1164,
+   "entran": 1101,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-08-28",
+   "catalogo": 1168,
+   "conPrevision": 1164,
+   "entran": 1101,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-08-29",
+   "catalogo": 1168,
+   "conPrevision": 1164,
+   "entran": 1101,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-08-30",
+   "catalogo": 1168,
+   "conPrevision": 1164,
+   "entran": 1101,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-08-31",
+   "catalogo": 1168,
+   "conPrevision": 1164,
+   "entran": 1101,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-09-01",
+   "catalogo": 1168,
+   "conPrevision": 1167,
+   "entran": 1104,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-09-02",
+   "catalogo": 1168,
+   "conPrevision": 1167,
+   "entran": 1104,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-09-03",
+   "catalogo": 1168,
+   "conPrevision": 1167,
+   "entran": 1104,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-09-04",
+   "catalogo": 1168,
+   "conPrevision": 1167,
+   "entran": 1104,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-09-05",
+   "catalogo": 1168,
+   "conPrevision": 1167,
+   "entran": 1104,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-09-06",
+   "catalogo": 1168,
+   "conPrevision": 1167,
+   "entran": 1104,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-09-07",
+   "catalogo": 1168,
+   "conPrevision": 1167,
+   "entran": 1104,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-09-08",
+   "catalogo": 1168,
+   "conPrevision": 1167,
+   "entran": 1104,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-09-09",
+   "catalogo": 1168,
+   "conPrevision": 1167,
+   "entran": 1104,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-09-10",
+   "catalogo": 1168,
+   "conPrevision": 1167,
+   "entran": 1104,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-09-11",
+   "catalogo": 1168,
+   "conPrevision": 1167,
+   "entran": 1104,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-09-12",
+   "catalogo": 1168,
+   "conPrevision": 1167,
+   "entran": 1104,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-09-13",
+   "catalogo": 1168,
+   "conPrevision": 1167,
+   "entran": 1104,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-09-14",
+   "catalogo": 1168,
+   "conPrevision": 1167,
+   "entran": 1104,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-09-15",
+   "catalogo": 1168,
+   "conPrevision": 1167,
+   "entran": 1104,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-09-16",
+   "catalogo": 1168,
+   "conPrevision": 1167,
+   "entran": 1104,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-09-17",
+   "catalogo": 1168,
+   "conPrevision": 1167,
+   "entran": 1104,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-09-18",
+   "catalogo": 1168,
+   "conPrevision": 1167,
+   "entran": 1104,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-09-19",
+   "catalogo": 1168,
+   "conPrevision": 1167,
+   "entran": 1104,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-09-20",
+   "catalogo": 1168,
+   "conPrevision": 1167,
+   "entran": 1104,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-09-21",
+   "catalogo": 1168,
+   "conPrevision": 1167,
+   "entran": 1104,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-09-22",
+   "catalogo": 1168,
+   "conPrevision": 1167,
+   "entran": 1104,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-09-23",
+   "catalogo": 1168,
+   "conPrevision": 1167,
+   "entran": 1104,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-09-24",
+   "catalogo": 1168,
+   "conPrevision": 1167,
+   "entran": 1104,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-09-25",
+   "catalogo": 1168,
+   "conPrevision": 1167,
+   "entran": 1104,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-09-26",
+   "catalogo": 1168,
+   "conPrevision": 1167,
+   "entran": 1104,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-09-27",
+   "catalogo": 1168,
+   "conPrevision": 1167,
+   "entran": 1104,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-09-28",
+   "catalogo": 1168,
+   "conPrevision": 1167,
+   "entran": 1104,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-09-29",
+   "catalogo": 1168,
+   "conPrevision": 1167,
+   "entran": 1104,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-09-30",
+   "catalogo": 1168,
+   "conPrevision": 1167,
+   "entran": 1104,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-10-01",
+   "catalogo": 1168,
+   "conPrevision": 1167,
+   "entran": 1104,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-10-02",
+   "catalogo": 1168,
+   "conPrevision": 1167,
+   "entran": 1104,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-10-03",
+   "catalogo": 1168,
+   "conPrevision": 1167,
+   "entran": 1104,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-10-04",
+   "catalogo": 1168,
+   "conPrevision": 1167,
+   "entran": 1104,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-10-05",
+   "catalogo": 1168,
+   "conPrevision": 1167,
+   "entran": 1104,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-10-06",
+   "catalogo": 1168,
+   "conPrevision": 1167,
+   "entran": 1104,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-10-07",
+   "catalogo": 1168,
+   "conPrevision": 1167,
+   "entran": 1104,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-10-08",
+   "catalogo": 1168,
+   "conPrevision": 1167,
+   "entran": 1104,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-10-09",
+   "catalogo": 1168,
+   "conPrevision": 1167,
+   "entran": 1104,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-10-10",
+   "catalogo": 1168,
+   "conPrevision": 1167,
+   "entran": 1104,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-10-11",
+   "catalogo": 1168,
+   "conPrevision": 1167,
+   "entran": 1104,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-10-12",
+   "catalogo": 1168,
+   "conPrevision": 1167,
+   "entran": 1104,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-10-13",
+   "catalogo": 1168,
+   "conPrevision": 1167,
+   "entran": 1104,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-10-14",
+   "catalogo": 1168,
+   "conPrevision": 1167,
+   "entran": 1104,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-10-15",
+   "catalogo": 1168,
+   "conPrevision": 1167,
+   "entran": 1104,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-10-16",
+   "catalogo": 1168,
+   "conPrevision": 1167,
+   "entran": 1104,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-10-17",
+   "catalogo": 1168,
+   "conPrevision": 1167,
+   "entran": 1104,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-10-18",
+   "catalogo": 1168,
+   "conPrevision": 1167,
+   "entran": 1104,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-10-19",
+   "catalogo": 1168,
+   "conPrevision": 1167,
+   "entran": 1104,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-10-20",
+   "catalogo": 1168,
+   "conPrevision": 1167,
+   "entran": 1104,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-10-21",
+   "catalogo": 1168,
+   "conPrevision": 1167,
+   "entran": 1104,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-10-22",
+   "catalogo": 1168,
+   "conPrevision": 1167,
+   "entran": 1104,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-10-23",
+   "catalogo": 1168,
+   "conPrevision": 1167,
+   "entran": 1104,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-10-24",
+   "catalogo": 1168,
+   "conPrevision": 1167,
+   "entran": 1104,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-10-25",
+   "catalogo": 1168,
+   "conPrevision": 1167,
+   "entran": 1104,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-10-26",
+   "catalogo": 1168,
+   "conPrevision": 1167,
+   "entran": 1104,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-10-27",
+   "catalogo": 1168,
+   "conPrevision": 1167,
+   "entran": 1104,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-10-28",
+   "catalogo": 1168,
+   "conPrevision": 1167,
+   "entran": 1104,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-10-29",
+   "catalogo": 1168,
+   "conPrevision": 1167,
+   "entran": 1104,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-10-30",
+   "catalogo": 1168,
+   "conPrevision": 1167,
+   "entran": 1104,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-10-31",
+   "catalogo": 1168,
+   "conPrevision": 1167,
+   "entran": 1104,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-11-01",
+   "catalogo": 1168,
+   "conPrevision": 1168,
+   "entran": 1105,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-11-02",
+   "catalogo": 1168,
+   "conPrevision": 1168,
+   "entran": 1105,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-11-03",
+   "catalogo": 1168,
+   "conPrevision": 1168,
+   "entran": 1105,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-11-04",
+   "catalogo": 1168,
+   "conPrevision": 1168,
+   "entran": 1105,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-11-05",
+   "catalogo": 1168,
+   "conPrevision": 1168,
+   "entran": 1105,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-11-06",
+   "catalogo": 1168,
+   "conPrevision": 1168,
+   "entran": 1105,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-11-07",
+   "catalogo": 1168,
+   "conPrevision": 1168,
+   "entran": 1105,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-11-08",
+   "catalogo": 1168,
+   "conPrevision": 1168,
+   "entran": 1105,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-11-09",
+   "catalogo": 1168,
+   "conPrevision": 1168,
+   "entran": 1105,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-11-10",
+   "catalogo": 1168,
+   "conPrevision": 1168,
+   "entran": 1105,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-11-11",
+   "catalogo": 1168,
+   "conPrevision": 1168,
+   "entran": 1105,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-11-12",
+   "catalogo": 1168,
+   "conPrevision": 1168,
+   "entran": 1105,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-11-13",
+   "catalogo": 1168,
+   "conPrevision": 1168,
+   "entran": 1105,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-11-14",
+   "catalogo": 1168,
+   "conPrevision": 1168,
+   "entran": 1105,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-11-15",
+   "catalogo": 1168,
+   "conPrevision": 1168,
+   "entran": 1105,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-11-16",
+   "catalogo": 1168,
+   "conPrevision": 1168,
+   "entran": 1105,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-11-17",
+   "catalogo": 1168,
+   "conPrevision": 1168,
+   "entran": 1105,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-11-19",
+   "catalogo": 1168,
+   "conPrevision": 1168,
+   "entran": 1105,
+   "sinEstacion": 35,
+   "sinObservacion": 28
+  },
+  {
+   "fecha": "2026-11-20",
+   "catalogo": 1168,
+   "conPrevision": 1168,
+   "entran": 1133,
+   "sinEstacion": 35,
+   "sinObservacion": 0
+  },
+  {
+   "fecha": "2026-11-21",
+   "catalogo": 1168,
+   "conPrevision": 1168,
+   "entran": 1133,
+   "sinEstacion": 35,
+   "sinObservacion": 0
+  },
+  {
+   "fecha": "2026-11-22",
+   "catalogo": 1168,
+   "conPrevision": 1168,
+   "entran": 1133,
+   "sinEstacion": 35,
+   "sinObservacion": 0
+  },
+  {
+   "fecha": "2026-11-23",
+   "catalogo": 1168,
+   "conPrevision": 1168,
+   "entran": 1133,
+   "sinEstacion": 35,
+   "sinObservacion": 0
+  },
+  {
+   "fecha": "2026-11-24",
+   "catalogo": 1168,
+   "conPrevision": 1168,
+   "entran": 1133,
+   "sinEstacion": 35,
+   "sinObservacion": 0
+  },
+  {
+   "fecha": "2026-11-25",
+   "catalogo": 1168,
+   "conPrevision": 1168,
+   "entran": 1133,
+   "sinEstacion": 35,
+   "sinObservacion": 0
+  },
+  {
+   "fecha": "2026-11-26",
+   "catalogo": 1168,
+   "conPrevision": 1168,
+   "entran": 1133,
+   "sinEstacion": 35,
+   "sinObservacion": 0
+  },
+  {
+   "fecha": "2026-11-27",
+   "catalogo": 1168,
+   "conPrevision": 1168,
+   "entran": 1133,
+   "sinEstacion": 35,
+   "sinObservacion": 0
+  },
+  {
+   "fecha": "2026-11-28",
+   "catalogo": 1168,
+   "conPrevision": 1168,
+   "entran": 1133,
+   "sinEstacion": 35,
+   "sinObservacion": 0
+  },
+  {
+   "fecha": "2026-11-29",
+   "catalogo": 1168,
+   "conPrevision": 1168,
+   "entran": 1133,
+   "sinEstacion": 35,
+   "sinObservacion": 0
+  },
+  {
+   "fecha": "2026-11-30",
+   "catalogo": 1168,
+   "conPrevision": 1168,
+   "entran": 1133,
+   "sinEstacion": 35,
+   "sinObservacion": 0
+  },
+  {
+   "fecha": "2026-12-03",
+   "catalogo": 1168,
+   "conPrevision": 1168,
+   "entran": 1133,
+   "sinEstacion": 35,
+   "sinObservacion": 0
+  },
+  {
+   "fecha": "2026-12-04",
+   "catalogo": 1168,
+   "conPrevision": 1168,
+   "entran": 1133,
+   "sinEstacion": 35,
+   "sinObservacion": 0
+  },
+  {
+   "fecha": "2026-12-05",
+   "catalogo": 1168,
+   "conPrevision": 1168,
+   "entran": 1133,
+   "sinEstacion": 35,
+   "sinObservacion": 0
+  },
+  {
+   "fecha": "2026-12-06",
+   "catalogo": 1168,
+   "conPrevision": 1168,
+   "entran": 1133,
+   "sinEstacion": 35,
+   "sinObservacion": 0
+  },
+  {
+   "fecha": "2026-12-07",
+   "catalogo": 1168,
+   "conPrevision": 1168,
+   "entran": 1133,
+   "sinEstacion": 35,
+   "sinObservacion": 0
+  },
+  {
+   "fecha": "2026-12-08",
+   "catalogo": 1168,
+   "conPrevision": 1168,
+   "entran": 1133,
+   "sinEstacion": 35,
+   "sinObservacion": 0
+  },
+  {
+   "fecha": "2026-12-09",
+   "catalogo": 1168,
+   "conPrevision": 1168,
+   "entran": 1133,
+   "sinEstacion": 35,
+   "sinObservacion": 0
+  },
+  {
+   "fecha": "2026-12-10",
+   "catalogo": 1168,
+   "conPrevision": 1168,
+   "entran": 1133,
+   "sinEstacion": 35,
+   "sinObservacion": 0
+  },
+  {
+   "fecha": "2026-12-11",
+   "catalogo": 1168,
+   "conPrevision": 1168,
+   "entran": 1133,
+   "sinEstacion": 35,
+   "sinObservacion": 0
+  },
+  {
+   "fecha": "2026-12-12",
+   "catalogo": 1168,
+   "conPrevision": 1168,
+   "entran": 1133,
+   "sinEstacion": 35,
+   "sinObservacion": 0
+  },
+  {
+   "fecha": "2026-12-13",
+   "catalogo": 1168,
+   "conPrevision": 1168,
+   "entran": 1133,
+   "sinEstacion": 35,
+   "sinObservacion": 0
+  },
+  {
+   "fecha": "2026-12-14",
+   "catalogo": 1168,
+   "conPrevision": 1168,
+   "entran": 1133,
+   "sinEstacion": 35,
+   "sinObservacion": 0
+  },
+  {
+   "fecha": "2026-12-16",
+   "catalogo": 1168,
+   "conPrevision": 1168,
+   "entran": 1131,
+   "sinEstacion": 35,
+   "sinObservacion": 2
+  },
+  {
+   "fecha": "2026-12-17",
+   "catalogo": 1168,
+   "conPrevision": 1168,
+   "entran": 1133,
+   "sinEstacion": 35,
+   "sinObservacion": 0
+  },
+  {
+   "fecha": "2026-12-18",
+   "catalogo": 1168,
+   "conPrevision": 1168,
+   "entran": 1133,
+   "sinEstacion": 35,
+   "sinObservacion": 0
+  },
+  {
+   "fecha": "2026-12-19",
+   "catalogo": 1168,
+   "conPrevision": 1168,
+   "entran": 1104,
+   "sinEstacion": 35,
+   "sinObservacion": 29
+  },
+  {
+   "fecha": "2026-12-20",
+   "catalogo": 1168,
+   "conPrevision": 1168,
+   "entran": 1133,
+   "sinEstacion": 35,
+   "sinObservacion": 0
+  },
+  {
+   "fecha": "2026-12-21",
+   "catalogo": 1168,
+   "conPrevision": 1168,
+   "entran": 1133,
+   "sinEstacion": 35,
+   "sinObservacion": 0
+  },
+  {
+   "fecha": "2026-12-22",
+   "catalogo": 1168,
+   "conPrevision": 1168,
+   "entran": 1132,
+   "sinEstacion": 35,
+   "sinObservacion": 1
+  },
+  {
+   "fecha": "2026-12-23",
+   "catalogo": 1168,
+   "conPrevision": 1168,
+   "entran": 1133,
+   "sinEstacion": 35,
+   "sinObservacion": 0
+  },
+  {
+   "fecha": "2026-12-24",
+   "catalogo": 1168,
+   "conPrevision": 1168,
+   "entran": 1104,
+   "sinEstacion": 35,
+   "sinObservacion": 29
+  }
+ ]
+}

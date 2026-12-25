@@ -1,0 +1,1649 @@
+{
+ "protocolo": "docs/EVAL.md",
+ "bootstrap": {
+  "bloque_dias": 7,
+  "remuestreos": 2000,
+  "semilla": 20261225
+ },
+ "casos_totales": 537,
+ "casos_validos": 537,
+ "casos_no_validos": {},
+ "no_validos": [],
+ "dias_con_fichero": 179,
+ "dias_sin_fichero": [
+  "2026-11-18",
+  "2026-12-01",
+  "2026-12-02",
+  "2026-12-15"
+ ],
+ "web_difiere_de_emitido": 1,
+ "dias_por_grupo_hora": {
+  "09-11 UTC": 69,
+  "<=08 UTC": 63,
+  ">=12 UTC": 47
+ },
+ "cobertura": {
+  "archivo": "data/forecast-archive",
+  "dias": 179,
+  "destinosCatalogo": 1168,
+  "destinosEntran": 1133,
+  "destinosFuera": 35,
+  "destinosFueraSinEstacion": 35,
+  "playasEntran": 919,
+  "playasCatalogo": 954,
+  "rutasEntran": 214,
+  "rutasCatalogo": 214,
+  "estacionesEmparejadas": 98,
+  "estacionesEntran": 98,
+  "estacionesFuera": 0
+ },
+ "grupos": {
+  "total": {
+   "casos": 537,
+   "dias": 179,
+   "comparables": 507,
+   "clases": {
+    "emitido": {
+     "playa": 64,
+     "montana": 270,
+     "ambas": 203
+    },
+    "referencia": {
+     "playa": 77,
+     "montana": 255,
+     "ambas": 205
+    },
+    "web": {
+     "playa": 64,
+     "montana": 269,
+     "ambas": 204
+    }
+   },
+   "matriz_emitido_x_referencia": {
+    "playa": {
+     "playa": 60,
+     "montana": 0,
+     "ambas": 4
+    },
+    "montana": {
+     "playa": 0,
+     "montana": 249,
+     "ambas": 21
+    },
+    "ambas": {
+     "playa": 17,
+     "montana": 6,
+     "ambas": 180
+    }
+   },
+   "motor_todos": {
+    "n": 537,
+    "estricto_n": 489,
+    "estricto": 91.1,
+    "util_n": 537,
+    "util": 100.0
+   },
+   "motor_comparables": {
+    "n": 507,
+    "estricto_n": 464,
+    "estricto": 91.5,
+    "util_n": 507,
+    "util": 100.0
+   },
+   "reglas": {
+    "ayer": {
+     "n": 507,
+     "estricto_n": 431,
+     "estricto": 85.0,
+     "util_n": 507,
+     "util": 100.0
+    },
+    "mes": {
+     "n": 507,
+     "estricto_n": 401,
+     "estricto": 79.1,
+     "util_n": 503,
+     "util": 99.2
+    },
+    "siempre": {
+     "n": 507,
+     "estricto_n": 246,
+     "estricto": 48.5,
+     "util_n": 437,
+     "util": 86.2
+    }
+   },
+   "diferencias": {
+    "ayer": {
+     "estricto": {
+      "dif": 6.5,
+      "ic95_sin_redondear": [
+       3.256704980842912,
+       10.256410256410257
+      ],
+      "ic95": [
+       3.3,
+       10.3
+      ],
+      "remuestreos": 2000
+     },
+     "util": {
+      "dif": 0.0,
+      "ic95_sin_redondear": [
+       0.0,
+       0.0
+      ],
+      "ic95": [
+       0.0,
+       0.0
+      ],
+      "remuestreos": 2000
+     }
+    },
+    "mes": {
+     "estricto": {
+      "dif": 12.4,
+      "ic95_sin_redondear": [
+       5.080973945704369,
+       21.525487012987007
+      ],
+      "ic95": [
+       5.1,
+       21.5
+      ],
+      "remuestreos": 2000
+     },
+     "util": {
+      "dif": 0.8,
+      "ic95_sin_redondear": [
+       0.0,
+       2.131782945736434
+      ],
+      "ic95": [
+       0.0,
+       2.1
+      ],
+      "remuestreos": 2000
+     }
+    },
+    "siempre": {
+     "estricto": {
+      "dif": 43.0,
+      "ic95_sin_redondear": [
+       29.3769995235178,
+       58.75730707684269
+      ],
+      "ic95": [
+       29.4,
+       58.8
+      ],
+      "remuestreos": 2000
+     },
+     "util": {
+      "dif": 13.8,
+      "ic95_sin_redondear": [
+       7.706370058971215,
+       21.139621222801814
+      ],
+      "ic95": [
+       7.7,
+       21.1
+      ],
+      "remuestreos": 2000
+     }
+    }
+   },
+   "mejores_reglas": [
+    {
+     "regla": "ayer",
+     "dif": 6.5,
+     "ic95_sin_redondear": [
+      3.256704980842912,
+      10.256410256410257
+     ],
+     "ic95": [
+      3.3,
+      10.3
+     ],
+     "remuestreos": 2000,
+     "decision": "aporta"
+    }
+   ],
+   "destino_top5": {
+    "n": 537,
+    "si": 472,
+    "pct": 87.9
+   }
+  },
+  "base santiago": {
+   "casos": 179,
+   "dias": 179,
+   "comparables": 169,
+   "clases": {
+    "emitido": {
+     "playa": 3,
+     "montana": 93,
+     "ambas": 83
+    },
+    "referencia": {
+     "playa": 7,
+     "montana": 90,
+     "ambas": 82
+    },
+    "web": {
+     "playa": 3,
+     "montana": 92,
+     "ambas": 84
+    }
+   },
+   "matriz_emitido_x_referencia": {
+    "playa": {
+     "playa": 2,
+     "montana": 0,
+     "ambas": 1
+    },
+    "montana": {
+     "playa": 0,
+     "montana": 85,
+     "ambas": 8
+    },
+    "ambas": {
+     "playa": 5,
+     "montana": 5,
+     "ambas": 73
+    }
+   },
+   "motor_todos": {
+    "n": 179,
+    "estricto_n": 160,
+    "estricto": 89.4,
+    "util_n": 179,
+    "util": 100.0
+   },
+   "motor_comparables": {
+    "n": 169,
+    "estricto_n": 151,
+    "estricto": 89.3,
+    "util_n": 169,
+    "util": 100.0
+   },
+   "reglas": {
+    "ayer": {
+     "n": 169,
+     "estricto_n": 136,
+     "estricto": 80.5,
+     "util_n": 169,
+     "util": 100.0
+    },
+    "mes": {
+     "n": 169,
+     "estricto_n": 140,
+     "estricto": 82.8,
+     "util_n": 169,
+     "util": 100.0
+    },
+    "siempre": {
+     "n": 169,
+     "estricto_n": 87,
+     "estricto": 51.5,
+     "util_n": 162,
+     "util": 95.9
+    }
+   },
+   "diferencias": {
+    "ayer": {
+     "estricto": {
+      "dif": 8.9,
+      "ic95_sin_redondear": [
+       4.0,
+       14.534883720930232
+      ],
+      "ic95": [
+       4.0,
+       14.5
+      ],
+      "remuestreos": 2000
+     },
+     "util": {
+      "dif": 0.0,
+      "ic95_sin_redondear": [
+       0.0,
+       0.0
+      ],
+      "ic95": [
+       0.0,
+       0.0
+      ],
+      "remuestreos": 2000
+     }
+    },
+    "mes": {
+     "estricto": {
+      "dif": 6.5,
+      "ic95_sin_redondear": [
+       0.0,
+       14.546986721144016
+      ],
+      "ic95": [
+       0.0,
+       14.5
+      ],
+      "remuestreos": 2000
+     },
+     "util": {
+      "dif": 0.0,
+      "ic95_sin_redondear": [
+       0.0,
+       0.0
+      ],
+      "ic95": [
+       0.0,
+       0.0
+      ],
+      "remuestreos": 2000
+     }
+    },
+    "siempre": {
+     "estricto": {
+      "dif": 37.9,
+      "ic95_sin_redondear": [
+       22.988505747126435,
+       55.21516978170923
+      ],
+      "ic95": [
+       23.0,
+       55.2
+      ],
+      "remuestreos": 2000
+     },
+     "util": {
+      "dif": 4.1,
+      "ic95_sin_redondear": [
+       0.5747126436781609,
+       9.036229664420393
+      ],
+      "ic95": [
+       0.6,
+       9.0
+      ],
+      "remuestreos": 2000
+     }
+    }
+   },
+   "mejores_reglas": [
+    {
+     "regla": "mes",
+     "dif": 6.5,
+     "ic95_sin_redondear": [
+      0.0,
+      14.546986721144016
+     ],
+     "ic95": [
+      0.0,
+      14.5
+     ],
+     "remuestreos": 2000,
+     "decision": "no demostrado"
+    }
+   ],
+   "destino_top5": {
+    "n": 179,
+    "si": 154,
+    "pct": 86.0
+   }
+  },
+  "base esteiro": {
+   "casos": 179,
+   "dias": 179,
+   "comparables": 169,
+   "clases": {
+    "emitido": {
+     "playa": 2,
+     "montana": 108,
+     "ambas": 69
+    },
+    "referencia": {
+     "playa": 3,
+     "montana": 98,
+     "ambas": 78
+    },
+    "web": {
+     "playa": 2,
+     "montana": 108,
+     "ambas": 69
+    }
+   },
+   "matriz_emitido_x_referencia": {
+    "playa": {
+     "playa": 2,
+     "montana": 0,
+     "ambas": 0
+    },
+    "montana": {
+     "playa": 0,
+     "montana": 98,
+     "ambas": 10
+    },
+    "ambas": {
+     "playa": 1,
+     "montana": 0,
+     "ambas": 68
+    }
+   },
+   "motor_todos": {
+    "n": 179,
+    "estricto_n": 168,
+    "estricto": 93.9,
+    "util_n": 179,
+    "util": 100.0
+   },
+   "motor_comparables": {
+    "n": 169,
+    "estricto_n": 160,
+    "estricto": 94.7,
+    "util_n": 169,
+    "util": 100.0
+   },
+   "reglas": {
+    "ayer": {
+     "n": 169,
+     "estricto_n": 152,
+     "estricto": 89.9,
+     "util_n": 169,
+     "util": 100.0
+    },
+    "mes": {
+     "n": 169,
+     "estricto_n": 144,
+     "estricto": 85.2,
+     "util_n": 169,
+     "util": 100.0
+    },
+    "siempre": {
+     "n": 169,
+     "estricto_n": 95,
+     "estricto": 56.2,
+     "util_n": 166,
+     "util": 98.2
+    }
+   },
+   "diferencias": {
+    "ayer": {
+     "estricto": {
+      "dif": 4.7,
+      "ic95_sin_redondear": [
+       1.1426948051948052,
+       9.248554913294798
+      ],
+      "ic95": [
+       1.1,
+       9.2
+      ],
+      "remuestreos": 2000
+     },
+     "util": {
+      "dif": 0.0,
+      "ic95_sin_redondear": [
+       0.0,
+       0.0
+      ],
+      "ic95": [
+       0.0,
+       0.0
+      ],
+      "remuestreos": 2000
+     }
+    },
+    "mes": {
+     "estricto": {
+      "dif": 9.5,
+      "ic95_sin_redondear": [
+       1.249805900621118,
+       19.665534361118358
+      ],
+      "ic95": [
+       1.2,
+       19.7
+      ],
+      "remuestreos": 2000
+     },
+     "util": {
+      "dif": 0.0,
+      "ic95_sin_redondear": [
+       0.0,
+       0.0
+      ],
+      "ic95": [
+       0.0,
+       0.0
+      ],
+      "remuestreos": 2000
+     }
+    },
+    "siempre": {
+     "estricto": {
+      "dif": 38.5,
+      "ic95_sin_redondear": [
+       23.425243506493505,
+       56.32288401253918
+      ],
+      "ic95": [
+       23.4,
+       56.3
+      ],
+      "remuestreos": 2000
+     },
+     "util": {
+      "dif": 1.8,
+      "ic95_sin_redondear": [
+       0.0,
+       4.546103896103893
+      ],
+      "ic95": [
+       0.0,
+       4.5
+      ],
+      "remuestreos": 2000
+     }
+    }
+   },
+   "mejores_reglas": [
+    {
+     "regla": "ayer",
+     "dif": 4.7,
+     "ic95_sin_redondear": [
+      1.1426948051948052,
+      9.248554913294798
+     ],
+     "ic95": [
+      1.1,
+      9.2
+     ],
+     "remuestreos": 2000,
+     "decision": "aporta"
+    }
+   ],
+   "destino_top5": {
+    "n": 179,
+    "si": 163,
+    "pct": 91.1
+   }
+  },
+  "base sanxenxo": {
+   "casos": 179,
+   "dias": 179,
+   "comparables": 169,
+   "clases": {
+    "emitido": {
+     "playa": 59,
+     "montana": 69,
+     "ambas": 51
+    },
+    "referencia": {
+     "playa": 67,
+     "montana": 67,
+     "ambas": 45
+    },
+    "web": {
+     "playa": 59,
+     "montana": 69,
+     "ambas": 51
+    }
+   },
+   "matriz_emitido_x_referencia": {
+    "playa": {
+     "playa": 56,
+     "montana": 0,
+     "ambas": 3
+    },
+    "montana": {
+     "playa": 0,
+     "montana": 66,
+     "ambas": 3
+    },
+    "ambas": {
+     "playa": 11,
+     "montana": 1,
+     "ambas": 39
+    }
+   },
+   "motor_todos": {
+    "n": 179,
+    "estricto_n": 161,
+    "estricto": 89.9,
+    "util_n": 179,
+    "util": 100.0
+   },
+   "motor_comparables": {
+    "n": 169,
+    "estricto_n": 153,
+    "estricto": 90.5,
+    "util_n": 169,
+    "util": 100.0
+   },
+   "reglas": {
+    "ayer": {
+     "n": 169,
+     "estricto_n": 143,
+     "estricto": 84.6,
+     "util_n": 169,
+     "util": 100.0
+    },
+    "mes": {
+     "n": 169,
+     "estricto_n": 117,
+     "estricto": 69.2,
+     "util_n": 165,
+     "util": 97.6
+    },
+    "siempre": {
+     "n": 169,
+     "estricto_n": 64,
+     "estricto": 37.9,
+     "util_n": 109,
+     "util": 64.5
+    }
+   },
+   "diferencias": {
+    "ayer": {
+     "estricto": {
+      "dif": 5.9,
+      "ic95_sin_redondear": [
+       -0.57479569463823,
+       13.691071428571425
+      ],
+      "ic95": [
+       -0.6,
+       13.7
+      ],
+      "remuestreos": 2000
+     },
+     "util": {
+      "dif": 0.0,
+      "ic95_sin_redondear": [
+       0.0,
+       0.0
+      ],
+      "ic95": [
+       0.0,
+       0.0
+      ],
+      "remuestreos": 2000
+     }
+    },
+    "mes": {
+     "estricto": {
+      "dif": 21.3,
+      "ic95_sin_redondear": [
+       6.936416184971098,
+       37.35808630772332
+      ],
+      "ic95": [
+       6.9,
+       37.4
+      ],
+      "remuestreos": 2000
+     },
+     "util": {
+      "dif": 2.4,
+      "ic95_sin_redondear": [
+       0.0,
+       6.395348837209302
+      ],
+      "ic95": [
+       0.0,
+       6.4
+      ],
+      "remuestreos": 2000
+     }
+    },
+    "siempre": {
+     "estricto": {
+      "dif": 52.7,
+      "ic95_sin_redondear": [
+       39.411764705882355,
+       68.6046511627907
+      ],
+      "ic95": [
+       39.4,
+       68.6
+      ],
+      "remuestreos": 2000
+     },
+     "util": {
+      "dif": 35.5,
+      "ic95_sin_redondear": [
+       21.05263157894737,
+       52.9195295983086
+      ],
+      "ic95": [
+       21.1,
+       52.9
+      ],
+      "remuestreos": 2000
+     }
+    }
+   },
+   "mejores_reglas": [
+    {
+     "regla": "ayer",
+     "dif": 5.9,
+     "ic95_sin_redondear": [
+      -0.57479569463823,
+      13.691071428571425
+     ],
+     "ic95": [
+      -0.6,
+      13.7
+     ],
+     "remuestreos": 2000,
+     "decision": "no demostrado"
+    }
+   ],
+   "destino_top5": {
+    "n": 179,
+    "si": 155,
+    "pct": 86.6
+   }
+  },
+  "periodo 25-06 a 30-09": {
+   "casos": 294,
+   "dias": 98,
+   "comparables": 273,
+   "clases": {
+    "emitido": {
+     "playa": 64,
+     "montana": 42,
+     "ambas": 188
+    },
+    "referencia": {
+     "playa": 77,
+     "montana": 33,
+     "ambas": 184
+    },
+    "web": {
+     "playa": 64,
+     "montana": 41,
+     "ambas": 189
+    }
+   },
+   "matriz_emitido_x_referencia": {
+    "playa": {
+     "playa": 60,
+     "montana": 0,
+     "ambas": 4
+    },
+    "montana": {
+     "playa": 0,
+     "montana": 28,
+     "ambas": 14
+    },
+    "ambas": {
+     "playa": 17,
+     "montana": 5,
+     "ambas": 166
+    }
+   },
+   "motor_todos": {
+    "n": 294,
+    "estricto_n": 254,
+    "estricto": 86.4,
+    "util_n": 294,
+    "util": 100.0
+   },
+   "motor_comparables": {
+    "n": 273,
+    "estricto_n": 238,
+    "estricto": 87.2,
+    "util_n": 273,
+    "util": 100.0
+   },
+   "reglas": {
+    "ayer": {
+     "n": 273,
+     "estricto_n": 211,
+     "estricto": 77.3,
+     "util_n": 273,
+     "util": 100.0
+    },
+    "mes": {
+     "n": 273,
+     "estricto_n": 202,
+     "estricto": 74.0,
+     "util_n": 270,
+     "util": 98.9
+    },
+    "siempre": {
+     "n": 273,
+     "estricto_n": 33,
+     "estricto": 12.1,
+     "util_n": 203,
+     "util": 74.4
+    }
+   },
+   "diferencias": {
+    "ayer": {
+     "estricto": {
+      "dif": 9.9,
+      "ic95_sin_redondear": [
+       4.890642201834862,
+       15.555555555555555
+      ],
+      "ic95": [
+       4.9,
+       15.6
+      ],
+      "remuestreos": 2000
+     },
+     "util": {
+      "dif": 0.0,
+      "ic95_sin_redondear": [
+       0.0,
+       0.0
+      ],
+      "ic95": [
+       0.0,
+       0.0
+      ],
+      "remuestreos": 2000
+     }
+    },
+    "mes": {
+     "estricto": {
+      "dif": 13.2,
+      "ic95_sin_redondear": [
+       3.060451453308596,
+       25.378933566433567
+      ],
+      "ic95": [
+       3.1,
+       25.4
+      ],
+      "remuestreos": 2000
+     },
+     "util": {
+      "dif": 1.1,
+      "ic95_sin_redondear": [
+       0.0,
+       3.0618543713781774
+      ],
+      "ic95": [
+       0.0,
+       3.1
+      ],
+      "remuestreos": 2000
+     }
+    },
+    "siempre": {
+     "estricto": {
+      "dif": 75.1,
+      "ic95_sin_redondear": [
+       62.85478335478335,
+       85.94608162379245
+      ],
+      "ic95": [
+       62.9,
+       85.9
+      ],
+      "remuestreos": 2000
+     },
+     "util": {
+      "dif": 25.6,
+      "ic95_sin_redondear": [
+       17.39069540859822,
+       33.333333333333336
+      ],
+      "ic95": [
+       17.4,
+       33.3
+      ],
+      "remuestreos": 2000
+     }
+    }
+   },
+   "mejores_reglas": [
+    {
+     "regla": "ayer",
+     "dif": 9.9,
+     "ic95_sin_redondear": [
+      4.890642201834862,
+      15.555555555555555
+     ],
+     "ic95": [
+      4.9,
+      15.6
+     ],
+     "remuestreos": 2000,
+     "decision": "aporta"
+    }
+   ],
+   "destino_top5": {
+    "n": 294,
+    "si": 259,
+    "pct": 88.1
+   }
+  },
+  "periodo 01-10 a 24-12": {
+   "casos": 243,
+   "dias": 81,
+   "comparables": 234,
+   "clases": {
+    "emitido": {
+     "playa": 0,
+     "montana": 228,
+     "ambas": 15
+    },
+    "referencia": {
+     "playa": 0,
+     "montana": 222,
+     "ambas": 21
+    },
+    "web": {
+     "playa": 0,
+     "montana": 228,
+     "ambas": 15
+    }
+   },
+   "matriz_emitido_x_referencia": {
+    "playa": {
+     "playa": 0,
+     "montana": 0,
+     "ambas": 0
+    },
+    "montana": {
+     "playa": 0,
+     "montana": 221,
+     "ambas": 7
+    },
+    "ambas": {
+     "playa": 0,
+     "montana": 1,
+     "ambas": 14
+    }
+   },
+   "motor_todos": {
+    "n": 243,
+    "estricto_n": 235,
+    "estricto": 96.7,
+    "util_n": 243,
+    "util": 100.0
+   },
+   "motor_comparables": {
+    "n": 234,
+    "estricto_n": 226,
+    "estricto": 96.6,
+    "util_n": 234,
+    "util": 100.0
+   },
+   "reglas": {
+    "ayer": {
+     "n": 234,
+     "estricto_n": 220,
+     "estricto": 94.0,
+     "util_n": 234,
+     "util": 100.0
+    },
+    "mes": {
+     "n": 234,
+     "estricto_n": 199,
+     "estricto": 85.0,
+     "util_n": 233,
+     "util": 99.6
+    },
+    "siempre": {
+     "n": 234,
+     "estricto_n": 213,
+     "estricto": 91.0,
+     "util_n": 234,
+     "util": 100.0
+    }
+   },
+   "diferencias": {
+    "ayer": {
+     "estricto": {
+      "dif": 2.6,
+      "ic95_sin_redondear": [
+       0.0,
+       6.410256410256411
+      ],
+      "ic95": [
+       0.0,
+       6.4
+      ],
+      "remuestreos": 2000
+     },
+     "util": {
+      "dif": 0.0,
+      "ic95_sin_redondear": [
+       0.0,
+       0.0
+      ],
+      "ic95": [
+       0.0,
+       0.0
+      ],
+      "remuestreos": 2000
+     }
+    },
+    "mes": {
+     "estricto": {
+      "dif": 11.5,
+      "ic95_sin_redondear": [
+       2.251501501501502,
+       24.50062153375405
+      ],
+      "ic95": [
+       2.3,
+       24.5
+      ],
+      "remuestreos": 2000
+     },
+     "util": {
+      "dif": 0.4,
+      "ic95_sin_redondear": [
+       0.0,
+       1.5631200396825362
+      ],
+      "ic95": [
+       0.0,
+       1.6
+      ],
+      "remuestreos": 2000
+     }
+    },
+    "siempre": {
+     "estricto": {
+      "dif": 5.6,
+      "ic95_sin_redondear": [
+       0.497329528826456,
+       11.940936343921416
+      ],
+      "ic95": [
+       0.5,
+       11.9
+      ],
+      "remuestreos": 2000
+     },
+     "util": {
+      "dif": 0.0,
+      "ic95_sin_redondear": [
+       0.0,
+       0.0
+      ],
+      "ic95": [
+       0.0,
+       0.0
+      ],
+      "remuestreos": 2000
+     }
+    }
+   },
+   "mejores_reglas": [
+    {
+     "regla": "ayer",
+     "dif": 2.6,
+     "ic95_sin_redondear": [
+      0.0,
+      6.410256410256411
+     ],
+     "ic95": [
+      0.0,
+      6.4
+     ],
+     "remuestreos": 2000,
+     "decision": "no demostrado"
+    }
+   ],
+   "destino_top5": {
+    "n": 243,
+    "si": 213,
+    "pct": 87.7
+   }
+  },
+  "hora <=08 UTC": {
+   "casos": 189,
+   "dias": 63,
+   "comparables": 168,
+   "clases": {
+    "emitido": {
+     "playa": 41,
+     "montana": 24,
+     "ambas": 124
+    },
+    "referencia": {
+     "playa": 52,
+     "montana": 20,
+     "ambas": 117
+    },
+    "web": {
+     "playa": 41,
+     "montana": 23,
+     "ambas": 125
+    }
+   },
+   "matriz_emitido_x_referencia": {
+    "playa": {
+     "playa": 39,
+     "montana": 0,
+     "ambas": 2
+    },
+    "montana": {
+     "playa": 0,
+     "montana": 17,
+     "ambas": 7
+    },
+    "ambas": {
+     "playa": 13,
+     "montana": 3,
+     "ambas": 108
+    }
+   },
+   "motor_todos": {
+    "n": 189,
+    "estricto_n": 164,
+    "estricto": 86.8,
+    "util_n": 189,
+    "util": 100.0
+   },
+   "motor_comparables": {
+    "n": 168,
+    "estricto_n": 147,
+    "estricto": 87.5,
+    "util_n": 168,
+    "util": 100.0
+   },
+   "reglas": {
+    "ayer": {
+     "n": 168,
+     "estricto_n": 134,
+     "estricto": 79.8,
+     "util_n": 168,
+     "util": 100.0
+    },
+    "mes": {
+     "n": 168,
+     "estricto_n": 135,
+     "estricto": 80.4,
+     "util_n": 168,
+     "util": 100.0
+    },
+    "siempre": {
+     "n": 168,
+     "estricto_n": 14,
+     "estricto": 8.3,
+     "util_n": 121,
+     "util": 72.0
+    }
+   },
+   "diferencias": {
+    "ayer": {
+     "estricto": {
+      "dif": 7.7,
+      "ic95_sin_redondear": [
+       3.401072293324109,
+       12.245793054063725
+      ],
+      "ic95": [
+       3.4,
+       12.2
+      ],
+      "remuestreos": 2000
+     },
+     "util": {
+      "dif": 0.0,
+      "ic95_sin_redondear": [
+       0.0,
+       0.0
+      ],
+      "ic95": [
+       0.0,
+       0.0
+      ],
+      "remuestreos": 2000
+     }
+    },
+    "mes": {
+     "estricto": {
+      "dif": 7.1,
+      "ic95_sin_redondear": [
+       -1.075268817204301,
+       17.54385964912281
+      ],
+      "ic95": [
+       -1.1,
+       17.5
+      ],
+      "remuestreos": 2000
+     },
+     "util": {
+      "dif": 0.0,
+      "ic95_sin_redondear": [
+       0.0,
+       0.0
+      ],
+      "ic95": [
+       0.0,
+       0.0
+      ],
+      "remuestreos": 2000
+     }
+    },
+    "siempre": {
+     "estricto": {
+      "dif": 79.2,
+      "ic95_sin_redondear": [
+       62.81862745098039,
+       91.22878918607995
+      ],
+      "ic95": [
+       62.8,
+       91.2
+      ],
+      "remuestreos": 2000
+     },
+     "util": {
+      "dif": 28.0,
+      "ic95_sin_redondear": [
+       17.776881720430108,
+       37.3149404492688
+      ],
+      "ic95": [
+       17.8,
+       37.3
+      ],
+      "remuestreos": 2000
+     }
+    }
+   },
+   "mejores_reglas": [
+    {
+     "regla": "mes",
+     "dif": 7.1,
+     "ic95_sin_redondear": [
+      -1.075268817204301,
+      17.54385964912281
+     ],
+     "ic95": [
+      -1.1,
+      17.5
+     ],
+     "remuestreos": 2000,
+     "decision": "no demostrado"
+    }
+   ],
+   "destino_top5": {
+    "n": 189,
+    "si": 162,
+    "pct": 85.7
+   }
+  },
+  "hora 09-11 UTC": {
+   "casos": 207,
+   "dias": 69,
+   "comparables": 201,
+   "clases": {
+    "emitido": {
+     "playa": 23,
+     "montana": 113,
+     "ambas": 71
+    },
+    "referencia": {
+     "playa": 25,
+     "montana": 105,
+     "ambas": 77
+    },
+    "web": {
+     "playa": 23,
+     "montana": 113,
+     "ambas": 71
+    }
+   },
+   "matriz_emitido_x_referencia": {
+    "playa": {
+     "playa": 21,
+     "montana": 0,
+     "ambas": 2
+    },
+    "montana": {
+     "playa": 0,
+     "montana": 103,
+     "ambas": 10
+    },
+    "ambas": {
+     "playa": 4,
+     "montana": 2,
+     "ambas": 65
+    }
+   },
+   "motor_todos": {
+    "n": 207,
+    "estricto_n": 189,
+    "estricto": 91.3,
+    "util_n": 207,
+    "util": 100.0
+   },
+   "motor_comparables": {
+    "n": 201,
+    "estricto_n": 184,
+    "estricto": 91.5,
+    "util_n": 201,
+    "util": 100.0
+   },
+   "reglas": {
+    "ayer": {
+     "n": 201,
+     "estricto_n": 169,
+     "estricto": 84.1,
+     "util_n": 201,
+     "util": 100.0
+    },
+    "mes": {
+     "n": 201,
+     "estricto_n": 138,
+     "estricto": 68.7,
+     "util_n": 197,
+     "util": 98.0
+    },
+    "siempre": {
+     "n": 201,
+     "estricto_n": 105,
+     "estricto": 52.2,
+     "util_n": 178,
+     "util": 88.6
+    }
+   },
+   "diferencias": {
+    "ayer": {
+     "estricto": {
+      "dif": 7.5,
+      "ic95_sin_redondear": [
+       0.0,
+       14.718866404912916
+      ],
+      "ic95": [
+       0.0,
+       14.7
+      ],
+      "remuestreos": 2000
+     },
+     "util": {
+      "dif": 0.0,
+      "ic95_sin_redondear": [
+       0.0,
+       0.0
+      ],
+      "ic95": [
+       0.0,
+       0.0
+      ],
+      "remuestreos": 2000
+     }
+    },
+    "mes": {
+     "estricto": {
+      "dif": 22.9,
+      "ic95_sin_redondear": [
+       6.663690476190476,
+       40.096068290512704
+      ],
+      "ic95": [
+       6.7,
+       40.1
+      ],
+      "remuestreos": 2000
+     },
+     "util": {
+      "dif": 2.0,
+      "ic95_sin_redondear": [
+       0.0,
+       4.902218782249741
+      ],
+      "ic95": [
+       0.0,
+       4.9
+      ],
+      "remuestreos": 2000
+     }
+    },
+    "siempre": {
+     "estricto": {
+      "dif": 39.3,
+      "ic95_sin_redondear": [
+       20.75251572327044,
+       60.120400432900425
+      ],
+      "ic95": [
+       20.8,
+       60.1
+      ],
+      "remuestreos": 2000
+     },
+     "util": {
+      "dif": 11.4,
+      "ic95_sin_redondear": [
+       2.2831050228310503,
+       22.22537878787877
+      ],
+      "ic95": [
+       2.3,
+       22.2
+      ],
+      "remuestreos": 2000
+     }
+    }
+   },
+   "mejores_reglas": [
+    {
+     "regla": "ayer",
+     "dif": 7.5,
+     "ic95_sin_redondear": [
+      0.0,
+      14.718866404912916
+     ],
+     "ic95": [
+      0.0,
+      14.7
+     ],
+     "remuestreos": 2000,
+     "decision": "no demostrado"
+    }
+   ],
+   "destino_top5": {
+    "n": 207,
+    "si": 182,
+    "pct": 87.9
+   }
+  },
+  "hora >=12 UTC": {
+   "casos": 141,
+   "dias": 47,
+   "comparables": 138,
+   "clases": {
+    "emitido": {
+     "playa": 0,
+     "montana": 133,
+     "ambas": 8
+    },
+    "referencia": {
+     "playa": 0,
+     "montana": 130,
+     "ambas": 11
+    },
+    "web": {
+     "playa": 0,
+     "montana": 133,
+     "ambas": 8
+    }
+   },
+   "matriz_emitido_x_referencia": {
+    "playa": {
+     "playa": 0,
+     "montana": 0,
+     "ambas": 0
+    },
+    "montana": {
+     "playa": 0,
+     "montana": 129,
+     "ambas": 4
+    },
+    "ambas": {
+     "playa": 0,
+     "montana": 1,
+     "ambas": 7
+    }
+   },
+   "motor_todos": {
+    "n": 141,
+    "estricto_n": 136,
+    "estricto": 96.5,
+    "util_n": 141,
+    "util": 100.0
+   },
+   "motor_comparables": {
+    "n": 138,
+    "estricto_n": 133,
+    "estricto": 96.4,
+    "util_n": 138,
+    "util": 100.0
+   },
+   "reglas": {
+    "ayer": {
+     "n": 138,
+     "estricto_n": 128,
+     "estricto": 92.8,
+     "util_n": 138,
+     "util": 100.0
+    },
+    "mes": {
+     "n": 138,
+     "estricto_n": 128,
+     "estricto": 92.8,
+     "util_n": 138,
+     "util": 100.0
+    },
+    "siempre": {
+     "n": 138,
+     "estricto_n": 127,
+     "estricto": 92.0,
+     "util_n": 138,
+     "util": 100.0
+    }
+   },
+   "diferencias": {
+    "ayer": {
+     "estricto": {
+      "dif": 3.6,
+      "ic95_sin_redondear": [
+       0.5208333333333334,
+       10.205389848246984
+      ],
+      "ic95": [
+       0.5,
+       10.2
+      ],
+      "remuestreos": 2000
+     },
+     "util": {
+      "dif": 0.0,
+      "ic95_sin_redondear": [
+       0.0,
+       0.0
+      ],
+      "ic95": [
+       0.0,
+       0.0
+      ],
+      "remuestreos": 2000
+     }
+    },
+    "mes": {
+     "estricto": {
+      "dif": 3.6,
+      "ic95_sin_redondear": [
+       0.0,
+       12.245793054063725
+      ],
+      "ic95": [
+       0.0,
+       12.2
+      ],
+      "remuestreos": 2000
+     },
+     "util": {
+      "dif": 0.0,
+      "ic95_sin_redondear": [
+       0.0,
+       0.0
+      ],
+      "ic95": [
+       0.0,
+       0.0
+      ],
+      "remuestreos": 2000
+     }
+    },
+    "siempre": {
+     "estricto": {
+      "dif": 4.3,
+      "ic95_sin_redondear": [
+       0.3963414634146347,
+       13.132891414141406
+      ],
+      "ic95": [
+       0.4,
+       13.1
+      ],
+      "remuestreos": 2000
+     },
+     "util": {
+      "dif": 0.0,
+      "ic95_sin_redondear": [
+       0.0,
+       0.0
+      ],
+      "ic95": [
+       0.0,
+       0.0
+      ],
+      "remuestreos": 2000
+     }
+    }
+   },
+   "mejores_reglas": [
+    {
+     "regla": "ayer",
+     "dif": 3.6,
+     "ic95_sin_redondear": [
+      0.5208333333333334,
+      10.205389848246984
+     ],
+     "ic95": [
+      0.5,
+      10.2
+     ],
+     "remuestreos": 2000,
+     "decision": "aporta"
+    },
+    {
+     "regla": "mes",
+     "dif": 3.6,
+     "ic95_sin_redondear": [
+      0.0,
+      12.245793054063725
+     ],
+     "ic95": [
+      0.0,
+      12.2
+     ],
+     "remuestreos": 2000,
+     "decision": "no demostrado"
+    }
+   ],
+   "destino_top5": {
+    "n": 141,
+    "si": 128,
+    "pct": 90.8
+   }
+  }
+ }
+}
