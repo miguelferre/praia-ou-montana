@@ -348,6 +348,11 @@ input[type='range'] {
   color: var(--muted);
 }
 
+/* Con aviso encima, el titular baja: la tilde de la Ñ de MONTAÑA no lo pisa. */
+.verdict-stale + .verdict-title {
+  margin-top: 16px;
+}
+
 /* Regla legible del veredicto: la desventaja estacional de la playa, ahora visible
    (antes solo estaba en el código/SCORING.md). Discreta, bajo el desglose. */
 .verdict-margin,
