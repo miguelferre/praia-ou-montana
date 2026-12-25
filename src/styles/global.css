@@ -565,6 +565,12 @@ input[type='range'] {
   border: 1px solid var(--border);
 }
 
+/* Los marcadores llevan z-index propio (orden por puntuación). Se aíslan en su capa
+   para que nunca pasen por encima de los botones de zoom ni de la atribución. */
+.map .maplibregl-canvas-container {
+  isolation: isolate;
+}
+
 .map-legend {
   display: flex;
   gap: 16px;

@@ -199,6 +199,8 @@ export function MapDashboard(props: Props) {
     const baseEl = document.createElement('div');
     baseEl.className = 'marker';
     baseEl.style.background = 'var(--accent)';
+    // La base siempre a la vista: por encima de los destinos (1–200), por debajo del activo.
+    baseEl.style.zIndex = '300';
     baseEl.textContent = '★';
     markersRef.current.push(
       new maplibregl.Marker({ element: baseEl }).setLngLat([base.lon, base.lat]).addTo(map),
