@@ -1,10 +1,16 @@
 name: ingest-forecast
 
 # Predicción diaria (Open-Meteo, sin API key). Escribe public/data/forecast/*
-# y lo commitea de vuelta al repo, que es lo que sirve la CDN.
+# (hoy y mañana), archiva la de hoy en data/forecast-archive/, apunta el consejo del
+# día en data/eval/verdict-log.jsonl, lo commitea y publica la web en GitHub Pages.
+#
+# GitHub lanza los cron con retraso (en diciembre de 2026, de 6 a 8 horas). Por eso hay
+# dos horas programadas y, sobre todo, por eso se guarda la previsión de mañana: la web
+# la usa a primera hora y no depende de cuándo llegue esta ejecución.
 on:
   schedule:
-    - cron: '15 5 * * *' # 05:15 UTC cada día
+    - cron: '15 3 * * *' # 03:15 UTC
+    - cron: '15 5 * * *' # 05:15 UTC (repite por si la primera no sale)
   workflow_dispatch:
 
 permissions:
@@ -22,11 +28,19 @@ jobs:
       - run: python scripts/ingest/fetch_forecast.py
       - name: Validar salida (aborta antes de commitear si está corrupta)
         run: python scripts/ingest/validate_forecast.py
+      # Registro del consejo emitido (docs/EVAL.md): usa el motor real de la web.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Apuntar el consejo del día
+        run: npx tsx scripts/eval/log_verdict.ts
       - name: Commit si cambió
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add public/data/forecast
+          git add public/data/forecast data/forecast-archive data/eval/verdict-log.jsonl
           if git diff --staged --quiet; then
             echo "sin cambios en el forecast"
           else
@@ -36,3 +50,12 @@ jobs:
             git pull --rebase origin main
             git push
           fi
+
+  # El push del bot no dispara deploy.yml: se llama aquí, tras la ingesta.
+  deploy:
+    needs: forecast
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/deploy.yml

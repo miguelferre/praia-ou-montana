@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Valida public/data/forecast/latest.json antes de commitearlo.
+"""Valida public/data/forecast/latest.json (y next.json, si existe) antes de commitearlo.
 
 Barrera de calidad en CI: la ingesta diaria (fetch_forecast.py) escribe y commitea
 el JSON que sirve la CDN sin que nadie lo mire. Si Open-Meteo devuelve datos
@@ -20,6 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 CATALOG = ROOT / "public" / "data" / "catalog"
 FORECAST = ROOT / "public" / "data" / "forecast" / "latest.json"
+NEXT = ROOT / "public" / "data" / "forecast" / "next.json"
 
 # Campos numéricos obligatorios de cada predicción (contrato con core/types.ts).
 REQUIRED_NUMS = ("tempMaxC", "precipProb", "precipMm", "nubosidad", "vientoKmh", "uvIndex")
@@ -90,6 +91,28 @@ def _expected_ids() -> set[str]:
     return ids
 
 
+def _check_file(path: Path, expected: set[str], min_coverage: float) -> tuple[int, str | None]:
+    """Valida un fichero de forecast. Devuelve (código de salida, fecha)."""
+    try:
+        forecast = json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as err:
+        print(f"ERROR: JSON inválido en {path.name}: {err}", file=sys.stderr)
+        return 1, None
+
+    errs = validate(forecast, expected, min_coverage)
+    if errs:
+        print(f"FORECAST INVÁLIDO en {path.name} ({len(errs)} problemas):", file=sys.stderr)
+        for e in errs[:20]:
+            print(f"  - {e}", file=sys.stderr)
+        if len(errs) > 20:
+            print(f"  … y {len(errs) - 20} más", file=sys.stderr)
+        return 1, None
+
+    fecha = next(iter(forecast.values())).get("fecha")
+    print(f"OK: {path.name}: {len(forecast)} destinos válidos para {fecha}")
+    return 0, fecha
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--min-coverage", type=float, default=0.9, help="cobertura mínima 0..1")
@@ -98,23 +121,23 @@ def main() -> int:
     if not FORECAST.exists():
         print(f"ERROR: no existe {FORECAST}", file=sys.stderr)
         return 1
-    try:
-        forecast = json.loads(FORECAST.read_text(encoding="utf-8"))
-    except json.JSONDecodeError as err:
-        print(f"ERROR: JSON inválido en {FORECAST.name}: {err}", file=sys.stderr)
-        return 1
+    expected = _expected_ids()
+    code, fecha = _check_file(FORECAST, expected, args.min_coverage)
+    if code:
+        return code
 
-    errs = validate(forecast, _expected_ids(), args.min_coverage)
-    if errs:
-        print(f"FORECAST INVÁLIDO ({len(errs)} problemas):", file=sys.stderr)
-        for e in errs[:20]:
-            print(f"  - {e}", file=sys.stderr)
-        if len(errs) > 20:
-            print(f"  … y {len(errs) - 20} más", file=sys.stderr)
-        return 1
-
-    fecha = next(iter(forecast.values())).get("fecha")
-    print(f"OK: {len(forecast)} destinos válidos para {fecha}")
+    # next.json (previsión de mañana) es opcional, pero si está tiene que ser válida y
+    # de una fecha posterior a la de latest.json: la web la usa cuando latest va atrasado.
+    if NEXT.exists():
+        code, fecha_next = _check_file(NEXT, expected, args.min_coverage)
+        if code:
+            return code
+        if fecha is not None and fecha_next is not None and fecha_next <= fecha:
+            print(
+                f"ERROR: next.json ({fecha_next}) no es posterior a latest.json ({fecha})",
+                file=sys.stderr,
+            )
+            return 1
     return 0
 
 

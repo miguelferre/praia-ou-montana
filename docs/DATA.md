@@ -4,18 +4,18 @@ La biblia de datos de Praia ou montaña. Toda fuente, endpoint, key, licencia y 
 
 ## Estado por fase
 
-| Necesidad          | v0 (ahora)                                       | v1                                  | v2                     |
-| ------------------ | ------------------------------------------------ | ----------------------------------- | ---------------------- |
-| Meteo              | **Open-Meteo** (sin key)                         | + MeteoGalicia + AEMET playas       | —                      |
-| Sol                | **SunCalc + PVGIS horizon (puesta efectiva)** ✅ | afinar perfiles por playa           | DEM propio             |
-| Mar (temp/oleaje)  | Open-Meteo Marine                                | + MeteoGalicia / Puertos del Estado | —                      |
-| Mareas             | **Open-Meteo `sea_level_height_msl`** ✅         | afinar (FES2014 / Puertos Estado)   | DEM/armónicos propios  |
-| UV                 | **Open-Meteo `uv_index_max`** ✅ (en ficha)      | —                                   | —                      |
-| Catálogo playas    | **IDE Galicia 954** ✅ + curación + dedup        | + AEMET                             | —                      |
-| Bandera azul       | **lista oficial del año, reconciliada** ✅       | automatizar la descarga anual       | —                      |
-| Rutas              | **OSM Overpass 201** ✅ + Wikiloc (enlace)       | + Waymarked Trails                  | —                      |
-| Viaje coche        | **ORS preset + OSRM on-demand (base libre)** ✅  | —                                   | —                      |
-| Transporte público | enlace a bus.gal / Maps                          | estimación (parada cerca)           | OpenTripPlanner (GTFS) |
+| Necesidad          | v0 (ahora)                                          | v1                                  | v2                     |
+| ------------------ | --------------------------------------------------- | ----------------------------------- | ---------------------- |
+| Meteo              | **Open-Meteo** (sin key)                            | + MeteoGalicia + AEMET playas       | —                      |
+| Sol                | **SunCalc + PVGIS horizon (puesta efectiva)** ✅    | afinar perfiles por playa           | DEM propio             |
+| Mar (temp/oleaje)  | Open-Meteo Marine                                   | + MeteoGalicia / Puertos del Estado | —                      |
+| Mareas             | **Open-Meteo `sea_level_height_msl`** ✅            | afinar (FES2014 / Puertos Estado)   | DEM/armónicos propios  |
+| UV                 | **Open-Meteo `uv_index_max`** ✅ (en ficha)         | —                                   | —                      |
+| Catálogo playas    | **IDE Galicia 954** ✅ + curación + dedup           | + AEMET                             | —                      |
+| Bandera azul       | **lista oficial del año, reconciliada** ✅          | automatizar la descarga anual       | —                      |
+| Rutas              | **OSM Overpass (más de 200)** ✅ + Wikiloc (enlace) | + Waymarked Trails                  | —                      |
+| Viaje coche        | **ORS preset + OSRM on-demand (base libre)** ✅     | —                                   | —                      |
+| Transporte público | enlace a bus.gal / Maps                             | estimación (parada cerca)           | OpenTripPlanner (GTFS) |
 
 ## Meteorología
 
@@ -27,7 +27,7 @@ La biblia de datos de Praia ou montaña. Toda fuente, endpoint, key, licencia y 
 ## Mareas
 
 - **Open-Meteo `sea_level_height_msl`** ✅ (Marine API, horario, sin key). En `fetch_forecast.py`, `extract_tides()` toma la curva horaria de nivel del mar y detecta los **extremos locales** (máximos = pleamares, mínimos = bajamares); la hora del pico se refina con interpolación parabólica de 3 puntos. Se mapea a `TideEvent { time, type }` (contrato interno en `core/types.ts`).
-  - **Caveats (mostrar como "estimación")**: el nivel va referido a la **media del mar (MSL)**, no al cero hidrográfico de las tablas náuticas (LAT) → **la altura no es comparable con una tabla de mareas, por eso se omite** (`heightM` es opcional). Resolución **8 km**: la hora es fiable pero aproximada (±min) y no capta rías muy encajonadas. Con `forecast_days=1` se pierden los extremos pegados a 00/24 h.
+  - **Caveats (mostrar como "estimación")**: el nivel va referido a la **media del mar (MSL)**, no al cero hidrográfico de las tablas náuticas (LAT) → **la altura no es comparable con una tabla de mareas, por eso se omite** (`heightM` es opcional). Resolución **8 km**: la hora es fiable pero aproximada (±min) y no capta rías muy encajonadas. Cada día se procesa por separado (aunque se pidan dos), así que se pierden los extremos pegados a 00/24 h.
   - **Afinado futuro (v1+)**: cálculo armónico propio con constituyentes FES2014 (`pyfes`/`pyTMD`) o constantes de Puertos del Estado para dar altura sobre el cero hidrográfico. El contrato `TideEvent` no cambia.
 
 ## Sol y puesta de sol efectiva (el diferenciador)
@@ -51,7 +51,7 @@ La curación manual (`data/mapping/curado_*.csv`) es el activo de calidad: marca
 
 ## Rutas
 
-- **OSM Overpass** ✅ (`scripts/ingest/build_routes.py`): relaciones `route=hiking` **locales/regionales** (`network` lwn/rwn) de Galicia. Se excluyen los Caminos de Santiago (nwn/iwn, decenas de km) y se filtra a **3–25 km** (senderismo de día). Por ruta: longitud (tag `distance` o geometría), **desnivel positivo** (tag `ascent`, o muestreo de la elevación de Open-Meteo con banda de histéresis anti-ruido), circular vs lineal (`roundtrip` o inicio≈fin), dificultad (heurística km+desnivel) y **concello** (reverse de Nominatim; se descartan las de fuera de Galicia). Catálogo actual: **201 rutas**.
+- **OSM Overpass** ✅ (`scripts/ingest/build_routes.py`): relaciones `route=hiking` **locales/regionales** (`network` lwn/rwn) de Galicia. Se excluyen los Caminos de Santiago (nwn/iwn, decenas de km) y se filtra a **3–25 km** (senderismo de día). Por ruta: longitud (tag `distance` o geometría), **desnivel positivo** (tag `ascent`, o muestreo de la elevación de Open-Meteo con banda de histéresis anti-ruido), circular vs lineal (`roundtrip` o inicio≈fin), dificultad (heurística km+desnivel) y **concello** (reverse de Nominatim; se descartan las de fuera de Galicia). Catálogo actual: **más de 200 rutas** (214 el 2026-12-25; cambia con la ingesta mensual).
   - _Caveats_: el desnivel es una **estimación** (DEM ~90 m + histéresis); medido, el conjunto está sano (mediana ~26 m/km), con solo un puñado de rutas de montaña que _podrían_ estar algo altas por el muestreo. La longitud del tag `distance` es más fiable que la geométrica cuando existe. Sin altura/GPX: la app propone y enlaza, no ejecuta la ruta. `rutas.json` NO guarda el track, así que recalcular el desnivel exige re-correr la ingesta.
 - **Rutas semilla curadas**: rutas top con `wikilocUrl` a mano; `build_routes.py` las **preserva** y deduplica las de OSM por proximidad de inicio (<400 m).
 - **Waymarked Trails / Wikiloc** (futuro): enriquecer con más metadatos; Wikiloc NO tiene API (solo enlace curado, no scrapear trazados).
@@ -65,16 +65,20 @@ La curación manual (`data/mapping/curado_*.csv`) es el activo de calidad: marca
 ## Bundles servidos (`public/data/`)
 
 - `catalog/playas.json`, `catalog/rutas.json` — cambian con ingesta mensual.
-- `forecast/latest.json` (+ `YYYY-MM-DD.json`) — diario.
+- `forecast/latest.json` — previsión de hoy, diaria.
+- `forecast/next.json` — previsión de mañana, de la misma ingesta. La web la usa cuando `latest.json` todavía es de ayer (GitHub lanza los cron con horas de retraso) y lo avisa.
+
+Fuera de `public/` (no se publica): `data/forecast-archive/YYYY-MM-DD.json`, copia fechada de cada previsión para evaluar (`docs/EVAL.md`), y `data/eval/verdict-log.jsonl`, el consejo emitido en cada ingesta.
+
 - `meta/bases.json` — bases disponibles.
 
-Tamaños actuales (crudo → gzip; **Cloudflare comprime al vuelo**, así que lo que viaja es el gzip):
+Tamaños actuales (crudo → gzip; **el servidor comprime al vuelo**, así que lo que viaja es el gzip):
 
 | Fichero                | Crudo   | gzip   | Nota                                             |
 | ---------------------- | ------- | ------ | ------------------------------------------------ |
 | `catalog/playas.json`  | ~987 KB | ~77 KB | 954 playas + `travel` + `horizonProfile` (48 pt) |
 | `forecast/latest.json` | ~504 KB | ~11 KB | ~1,2k destinos (playas por concello + rutas)     |
-| `catalog/rutas.json`   | ~95 KB  | ~11 KB | 201 rutas de OSM                                 |
+| `catalog/rutas.json`   | ~95 KB  | ~11 KB | más de 200 rutas de OSM                          |
 
 El cliente carga **~99 KB gzip** en total: aceptable para el MVP. Si el forecast crece (más días, altura de marea, más campos), la palanca es **particionar** (p. ej. mareas a `forecast/tides/{id}.json` bajo demanda) antes que engordar `latest.json`.
 
@@ -82,7 +86,7 @@ El cliente carga **~99 KB gzip** en total: aceptable para el MVP. Si el forecast
 
 - **Reintentos**: todos los scripts comparten `scripts/ingest/common.py` (`make_session`), una `requests.Session` con reintentos exponenciales ante 429/5xx, para que un fallo transitorio de Open-Meteo/PVGIS/OSRM/ArcGIS no aborte la ingesta. `common.py` también centraliza `haversine_*` y `chunks` (antes duplicados).
 - **Validación de salida** ✅: dos validadores corren **antes del commit** en sus workflows (y en cada PR, en `check.yml`):
-  - `validate_forecast.py` (en `ingest-forecast.yml`): JSON parseable, cobertura ≥90 % del catálogo, fecha única y campos numéricos del contrato.
+  - `validate_forecast.py` (en `ingest-forecast.yml`): JSON parseable, cobertura ≥90 % del catálogo, fecha única y campos numéricos del contrato; lo mismo para `next.json`, que además debe ser de una fecha posterior.
   - `validate_catalog.py` (en `ingest-catalog.yml`, tras `reconcile_blue_flags` y `dedup_playas`): coordenadas dentro de Galicia (bbox), campos requeridos, sin ids duplicados; y **avisa** de dos entradas con el mismo nombre y concello a >1.2 km (el patrón del bug de Praia do Testal, que colocó una playa curada a 1.5 km de su sitio).
   - Si un validador falla, el workflow aborta y **no se commitea nada corrupto**.
 - **Validación en cliente** ✅: `src/lib/data/load.ts` valida los bundles con **zod** al cargarlos (esquema por `passthrough`, no descarta campos); un bundle inesperado falla con mensaje claro en vez de romper la UI a mitad de uso.

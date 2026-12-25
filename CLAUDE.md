@@ -10,7 +10,7 @@ npm run check        # typecheck + lint + format:check + tests (VERDE antes de c
 npm run test         # vitest (unitarios, puros, nunca tocan red)
 npm run build        # astro build -> dist/
 npm run lint:py / format:py / typecheck:py / test:py   # ruff + mypy + pytest de la ingesta (requirements-dev.txt)
-python scripts/ingest/fetch_forecast.py        # predicción diaria (Open-Meteo, sin key)
+python scripts/ingest/fetch_forecast.py        # predicción de hoy y de mañana (Open-Meteo, sin key)
 python scripts/ingest/fetch_horizon.py [--dry-run]  # perfil de horizonte PVGIS -> sol efectivo
 python scripts/ingest/build_travel.py [--dry-run]   # tiempos de viaje (ORS_API_KEY opcional)
 python scripts/ingest/build_catalog.py [--ide] [--dry-run]  # catálogo playas + curación (--ide descarga la IDE)
@@ -30,7 +30,9 @@ python scripts/ingest/validate_catalog.py / validate_forecast.py  # barreras de 
 - `src/islands/dashboard/Dashboard.tsx` — única isla React (`client:only`); estado en la query de la URL.
 - `src/lib/data/` — capa de E/S (SÍ hace red, no es lib pura): `load.ts` (carga y valida los bundles con zod), `geocode.ts` (Nominatim para la base libre), `travel.ts` (OSRM on-demand para la base libre).
 - `src/i18n/` — `es.ts` + `gl.ts` (tipado: `gl` es `typeof es`, claves simétricas obligatorias) + `seo.ts` (metadatos del `<head>` por idioma). **Espejo de rutas**: `/` (es) y `/gl/` (gl), con `<head>` y hreflang pre-renderizados por `src/layouts/Base.astro`; el toggle navega entre rutas (el idioma lo fija la ruta, no la query).
-- `public/data/` — JSON servido: `catalog/{playas,rutas}.json`, `meta/bases.json`, `forecast/latest.json`. Lo escribe la ingesta.
+- `public/data/` — JSON servido: `catalog/{playas,rutas}.json`, `meta/bases.json`, `forecast/latest.json` (hoy) y `forecast/next.json` (mañana; la web la usa si la de hoy no ha llegado). Lo escribe la ingesta.
+- `data/forecast-archive/` — copia fechada de cada previsión. **No se publica** (por eso vive fuera de `public/`). `data/eval/` — observaciones y resultados de la evaluación (`docs/EVAL.md`).
+- **Rutas del sitio**: la web se publica en GitHub Pages bajo `/praia-ou-montana/`. Ninguna ruta absoluta a mano: `withBase()` (`src/lib/data/base-url.ts`) en el cliente, `basePath` en `Base.astro`. El prefijo llega por `SITE_BASE` (ver `astro.config.mjs` y `.github/workflows/deploy.yml`).
 - `data/mapping/` — curación manual (CSV), input de `build_catalog.py`.
 - `docs/` — `DATA.md` (fuentes y claves de cruce), `SCORING.md` (factores y veredicto). **Leer antes de tocar** la materia correspondiente.
 

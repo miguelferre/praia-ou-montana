@@ -18,6 +18,7 @@ import json
 import os
 import time
 from pathlib import Path
+from typing import Any
 
 from common import chunks, haversine_km, make_session
 
@@ -48,7 +49,7 @@ def minutes_or_rough(
 
 def ors_minutes(base: dict, dests: list[tuple[float, float]], key: str) -> list[int]:
     locations = [[base["lon"], base["lat"]]] + [[lon, lat] for lat, lon in dests]
-    body = {
+    body: dict[str, Any] = {
         "locations": locations,
         "sources": [0],
         "destinations": list(range(1, len(locations))),

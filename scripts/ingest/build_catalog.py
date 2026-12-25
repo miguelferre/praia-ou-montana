@@ -65,7 +65,7 @@ SESSION = make_session()
 
 def fetch_ide_galicia_beaches() -> list[dict]:
     """Descarga las playas de la Xunta (ArcGIS REST → GeoJSON). Tolerante a fallos."""
-    params = {
+    params: dict[str, str | int] = {
         "where": "1=1",
         "outFields": "NOME_PRAIA,CONCELLO,PROVINCIA,COD_PRAIA,B_AZUL,OBJECTID",
         "outSR": 4326,

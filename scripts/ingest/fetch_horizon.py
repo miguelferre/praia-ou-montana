@@ -31,9 +31,8 @@ SESSION = make_session()
 
 
 def fetch_profile(lat: float, lon: float) -> list[float]:
-    resp = SESSION.get(
-        PVGIS_URL, params={"lat": lat, "lon": lon, "outputformat": "json"}, timeout=60
-    )
+    params: dict[str, str | float] = {"lat": lat, "lon": lon, "outputformat": "json"}
+    resp = SESSION.get(PVGIS_URL, params=params, timeout=60)
     resp.raise_for_status()
     data = resp.json()
     points = data["outputs"]["horizon_profile"]

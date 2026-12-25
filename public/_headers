@@ -5,6 +5,9 @@
 # cualquier hosting y verificable en el build); aquí solo las cabeceras que un <meta>
 # no puede fijar. Dependen de que el hosting sirva _headers (Cloudflare y Netlify lo
 # hacen; GitHub Pages no).
+#
+# La web se publica en GitHub Pages desde diciembre de 2026: allí este fichero no tiene
+# efecto y solo queda la CSP del <meta>. Se conserva por si vuelve a un hosting que lo lea.
 /*
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff

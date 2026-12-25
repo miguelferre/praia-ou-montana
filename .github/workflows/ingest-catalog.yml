@@ -49,3 +49,12 @@ jobs:
             git pull --rebase origin main
             git push
           fi
+
+  # El push del bot no dispara deploy.yml: se llama aquí, tras actualizar el catálogo.
+  deploy:
+    needs: catalog
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/deploy.yml
