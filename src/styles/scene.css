@@ -285,6 +285,11 @@
   display: inline;
 }
 
+/* Sin opciones cerca, tampoco la linterna del faro lleva color. */
+.scene[data-focus='ninguna'] .s-cyan {
+  fill: var(--sc-sky-low);
+}
+
 /* El banderín de la cima solo se enciende cuando el plan es de monte. */
 .scene[data-focus='playa'] .s-flag,
 .scene[data-focus='ninguna'] .s-flag {

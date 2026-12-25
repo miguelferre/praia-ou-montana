@@ -193,8 +193,11 @@ a {
     box-shadow: none;
   }
 
-  .col-panel .list-empty {
-    margin: 14px;
+  /* Sin resultados no hay lista que enmarcar: queda solo el aviso. */
+  .col-panel .list-wrap:has(> .list-empty) {
+    background: none;
+    border: 0;
+    box-shadow: none;
   }
 }
 

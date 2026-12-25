@@ -89,7 +89,9 @@ Eje de contraste serif + sans (no dos sans parecidas):
   texto va siempre sobre superficie lisa, nunca sobre el dibujo.
 - **Controles**: rejilla de tres columnas (base, modo, tiempo de viaje) a 40 px de alto.
   **En el móvil van plegados** en un `<details>` cuyo resumen dice lo elegido (base, modo
-  y minutos): así el dibujo, el consejo y el mejor destino llenan la primera pantalla. En
+  y minutos): así el dibujo, el consejo y el mejor destino llenan la primera pantalla. Medido a
+  390×844: el destino acaba a 433 px un día normal y a 655 px en el caso que más ocupa
+  (empate, con aviso de previsión y en gallego). En
   pantalla ancha la barra va siempre abierta y el resumen no se pinta.
 - **Ajustes plegados**: pesos y ruta ideal, en un `<details>` cerrado por defecto (se
   abre solo si el enlace trae ajustes propios). Metodología usa el mismo plegable.

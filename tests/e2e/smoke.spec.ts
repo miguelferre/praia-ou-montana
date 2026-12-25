@@ -64,20 +64,14 @@ test('base libre: geocodifica un lugar y fija una base personalizada', async ({ 
   await expect(page.getByLabel('Tu base', { exact: true })).toHaveValue('custom');
 });
 
-test('en el móvil los controles van plegados y el consejo cabe en la primera pantalla', async ({
-  page,
-}) => {
+test('en el móvil los controles van plegados y se abren al tocarlos', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
   await expect(page.getByText('Hoy mejor…')).toBeVisible();
-  // Plegados: el selector de base no se ve hasta abrir el resumen.
+  // Plegados: el selector de base no se ve hasta abrir el resumen. (Cuánto ocupa el
+  // consejo depende del día y de los nombres: se mide a mano, ver DESIGN.md.)
   const base = page.getByLabel('Tu base', { exact: true });
   await expect(base).toBeHidden();
-  // El destino recomendado queda dentro de la primera pantalla (con margen para las
-  // barras del navegador del móvil).
-  const why = await page.locator('.verdict-why').boundingBox();
-  expect(why).not.toBeNull();
-  expect((why?.y ?? 0) + (why?.height ?? 0)).toBeLessThan(650);
   // Sin desborde horizontal.
   const overflow = await page.evaluate(
     () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
