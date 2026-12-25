@@ -34,7 +34,7 @@ colores llegan en hex y viven en `tokens.css`; todo lo demás se deriva de ellos
 | Monte                        | `--mountain` / `--mp-liquen`        | `#847f10`            |
 
 - **El naranja marca lo recomendado** y nada más: el aro del mejor marcador, el puesto 1
-  de la lista, el halo de la nota del veredicto, el sendero y el banderín del dibujo.
+  de la lista y el halo de la nota del veredicto. El dibujo no lleva naranja.
   Sobre papel da 4,2:1: no se usa como texto de cuerpo ni como fondo de texto blanco.
 - **El papel de la base es un blanco cálido**, no un fondo arena. Viene con la paleta que
   pidió Miguel (2026-12-25) y sustituye al blanco frío anterior; la regla contra el
@@ -49,22 +49,25 @@ colores llegan en hex y viven en `tokens.css`; todo lo demás se deriva de ellos
 
 ## El dibujo
 
-`src/components/Scene.tsx` es una sola escena dibujada a mano en SVG: a la izquierda el
-cabo con el faro y la playa, en medio la ría con un velero y dos bateas, a la derecha el
-monte con su sendero, y un martín pescador posado en una estaca. Sustituye a las dos
-fotos de antes. Es decorativa (`aria-hidden`); el consejo se lee en el titular.
+`src/components/Scene.tsx` es la marca de la cabecera llevada a formato ancho, en SVG:
+pocas formas planas (cielo, sol, una sierra al fondo, mar en dos tonos del mismo azul,
+arena con su línea de espuma y un monte con el sendero punteado). No lleva figuras ni
+objetos: Miguel pidió un dibujo sencillo, con poco color y sin el pájaro (2026-12-26).
+Es decorativa (`aria-hidden`); el consejo se lee en el titular.
 
-- **El consejo decide dónde cae la luz** (`data-focus`): con PLAYA el sol está sobre el
-  mar, hay sombrilla y el monte queda en azules; con MONTAÑA el sol asoma tras la sierra,
-  el sendero y el banderín se encienden y el mar se calma; con empate, las dos mitades a
-  todo color; sin opciones cerca, la escena entera en una sola tinta.
+- **El consejo decide qué lado lleva el color** (`data-focus`): con PLAYA el sol está
+  sobre el mar y el monte se apaga hasta el tono de la sierra; con MONTAÑA el sol asoma
+  tras el monte, se marca el sendero y la arena se apaga; con empate, los dos lados a
+  todo color; sin opciones cerca, la escena entera en una sola tinta y sin sol.
+- **Colores**: los de la marca (cielo, melocotón del sol y de la arena, azul ala del
+  mar, liquen del monte). Ningún acento más.
 - **La previsión del destino recomendado decide el cielo** (`data-sky`, función pura
   `sceneSky` en `src/lib/ui/scene.ts`): claro, nubes (cubierto ≥ 60 % o lluvia ≥ 30 %) o
   lluvia (≥ 50 %). Con empate se pinta el cielo más benigno de los dos destinos.
 - **Recorte**: en pantalla ancha se ve entera; con poco ancho se enseña el lado del que
   habla el consejo (`preserveAspectRatio`). El cielo de arriba es prescindible.
-- **Marca**: `Mark.tsx` y `public/favicon.svg` son la misma escena reducida a cuatro
-  piezas (sol, monte, mar, arena), redibujada para leerse a 16 px. `public/img/og.png`
+- **Marca**: `Mark.tsx` y `public/favicon.svg` son el origen del dibujo: cuatro piezas
+  (sol, monte, mar, arena) que se leen a 16 px. `public/img/og.png`
   es la escena en 1200×630 con el título. Se sacó a mano con Playwright y no hay guion
   en el repo: si el dibujo cambia, hay que rehacerla.
 - Colores y estados viven en `src/styles/scene.css`, siempre por token.
@@ -96,7 +99,12 @@ Eje de contraste serif + sans (no dos sans parecidas):
 - **Ajustes plegados**: pesos y ruta ideal, en un `<details>` cerrado por defecto (se
   abre solo si el enlace trae ajustes propios). Metodología usa el mismo plegable.
 - **Mapa y ficha**: las pestañas Playas/Rutas y la métrica del mapa van en una misma
-  barra, encima del mapa. Debajo del mapa, la ficha del destino elegido.
+  barra, encima del mapa. Debajo del mapa, la ficha del destino elegido. La base del mapa
+  es gris (estilo Positron de OpenFreeMap): el color queda para los marcadores.
+- **Jerarquía en el mapa**: solo los diez mejores llevan pastilla con su dato. El resto
+  son puntos pequeños, grises con la nota y el viaje (ahí el color no distingue) y con
+  la escala del día en agua y ocaso. Un punto se abre como pastilla al pasar por encima,
+  con el foco o al elegirlo. Cada marcador se anuncia con el nombre del destino.
 - **Marcadores**: pastilla con el dato elegido; fondo y texto, de la escala de esa
   métrica. El recomendado lleva aro naranja; el activo, borde de tinta. La base es una
   estrella sobre tinta. Cuando se pisan, el mejor puntuado queda encima.
