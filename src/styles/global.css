@@ -118,7 +118,7 @@ a {
 /* ---------- Controls (panel de filtros) ---------- */
 .controls {
   display: grid;
-  grid-template-columns: minmax(0, 2.4fr) auto minmax(200px, 1fr);
+  grid-template-columns: minmax(0, 2.2fr) auto minmax(220px, 1fr);
   gap: 14px 28px;
   align-items: start;
   padding: 16px 20px;
@@ -1025,6 +1025,14 @@ input[type='range'] {
   grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
   gap: 16px 22px;
   margin-top: 16px;
+}
+
+/* En pantalla ancha, cuatro columnas fijas: Playa llena la fila y los grupos de dos
+   controles (Comunes, Ruta) quedan alineados con sus dos primeras columnas. */
+@media (min-width: 900px) {
+  .weights-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 
 /* Sliders de "ruta ideal": los dos campos-range se reparten y hacen wrap en móvil. */
