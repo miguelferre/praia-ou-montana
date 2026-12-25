@@ -168,8 +168,8 @@ Matriz de confusión, 537 casos (filas: consejo emitido; columnas: con lo observ
 | **Ambas**   | 17    | 6       | 180   | 203   |
 | Total       | 77    | 255     | 205   | 537   |
 
-El consejo se queda corto con la playa: 17 días dijo «ambas» y con lo observado habría
-dicho playa, frente a 4 al revés. Cuadra con la previsión de temperatura máxima, que
+El consejo se queda corto con la playa: en 17 casos dijo «ambas» y con lo observado
+habría dicho playa, frente a 4 al revés. Cuadra con la previsión de temperatura máxima, que
 sale 0,4 °C baja en el piloto del 2026-12-25.
 
 ### Desgloses
@@ -190,8 +190,8 @@ acierta en ese grupo.
 
 ### Cómo leerlo
 
-- **Con la previsión, el consejo coincide con el del tiempo real 9 de cada 10 días** y
-  nunca se equivoca de polo. Mejora a repetir el consejo de ayer en 6,5 puntos.
+- **Con la previsión, el consejo coincide con el del tiempo real en 9 de cada 10
+  casos** (un caso es un día para una base) y nunca se equivoca de polo. Mejora a repetir el consejo de ayer en 6,5 puntos.
 - **La ventaja está en verano.** De julio a septiembre el consejo cambia de un día a
   otro y la previsión ayuda (+9,9). De octubre a diciembre casi siempre toca montaña:
   repetir lo de ayer acierta el 94 % y la ventaja del motor no se puede demostrar.
@@ -211,7 +211,8 @@ acierta en ese grupo.
 ### Qué falta para saber si el consejo es bueno
 
 1. Guardar el consejo que se da cada día. Hecho desde este cambio:
-   `data/eval/verdict-log.jsonl` (hoy y mañana, con la hora de generación).
+   `data/eval/verdict-log.jsonl` (hoy y mañana, con la hora de generación; una línea
+   por base y por ejecución de la ingesta, así que un día puede tener varias).
 2. Repetir esta medición con un año entero: un semestre no cubre la primavera.
 3. Apuntar algunos días si el plan salió bien. Es lo único que mide el acierto de
    verdad, y no se puede automatizar.
