@@ -1,35 +1,56 @@
 import type { ReactNode } from 'react';
 import type { Dict } from '@/i18n';
 import type { VerdictResult } from '@/lib/verdict';
-import { hhmm, round, type ForecastPick } from '@/lib/ui/format';
+import { hhmm, round, scoreColor, scoreInk, type ForecastPick } from '@/lib/ui/format';
+
+/** Un destino recomendado: la nota en su color, el nombre y los datos del día. */
+function Pick({ name, total, specs }: { name: string; total: number; specs: ReactNode }) {
+  return (
+    <span className="why-item">
+      <span className="why-score" style={{ background: scoreColor(total), color: scoreInk(total) }}>
+        {round(total)}
+      </span>
+      <span className="why-text">
+        <b className="why-name">{name}</b>
+        <span className="why-specs">{specs}</span>
+      </span>
+    </span>
+  );
+}
 
 function why(v: VerdictResult, dict: Dict): ReactNode {
   const { beach, route } = v;
-  if (v.veredicto === 'ninguna') return dict.panel.noResults;
+  if (v.veredicto === 'ninguna') return <p className="why-none">{dict.panel.noResults}</p>;
 
   const beachBits = beach ? (
-    <span className="why-item">
-      <span className="why-name">
-        <b>{beach.playa.nombre}</b> ({round(beach.score.total)})
-      </span>
-      <span className="why-specs">
-        {beach.effectiveSunsetIso ? `${dict.card.sunset} ${hhmm(beach.effectiveSunsetIso)} · ` : ''}
-        {beach.tempAguaC !== undefined ? `${dict.verdict.water} ${round(beach.tempAguaC)}° · ` : ''}
-        {`${beach.travelMin} ${dict.verdict.minCar}`}
-      </span>
-    </span>
+    <Pick
+      name={beach.playa.nombre}
+      total={beach.score.total}
+      specs={
+        <>
+          {beach.effectiveSunsetIso
+            ? `${dict.card.sunset} ${hhmm(beach.effectiveSunsetIso)} · `
+            : ''}
+          {beach.tempAguaC !== undefined
+            ? `${dict.verdict.water} ${round(beach.tempAguaC)}° · `
+            : ''}
+          {`${beach.travelMin} ${dict.verdict.minCar}`}
+        </>
+      }
+    />
   ) : null;
 
   const routeBits = route ? (
-    <span className="why-item">
-      <span className="why-name">
-        <b>{route.ruta.nombre}</b> ({round(route.score.total)})
-      </span>
-      <span className="why-specs">
-        {route.ruta.km} km · {route.ruta.desnivelPosM} m {dict.card.elevation} · {route.travelMin}{' '}
-        {dict.verdict.minCar}
-      </span>
-    </span>
+    <Pick
+      name={route.ruta.nombre}
+      total={route.score.total}
+      specs={
+        <>
+          {route.ruta.km} km · {route.ruta.desnivelPosM} m {dict.card.elevation} · {route.travelMin}{' '}
+          {dict.verdict.minCar}
+        </>
+      }
+    />
   ) : null;
 
   if (v.veredicto === 'playa' && beachBits) return beachBits;
@@ -73,37 +94,44 @@ export function VerdictCard({
           ? dict.verdict.ambas
           : dict.verdict.ninguna;
 
+  const showMargin =
+    verdict.beach &&
+    verdict.route &&
+    (verdict.veredicto === 'playa' || verdict.veredicto === 'montana');
+  const showHandicap = verdict.seasonalHandicap > 0 && verdict.beach && verdict.route;
+
   return (
     <section className="verdict" data-kind={verdict.veredicto}>
-      <div className="verdict-scrim" aria-hidden="true" />
-      <div className="verdict-content">
+      <div className="verdict-head">
         <p className="verdict-eyebrow">{dict.verdict.heading}</p>
+        <h2 className="verdict-title">{title}</h2>
         {freshness === 'stale' && forecastDate && (
           <p className="verdict-stale" role="status">
-            🕒 {shortDate(forecastDate)} — {dict.verdict.staleNote}
+            {shortDate(forecastDate)} · {dict.verdict.staleNote}
           </p>
         )}
         {freshness === 'early' && (
           <p className="verdict-stale" role="status">
-            🕒 {dict.verdict.earlyNote}
+            {dict.verdict.earlyNote}
           </p>
         )}
-        <h2 className="verdict-title">{title}</h2>
+      </div>
+      <div className="verdict-body">
         <div className="verdict-why">{why(verdict, dict)}</div>
-        <div className="verdict-notes">
-          {verdict.beach &&
-            verdict.route &&
-            (verdict.veredicto === 'playa' || verdict.veredicto === 'montana') && (
+        {(showMargin || showHandicap) && (
+          <div className="verdict-notes">
+            {showMargin && (
               <p className="verdict-margin">
                 {dict.verdict.winsBy} {round(Math.abs(verdict.margin))}
               </p>
             )}
-          {verdict.seasonalHandicap > 0 && verdict.beach && verdict.route && (
-            <p className="verdict-handicap">
-              −{verdict.seasonalHandicap} {dict.verdict.handicap}
-            </p>
-          )}
-        </div>
+            {showHandicap && (
+              <p className="verdict-handicap">
+                −{verdict.seasonalHandicap} {dict.verdict.handicap}
+              </p>
+            )}
+          </div>
+        )}
       </div>
     </section>
   );

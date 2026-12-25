@@ -1,46 +1,74 @@
 /** Utilidades de presentación (puras). */
 
+/** Posición de una nota en la escala (0 = peor, 1 = mejor). Anclada al rango REAL en
+ *  que caen las notas (≈35–90: las playas de un día regular arriba de 35, las mejores
+ *  rutas de un día despejado cerca de 90), no a 0–100, para que un 72 y un 89 se
+ *  distingan de un vistazo. */
+const SCORE_MIN = 35;
+const SCORE_MAX = 90;
+function scoreT(total: number): number {
+  return Math.max(0, Math.min(1, (total - SCORE_MIN) / (SCORE_MAX - SCORE_MIN)));
+}
+
 /**
- * Color de la puntuación (OKLCH): rojo → naranja → verde. Anclado al rango REAL
- * en que caen las notas (≈35–72), no a 0–100, para que un 52 y un 63 se distingan
- * de un vistazo en vez de salir todos del mismo marrón.
+ * Color de la puntuación (OKLCH): la escala del martín pescador, de cian claro a azul
+ * noche. Más intenso = mejor. La mitad baja es clara (texto en tinta) y la alta oscura
+ * (texto blanco): el salto en el centro evita los azules medios, donde ni la tinta ni
+ * el blanco llegan a 4,5:1. Ver `scoreInk`.
  */
 export function scoreColor(total: number): string {
-  const t = Math.max(0, Math.min(1, (total - 35) / 37));
-  const hue = 25 + 115 * t; // 25 rojo → 140 verde
-  return `oklch(0.62 0.16 ${Math.round(hue)})`;
+  const t = scoreT(total);
+  const l = t < 0.5 ? 0.9 - 0.34 * t : 0.52 - 0.4 * (t - 0.5);
+  const c = 0.07 + 0.05 * t;
+  const h = 226 + 20 * t;
+  return `oklch(${l.toFixed(3)} ${c.toFixed(3)} ${h.toFixed(1)})`;
+}
+
+/** Color del texto que va encima de `scoreColor`: tinta en la mitad clara, blanco en la oscura. */
+export function scoreInk(total: number): string {
+  return scoreT(total) < 0.5 ? 'var(--tinta)' : '#fff';
 }
 
 /** Color neutro para un marcador sin dato en la métrica elegida (gris azulado). */
-export const NEUTRAL_MARKER = 'oklch(0.72 0.02 240)';
+export const NEUTRAL_MARKER = 'oklch(0.9 0.008 290)';
 
 /**
  * Escala de AZULES para la temperatura del agua, DINÁMICA por día: se normaliza sobre el
  * rango `[min,max]` de las playas visibles (lo calcula quien llama, con un span mínimo
  * para no exagerar diferencias triviales). Así el gradiente completo cubre el rango real
  * del día —que suele ser de pocos grados— y **1 °C se distingue** de un vistazo (fría =
- * cian claro apagado; cálida = azul profundo e intenso). L tope 0.72 para que el texto
- * blanco (con sombra) siga legible.
+ * cian claro apagado; cálida = azul profundo e intenso). Como la escala de puntuación,
+ * salta en el centro: la mitad fría es clara (texto en tinta) y la cálida oscura (texto
+ * blanco), para que el número se lea siempre a más de 4,5:1. Ver `waterInk`.
  */
 export function waterColor(tempAguaC: number, min: number, max: number): string {
-  const span = max - min;
-  const t = span > 0 ? Math.max(0, Math.min(1, (tempAguaC - min) / span)) : 0.5;
-  const l = 0.72 - 0.28 * t;
+  const t = waterT(tempAguaC, min, max);
+  const l = t < 0.5 ? 0.76 - 0.24 * t : 0.52 - 0.2 * (t - 0.5);
   const c = 0.05 + 0.12 * t;
   const h = 245 - 25 * t;
   return `oklch(${l.toFixed(3)} ${c.toFixed(3)} ${h.toFixed(1)})`;
 }
 
+/** Color del texto que va encima de `waterColor`. */
+export function waterInk(tempAguaC: number, min: number, max: number): string {
+  return waterT(tempAguaC, min, max) < 0.5 ? 'var(--tinta)' : '#fff';
+}
+
+function waterT(tempAguaC: number, min: number, max: number): number {
+  const span = max - min;
+  return span > 0 ? Math.max(0, Math.min(1, (tempAguaC - min) / span)) : 0.5;
+}
+
 /**
- * Escala de ATARDECER (dorado → naranja) para la hora de ocaso. Recibe `t` ya
- * normalizado [0,1] dentro del rango de ocasos visibles (más tarde = más naranja), no
- * la hora absoluta, porque ese rango cambia con la estación.
+ * Escala de ATARDECER para la hora de ocaso: del melocotón al naranja del martín
+ * pescador. Recibe `t` ya normalizado [0,1] dentro del rango de ocasos visibles (más
+ * tarde = más naranja), no la hora absoluta, porque ese rango cambia con la estación.
  */
 export function sunsetColor(t: number): string {
   const u = Math.max(0, Math.min(1, t));
-  const l = 0.72 - 0.14 * u;
-  const c = 0.13 + 0.04 * u;
-  const h = 88 - 43 * u;
+  const l = 0.84 - 0.18 * u;
+  const c = 0.11 + 0.07 * u;
+  const h = 68 - 28 * u;
   return `oklch(${l.toFixed(3)} ${c.toFixed(3)} ${h.toFixed(1)})`;
 }
 

@@ -1,6 +1,6 @@
 import type { Dict } from '@/i18n';
 import type { ScoredPlaya, ScoredRuta } from '@/lib/core/result';
-import { hhmm, round, scoreColor } from '@/lib/ui/format';
+import { hhmm, round, scoreColor, scoreInk } from '@/lib/ui/format';
 
 export type Tab = 'playa' | 'ruta';
 
@@ -36,7 +36,7 @@ export function DestinationList(props: Props) {
   const items = tab === 'playa' ? playas : rutas;
 
   return (
-    <div>
+    <div className="list-wrap">
       {items.length === 0 ? (
         <p className="muted list-empty">{dict.panel.noResults}</p>
       ) : (
@@ -70,7 +70,7 @@ export function DestinationList(props: Props) {
 
 function Badge({ total }: { total: number }) {
   return (
-    <span className="score-badge" style={{ background: scoreColor(total) }}>
+    <span className="score-badge" style={{ background: scoreColor(total), color: scoreInk(total) }}>
       {round(total)}
     </span>
   );

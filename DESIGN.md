@@ -1,72 +1,121 @@
 # Design
 
-Refleja lo que hay implementado (`src/styles/tokens.css` + `global.css`). Si cambias los tokens, actualiza esta ficha.
+Refleja lo que hay implementado (`src/styles/tokens.css`, `scene.css` y `global.css`). Si cambias los tokens o el dibujo, actualiza esta ficha.
 
 ## Theme
 
-Atlántico gallego de mañana cambiante. Luz fría y clara, granito y eucalipto, mar de ría.
-**Tema claro único** (se usa de día, al aire libre, para decidir): fondo nítido y frío,
-**nunca arena/cream** (ese tono cálido es el tic de IA que evitamos). La identidad la cargan
-**mar** y **monte** —los dos polos de la decisión— y el **sol** solo como acento.
+Una ría gallega en un día cualquiera: mar, monte y el cielo que toque. La identidad la
+cargan **el dibujo** de la cabecera y **la paleta del martín pescador** (picapeixe), que es
+un ave de aquí: azules de agua, el naranja del pecho y el verde oliva del liquen.
+**Tema claro único** (se usa de día, al aire libre, para decidir).
 
 > Modo oscuro: **no implementado** (no hay `prefers-color-scheme` en el CSS). Es trabajo
 > futuro; cuando se haga, debe ser una alternativa fiel, no un "look de herramienta".
 
-## Color (OKLCH)
+## Color
 
-Estrategia: **committed** sobre dos polos semánticos. Mar = playa, verde = montaña, ámbar = sol/acento.
-Todo color es un token en `tokens.css`; los componentes nunca llevan hex ni OKLCH suelto
-(excepción acotada: los textos claros sobre el héroe del veredicto, ver `global.css`).
+La paleta es la del **martín pescador** de la colección de aves de Miguel
+(`aves-paletas.json`, decisión D-028 de MIA), sobre la base fija de la colección. Los doce
+colores llegan en hex y viven en `tokens.css`; todo lo demás se deriva de ellos con
+`color-mix`. Los componentes nunca llevan un color suelto: usan un token.
 
-| Rol                     | Token              | Valor (claro)            |
-| ----------------------- | ------------------ | ------------------------ |
-| Fondo                   | `--bg`             | `oklch(0.984 0.005 225)` |
-| Superficie              | `--surface`        | `oklch(1 0 0)`           |
-| Panel                   | `--panel`          | `oklch(0.966 0.006 225)` |
-| Texto                   | `--ink`            | `oklch(0.26 0.022 240)`  |
-| Texto atenuado (≥4.5:1) | `--muted`          | `oklch(0.475 0.016 240)` |
-| Borde                   | `--border`         | `oklch(0.91 0.006 235)`  |
-| Mar / acento (playa)    | `--accent`/`--sea` | `oklch(0.53 0.1 215)`    |
-| Montaña                 | `--mountain`       | `oklch(0.52 0.11 150)`   |
-| Sol (acento)            | `--sun`            | `oklch(0.72 0.15 70)`    |
+| Rol                          | Token                               | Valor                |
+| ---------------------------- | ----------------------------------- | -------------------- |
+| Fondo (papel de la base)     | `--bg` / `--papel`                  | `#fbfaf6`            |
+| Superficie                   | `--surface`                         | `#fff`               |
+| Texto                        | `--ink` / `--tinta`                 | `#211f2b`            |
+| Texto atenuado (6,2:1)       | `--muted` / `--secundario`          | `#5f5c6c`            |
+| Borde                        | `--border` / `--linea`              | `#dedce2`            |
+| Acción y selección (6,3:1)   | `--accent` / `--mp-ala`             | `#0960a0`            |
+| Titular y azul profundo      | `--accent-deep` / `--mp-noche`      | `#023453`            |
+| Mar                          | `--sea` / `--mp-claro`, `--mp-cian` | `#2d92fa`, `#5eceff` |
+| Lo recomendado (solo marcas) | `--pick` / `--mp-naranja`           | `#da4200`            |
+| Sol y arena                  | `--sun` / `--mp-melocoton`          | `#ffb068`            |
+| Monte                        | `--mountain` / `--mp-liquen`        | `#847f10`            |
 
-Los marcadores del mapa cambian de **escala según la métrica** mostrada (todas en OKLCH,
-en `src/lib/ui/format.ts`): **puntuación** rojo→ámbar→verde (`scoreColor`, anclada al rango
-real de notas ≈35–72, anclas `--score-bad/-mid/-good`); **agua** una escala de azules
-(`waterColor`, fría clara → cálida profunda, normalizada sobre el rango del día con un
-span mínimo para que 1 °C se distinga); **ocaso** un atardecer dorado→naranja
-(`sunsetColor`, normalizado sobre el rango de ocasos visibles); **viaje** usa la puntuación.
-El texto blanco del marcador lleva sombra para seguir legible sobre los tonos claros. El
-color nunca es el único portador: el veredicto se nombra ("PRAIA"/"MONTAÑA").
+- **El naranja marca lo recomendado** y nada más: el aro del mejor marcador, el puesto 1
+  de la lista, el halo de la nota del veredicto, el sendero y el banderín del dibujo.
+  Sobre papel da 4,2:1: no se usa como texto de cuerpo ni como fondo de texto blanco.
+- **El papel de la base es un blanco cálido**, no un fondo arena. Viene con la paleta que
+  pidió Miguel (2026-12-25) y sustituye al blanco frío anterior; la regla contra el
+  fondo crema saturado sigue en pie.
+- **Escalas del mapa y de la lista** (`src/lib/ui/format.ts`, en OKLCH):
+  **puntuación**, de cian claro a azul noche (`scoreColor`; más intenso = mejor, anclada
+  al rango real de notas ≈35–90, con un salto en el centro para que el texto de encima
+  sea siempre tinta o blanco a más de 4,5:1, `scoreInk`); **agua**, una escala de azules
+  normalizada sobre el rango del día, con el mismo salto (`waterColor`, `waterInk`); **ocaso**, del melocotón al naranja
+  (`sunsetColor`); **viaje** usa la puntuación.
+- El color nunca es el único portador: el veredicto se nombra y cada nota lleva su número.
+
+## El dibujo
+
+`src/components/Scene.tsx` es una sola escena dibujada a mano en SVG: a la izquierda el
+cabo con el faro y la playa, en medio la ría con un velero y dos bateas, a la derecha el
+monte con su sendero, y un martín pescador posado en una estaca. Sustituye a las dos
+fotos de antes. Es decorativa (`aria-hidden`); el consejo se lee en el titular.
+
+- **El consejo decide dónde cae la luz** (`data-focus`): con PLAYA el sol está sobre el
+  mar, hay sombrilla y el monte queda en azules; con MONTAÑA el sol asoma tras la sierra,
+  el sendero y el banderín se encienden y el mar se calma; con empate, las dos mitades a
+  todo color; sin opciones cerca, la escena entera en una sola tinta.
+- **La previsión del destino recomendado decide el cielo** (`data-sky`, función pura
+  `sceneSky` en `src/lib/ui/scene.ts`): claro, nubes (cubierto ≥ 60 % o lluvia ≥ 30 %) o
+  lluvia (≥ 50 %). Con empate se pinta el cielo más benigno de los dos destinos.
+- **Recorte**: en pantalla ancha se ve entera; con poco ancho se enseña el lado del que
+  habla el consejo (`preserveAspectRatio`). El cielo de arriba es prescindible.
+- **Marca**: `Mark.tsx` y `public/favicon.svg` son la misma escena reducida a cuatro
+  piezas (sol, monte, mar, arena), redibujada para leerse a 16 px. `public/img/og.png`
+  es la escena en 1200×630 con el título; si el dibujo cambia, hay que volver a sacarla.
+- Colores y estados viven en `src/styles/scene.css`, siempre por token.
 
 ## Typography
 
 Eje de contraste serif + sans (no dos sans parecidas):
 
-- **Display**: `Newsreader` (serif variable) para el veredicto y títulos. `letter-spacing` negativo, `text-wrap: balance`.
+- **Display**: `Newsreader` (serif variable) para el veredicto. `letter-spacing` negativo, `text-wrap: balance`.
 - **Cuerpo/UI**: `Hanken Grotesk` + `system-ui`.
 - Sin gradient-text. Énfasis por peso y tamaño, no por degradado.
 
 ## Components
 
-- **Veredicto (héroe)**: tarjeta con **tinte de fondo suave** del polo ganador (`--sea-wash`/`--mountain-wash`/`--sun-wash`) sobre un scrim, y el titular en Newsreader. **Sin franja lateral de color** (`border-left` de acento está prohibido). El "Hoxe mellor…" es una entradilla en minúscula, no un eyebrow en mayúsculas. El destino recomendado va en un cristal con el nombre arriba y los datos debajo; el margen y la desventaja estacional de la playa, en una fila de notas (reglas legibles, no pesos ocultos). Sobre el titular puede aparecer el aviso de previsión no actualizada o calculada el día anterior.
-- **Marcadores de mapa**: pastilla con el dato elegido (puntuación/agua/sol/viaje); color = la escala de esa métrica (ver Color). Base = estrella ámbar. Cuando se pisan, el mejor puntuado queda encima.
-- **Controles de peso**: escala 1–5 con círculos numerados (`RatingControl`), navegable por teclado, con una ⓘ que explica cada factor. Los objetivos de ruta (km/desnivel) son sliders aparte (`RoutePrefs`), visibles solo cuando el modo incluye rutas.
-- **Orden de la página**: cabecera (con el conmutador ES/GL a la derecha) → veredicto → barra de controles → ajustes plegados → mapa y panel → metodología. El consejo es lo primero que se ve, también en el móvil.
-- **Barra de controles**: rejilla de tres columnas (base, modo, tiempo de viaje) con las etiquetas arriba y todos los controles a 40 px de alto; en pantallas estrechas pasa a una columna.
-- **Ajustes plegados**: pesos y ruta ideal viven en un `<details>` cerrado por defecto (se abre solo si el enlace trae ajustes propios). Dentro no hay cajas: una sola capa. Metodología usa el mismo plegable.
-- **Panel**: pestañas Playas/Rutas y recuento arriba, a la altura de la barra del mapa; debajo la ficha, la leyenda de color y la lista.
-- **Lista/fichas**: una sola capa. La lista es **una superficie con divisores**, no una tarjeta por fila: puesto, nota y datos. La fila activa se marca con el tinte de acento y el nombre en acento (sin franja lateral). **Nada de tarjetas anidadas**: las estadísticas de la ficha van en una fila limpia de tres columnas con divisores, no en cajitas dentro de la tarjeta.
-- **Etiquetas**: minúscula natural, pequeñas y `--muted`. **Nada de mayúsculas con tracking** como scaffolding en cada sección.
+- **Orden de la página**: cabecera (marca, título y conmutador ES/GL) → dibujo de borde a
+  borde → hoja del consejo, montada sobre el borde inferior del dibujo → controles →
+  ajustes plegados → mapa con su ficha y lista → metodología → pie.
+- **Hoja del consejo**: a la izquierda la entradilla y el titular en Newsreader; a la
+  derecha el destino recomendado (la nota en su color, el nombre y los datos del día) y
+  las notas legibles: el margen y la desventaja estacional de la playa. Bajo el titular
+  puede aparecer el aviso de previsión no actualizada o calculada el día anterior. El
+  texto va siempre sobre superficie lisa, nunca sobre el dibujo.
+- **Controles**: rejilla de tres columnas (base, modo, tiempo de viaje) a 40 px de alto.
+  **En el móvil van plegados** en un `<details>` cuyo resumen dice lo elegido (base, modo
+  y minutos): así el dibujo, el consejo y el mejor destino llenan la primera pantalla. En
+  pantalla ancha la barra va siempre abierta y el resumen no se pinta.
+- **Ajustes plegados**: pesos y ruta ideal, en un `<details>` cerrado por defecto (se
+  abre solo si el enlace trae ajustes propios). Metodología usa el mismo plegable.
+- **Mapa y ficha**: las pestañas Playas/Rutas y la métrica del mapa van en una misma
+  barra, encima del mapa. Debajo del mapa, la ficha del destino elegido.
+- **Marcadores**: pastilla con el dato elegido; fondo y texto, de la escala de esa
+  métrica. El recomendado lleva aro naranja; el activo, borde de tinta. La base es una
+  estrella sobre tinta. Cuando se pisan, el mejor puntuado queda encima.
+- **Lista**: una sola superficie con divisores: puesto, nombre con sus datos y, a la
+  derecha, la nota en su color. El primero lleva el puesto en naranja. En pantalla ancha
+  la lista ocupa el alto del mapa y su ficha y se desplaza por dentro, así las tres cosas
+  quedan a la vez en pantalla; en el móvil va entera, debajo.
+- **Controles de peso**: escala 1–5 con círculos numerados (`RatingControl`), navegable
+  por teclado, con una ⓘ que explica cada factor.
+- **Etiquetas**: minúscula natural, pequeñas y `--muted`.
 
 ## Layout & Motion
 
-- Métricas: `--radius 14px`, `--gap 18px`, `--maxw 1200px`, radios redondeados y con aire (referencia outdoor).
-- Rejillas responsive con `repeat(auto-fit, minmax(…))`.
+- Métricas: `--radius 14px`, `--radius-lg 22px`, `--gap 18px`, `--maxw 1200px`.
+- La página va a todo el ancho y el contenido en `.wrap`: el dibujo llega de borde a
+  borde sin sacar nada de su caja (sin `100vw`, que desborda con barra de desplazamiento).
 - Escala de z-index semántica (`--z-sticky/-overlay/-marker`), sin 999.
-- Motion intencional y discreto (`--ease-out`), con alternativa `prefers-reduced-motion` (respetada en `global.css`).
+- Motion intencional y discreto (`--ease-out`): el sol se desplaza al cambiar el consejo.
+  Con `prefers-reduced-motion` no hay transición (`global.css`).
 
-## Reglas duras heredadas de impeccable (no romper)
+## Reglas duras (no romper)
 
-Sin fondo arena/cream · sin `border-left` de acento · sin eyebrows en mayúsculas tracked ·
-sin tarjetas anidadas · sin gradient-text · contraste de cuerpo ≥ 4.5:1 · color por token OKLCH.
+Sin fondo arena o crema saturado · sin `border-left` de acento · sin eyebrows en
+mayúsculas tracked · sin tarjetas anidadas · sin gradient-text · contraste de texto
+≥ 4,5:1 · color siempre por token de la paleta · sin texto encima del dibujo.

@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Controls } from '@/components/Controls';
+import { Mark } from '@/components/Mark';
+import { Scene } from '@/components/Scene';
 import { DestinationCard } from '@/components/DestinationCard';
 import { Footer } from '@/components/Footer';
 import { DestinationList, PanelTabs, type Tab } from '@/components/DestinationList';
@@ -18,12 +20,16 @@ import type { GeoPlace } from '@/lib/data/geocode';
 import { fetchCustomTravel, type TravelPoint } from '@/lib/data/travel';
 import { plan } from '@/lib/planner';
 import { pickForecast } from '@/lib/ui/format';
+import { sceneSky } from '@/lib/ui/scene';
 import { effectiveTab } from '@/lib/ui/tab';
 import { CUSTOM_BASE_ID, readUrlState, writeUrlState } from '@/lib/ui/url-state';
 
 function idOf(it: ScoredItem): string {
   return it.kind === 'playa' ? it.playa.id : it.ruta.id;
 }
+
+// Ancho desde el que la barra de controles va siempre abierta (ver `.controls-fold`).
+const WIDE = '(min-width: 861px)';
 
 // Recorte de destinos mostrados en mapa/lista (el veredicto usa el ranking completo).
 const TOP = 40;
@@ -73,6 +79,17 @@ export default function Dashboard({ lang: initialLang = DEFAULT_LANG }: { lang?:
       initial.rutaPref.kmObjetivo !== DEFAULT_RUTA_PREF.kmObjetivo ||
       initial.rutaPref.desnivelObjetivo !== DEFAULT_RUTA_PREF.desnivelObjetivo,
   );
+  // En el móvil los controles van plegados: el consejo, el dibujo y el mejor destino
+  // llenan la primera pantalla. En pantalla ancha la barra va siempre abierta.
+  const [controlsOpen, setControlsOpen] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia(WIDE).matches,
+  );
+  useEffect(() => {
+    const mq = window.matchMedia(WIDE);
+    const sync = () => setControlsOpen(mq.matches);
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
   const [mapMetric, setMapMetric] = useState<MapMetric>('score');
   const [activeId, setActiveId] = useState<string | null>(null);
   const [date] = useState(() => new Date());
@@ -213,14 +230,14 @@ export default function Dashboard({ lang: initialLang = DEFAULT_LANG }: { lang?:
 
   if (loadError) {
     return (
-      <div className="app">
+      <div className="app wrap">
         <p className="card detail">⚠️ {loadError}</p>
       </div>
     );
   }
   if (!data || !base || !result) {
     return (
-      <div className="app">
+      <div className="app wrap">
         <p className="muted">{dict.loading}</p>
       </div>
     );
@@ -232,112 +249,154 @@ export default function Dashboard({ lang: initialLang = DEFAULT_LANG }: { lang?:
     effTab === 'playa' ? result.beaches.ranked.length : result.routes.ranked.length;
   const selected: ScoredItem | undefined = list.find((it) => idOf(it) === activeId) ?? list[0];
 
+  // El dibujo: el consejo decide dónde cae la luz; la previsión del destino recomendado,
+  // el cielo. Es solo presentación: no toca el consejo ni las notas.
+  const { verdict } = result;
+  const sky = sceneSky(
+    verdict.veredicto,
+    verdict.beach ? forecast?.[verdict.beach.playa.id] : undefined,
+    verdict.route ? forecast?.[verdict.route.ruta.id] : undefined,
+  );
+  const modeLabel =
+    modo === 'auto'
+      ? dict.controls.auto
+      : modo === 'solo_playa'
+        ? dict.controls.soloPlaya
+        : dict.controls.soloRuta;
   return (
     <div className="app">
-      <header className="app-header">
-        <div>
-          <h1 className="app-title">
-            Praia <span className="sep">ou</span> montaña
-          </h1>
-          <div className="app-tagline">{dict.tagline}</div>
+      <div className="lead" data-kind={verdict.veredicto}>
+        <div className="wrap">
+          <header className="app-header">
+            <div className="brand">
+              <Mark />
+              <div>
+                <h1 className="app-title">
+                  Praia <span className="sep">ou</span> montaña
+                </h1>
+                <div className="app-tagline">{dict.tagline}</div>
+              </div>
+            </div>
+            <div className="seg lang-toggle" role="group" aria-label="idioma">
+              <button aria-pressed={lang === 'es'} onClick={() => switchLang('es')}>
+                ES
+              </button>
+              <button aria-pressed={lang === 'gl'} onClick={() => switchLang('gl')}>
+                GL
+              </button>
+            </div>
+          </header>
         </div>
-        <div className="seg lang-toggle" role="group" aria-label="idioma">
-          <button aria-pressed={lang === 'es'} onClick={() => switchLang('es')}>
-            ES
-          </button>
-          <button aria-pressed={lang === 'gl'} onClick={() => switchLang('gl')}>
-            GL
-          </button>
+        <div className="lead-scene">
+          <Scene focus={verdict.veredicto} sky={sky} />
         </div>
-      </header>
-
-      <VerdictCard
-        verdict={result.verdict}
-        dict={dict}
-        freshness={forecastPick}
-        {...(latestDate !== undefined ? { forecastDate: latestDate } : {})}
-      />
-
-      <Controls
-        bases={basesForSelect}
-        baseId={baseId}
-        onBase={setBaseId}
-        onCustomBase={pickCustomBase}
-        modo={modo}
-        onModo={setModo}
-        requierePmr={requierePmr}
-        onPmr={setRequierePmr}
-        maxViajeMin={maxViajeMin}
-        onMax={setMaxViajeMin}
-        travelState={baseId === CUSTOM_BASE_ID ? travelState : 'idle'}
-        dict={dict}
-      />
-
-      <details
-        className="card settings"
-        open={settingsOpen}
-        onToggle={(e) => setSettingsOpen(e.currentTarget.open)}
-      >
-        <summary>
-          <h2 className="weights-title">{dict.sliders.title}</h2>
-        </summary>
-        <div className="settings-body">
-          <WeightSliders
-            pesos={pesos}
-            onChange={setPesos}
-            onReset={() => setPesos({ ...DEFAULT_PESOS })}
+        <div className="wrap lead-main">
+          <VerdictCard
+            verdict={verdict}
             dict={dict}
-          />
-
-          {modo !== 'solo_playa' && (
-            <RoutePrefs rutaPref={rutaPref} onChange={setRutaPref} dict={dict} />
-          )}
-        </div>
-      </details>
-
-      <div className="dashboard">
-        <div className="col-map">
-          <MapDashboard
-            base={base}
-            playas={playasTop}
-            rutas={rutasTop}
-            tab={effTab}
-            metric={mapMetric}
-            onMetric={setMapMetric}
-            activeId={selected ? idOf(selected) : null}
-            onSelect={setActiveId}
-            dict={dict}
-          />
-        </div>
-        <div className="col-panel">
-          <div className="panel-head">
-            {modo === 'auto' && <PanelTabs tab={effTab} onTab={setTab} dict={dict} />}
-            {totalEnRango > list.length && (
-              <span className="panel-count muted">{`${list.length} / ${totalEnRango}`}</span>
-            )}
-          </div>
-          {selected && <DestinationCard item={selected} base={base} dict={dict} />}
-          <div className="panel-bar" hidden={list.length === 0}>
-            <span className="score-legend" aria-hidden="true">
-              <span className="muted">{dict.panel.scoreLow}</span>
-              <span className="score-legend-bar" />
-              <span className="muted">{dict.panel.scoreHigh}</span>
-            </span>
-          </div>
-          <DestinationList
-            tab={effTab}
-            playas={playasTop}
-            rutas={rutasTop}
-            activeId={selected ? idOf(selected) : null}
-            onSelect={setActiveId}
-            dict={dict}
+            freshness={forecastPick}
+            {...(latestDate !== undefined ? { forecastDate: latestDate } : {})}
           />
         </div>
       </div>
 
-      <Methodology dict={dict} />
+      <div className="wrap">
+        <details
+          className="controls-fold"
+          open={controlsOpen}
+          onToggle={(e) => setControlsOpen(e.currentTarget.open)}
+        >
+          <summary>
+            <span className="fold-values">
+              <b>{base.nombre}</b>
+              <span>
+                {modeLabel} · {maxViajeMin} min
+              </span>
+            </span>
+          </summary>
+          <Controls
+            bases={basesForSelect}
+            baseId={baseId}
+            onBase={setBaseId}
+            onCustomBase={pickCustomBase}
+            modo={modo}
+            onModo={setModo}
+            requierePmr={requierePmr}
+            onPmr={setRequierePmr}
+            maxViajeMin={maxViajeMin}
+            onMax={setMaxViajeMin}
+            travelState={baseId === CUSTOM_BASE_ID ? travelState : 'idle'}
+            dict={dict}
+          />
+        </details>
 
-      <Footer dict={dict} />
+        <details
+          className="card settings"
+          open={settingsOpen}
+          onToggle={(e) => setSettingsOpen(e.currentTarget.open)}
+        >
+          <summary>
+            <h2 className="weights-title">{dict.sliders.title}</h2>
+          </summary>
+          <div className="settings-body">
+            <WeightSliders
+              pesos={pesos}
+              onChange={setPesos}
+              onReset={() => setPesos({ ...DEFAULT_PESOS })}
+              dict={dict}
+            />
+
+            {modo !== 'solo_playa' && (
+              <RoutePrefs rutaPref={rutaPref} onChange={setRutaPref} dict={dict} />
+            )}
+          </div>
+        </details>
+
+        <div className="dashboard">
+          <div className="col-map">
+            <MapDashboard
+              base={base}
+              playas={playasTop}
+              rutas={rutasTop}
+              tab={effTab}
+              metric={mapMetric}
+              onMetric={setMapMetric}
+              activeId={selected ? idOf(selected) : null}
+              onSelect={setActiveId}
+              lead={modo === 'auto' ? <PanelTabs tab={effTab} onTab={setTab} dict={dict} /> : null}
+              dict={dict}
+            />
+            {selected && <DestinationCard item={selected} base={base} dict={dict} />}
+          </div>
+          <div className="col-panel">
+            <div className="panel-head">
+              <h2 className="panel-title">
+                {effTab === 'playa' ? dict.panel.beaches : dict.panel.routes}
+              </h2>
+              {totalEnRango > list.length && (
+                <span className="panel-count muted">{`${list.length} / ${totalEnRango}`}</span>
+              )}
+              <span className="score-legend" aria-hidden="true" hidden={list.length === 0}>
+                <span className="muted">{dict.panel.scoreLow}</span>
+                <span className="score-legend-bar" />
+                <span className="muted">{dict.panel.scoreHigh}</span>
+              </span>
+            </div>
+            <DestinationList
+              tab={effTab}
+              playas={playasTop}
+              rutas={rutasTop}
+              activeId={selected ? idOf(selected) : null}
+              onSelect={setActiveId}
+              dict={dict}
+            />
+          </div>
+        </div>
+
+        <Methodology dict={dict} />
+
+        <Footer dict={dict} />
+      </div>
     </div>
   );
 }

@@ -1,0 +1,310 @@
+/* Escena del veredicto: una ría gallega dibujada a mano en SVG (src/components/Scene.tsx).
+   Una sola escena; el consejo decide dónde cae la luz (`data-focus`) y la previsión del
+   destino recomendado decide el cielo (`data-sky`). Todo color sale de la paleta. */
+.scene {
+  display: block;
+  width: 100%;
+  height: 100%;
+
+  /* Cielo y sol */
+  --sc-sky: color-mix(in oklch, var(--mp-cian) 30%, var(--papel));
+  --sc-sky-low: color-mix(in oklch, var(--mp-cian) 10%, var(--papel));
+  --sc-sun: var(--mp-melocoton);
+  --sc-sun-halo: color-mix(in oklch, var(--mp-melocoton) 36%, var(--papel));
+  --sc-cloud: var(--papel);
+  --sc-cloud-2: color-mix(in oklch, var(--mp-ala) 12%, var(--papel));
+
+  /* Lejos: islas y sierras, cada plano un paso más intenso */
+  --sc-far: color-mix(in oklch, var(--mp-ala) 26%, var(--sc-sky));
+  --sc-mid: color-mix(in oklch, var(--mp-ala) 52%, var(--sc-sky));
+
+  /* Mar: tres bandas, de la línea del horizonte a la orilla */
+  --sc-sea1: color-mix(in oklch, var(--mp-cian) 78%, var(--papel));
+  --sc-sea2: var(--mp-claro);
+  --sc-sea3: var(--mp-ala);
+  --sc-foam: var(--papel);
+
+  /* Playa */
+  --sc-sand: color-mix(in oklch, var(--mp-melocoton) 46%, var(--papel));
+  --sc-sand-2: color-mix(in oklch, var(--mp-melocoton) 78%, var(--papel));
+  --sc-rock: color-mix(in oklch, var(--mp-noche) 62%, var(--sc-sky));
+
+  /* Monte */
+  --sc-hill: color-mix(in oklch, var(--mp-liquen) 74%, var(--papel));
+  --sc-cape: var(--mp-liquen);
+  --sc-hill-2: var(--mp-liquen);
+  --sc-tree: color-mix(in oklab, var(--mp-noche) 62%, var(--mp-liquen));
+  --sc-hill-hi: color-mix(in oklab, var(--mp-liquen-claro) 26%, var(--sc-hill));
+  --sc-stone: color-mix(in oklch, var(--linea) 60%, var(--papel));
+  --sc-trail: var(--papel);
+
+  /* Tinta y acento */
+  --sc-ink: var(--mp-noche);
+  --sc-accent: var(--mp-naranja);
+  --sc-paper: var(--papel);
+}
+
+/* ----- Dónde cae la luz ----- */
+/* Playa: el monte se queda en segundo plano, en azules. */
+.scene[data-focus='playa'] {
+  --sc-hill: color-mix(in oklch, var(--mp-ala) 46%, var(--sc-sky));
+  --sc-hill-2: color-mix(in oklch, var(--mp-ala) 68%, var(--sc-sky));
+  --sc-tree: color-mix(in oklch, var(--mp-noche) 60%, var(--sc-sky));
+  --sc-trail: color-mix(in oklch, var(--papel) 60%, var(--sc-hill));
+  --sc-hill-hi: color-mix(in oklab, var(--papel) 20%, var(--sc-hill));
+}
+
+/* Monte: el mar se calma y la arena pierde color. */
+.scene[data-focus='montana'] {
+  --sc-sea1: color-mix(in oklch, var(--mp-cian) 44%, var(--papel));
+  --sc-sea2: color-mix(in oklch, var(--mp-claro) 52%, var(--sc-sky));
+  --sc-sea3: color-mix(in oklch, var(--mp-ala) 62%, var(--sc-sky));
+  --sc-sand: color-mix(in oklch, var(--mp-melocoton) 22%, var(--papel));
+  --sc-sand-2: color-mix(in oklch, var(--mp-melocoton) 40%, var(--papel));
+  --sc-trail: var(--mp-naranja);
+  --sc-cape: color-mix(in oklab, var(--mp-liquen) 50%, var(--papel));
+}
+
+/* Sin opciones cerca: la misma escena en una sola tinta, sin sol ni acentos. */
+.scene[data-focus='ninguna'] {
+  --sc-sky: color-mix(in oklch, var(--linea) 46%, var(--papel));
+  --sc-sky-low: var(--papel);
+  --sc-far: color-mix(in oklch, var(--mp-noche) 12%, var(--sc-sky));
+  --sc-mid: color-mix(in oklch, var(--mp-noche) 22%, var(--sc-sky));
+  --sc-sea1: color-mix(in oklch, var(--mp-noche) 10%, var(--papel));
+  --sc-sea2: color-mix(in oklch, var(--mp-noche) 20%, var(--papel));
+  --sc-sea3: color-mix(in oklch, var(--mp-noche) 32%, var(--papel));
+  --sc-sand: color-mix(in oklch, var(--linea) 30%, var(--papel));
+  --sc-sand-2: color-mix(in oklch, var(--linea) 70%, var(--papel));
+  --sc-hill: color-mix(in oklch, var(--mp-noche) 30%, var(--papel));
+  --sc-hill-2: color-mix(in oklch, var(--mp-noche) 44%, var(--papel));
+  --sc-hill-hi: color-mix(in oklab, var(--papel) 24%, var(--sc-hill));
+  --sc-cape: color-mix(in oklch, var(--mp-noche) 40%, var(--papel));
+  --sc-tree: color-mix(in oklch, var(--mp-noche) 62%, var(--papel));
+  --sc-rock: color-mix(in oklch, var(--mp-noche) 50%, var(--papel));
+  --sc-trail: var(--papel);
+  --sc-accent: color-mix(in oklch, var(--mp-noche) 62%, var(--papel));
+}
+
+/* ----- El cielo ----- */
+.scene[data-sky='nubes'] {
+  --sc-sky: color-mix(in oklch, var(--mp-cian) 16%, var(--papel));
+  --sc-sun-halo: color-mix(in oklch, var(--mp-melocoton) 20%, var(--papel));
+}
+
+.scene[data-sky='lluvia'] {
+  --sc-sky: color-mix(in oklch, var(--mp-noche) 20%, var(--papel));
+  --sc-sky-low: color-mix(in oklch, var(--mp-noche) 9%, var(--papel));
+  --sc-cloud: color-mix(in oklch, var(--mp-noche) 34%, var(--papel));
+  --sc-cloud-2: color-mix(in oklch, var(--mp-noche) 50%, var(--papel));
+  --sc-far: color-mix(in oklch, var(--mp-noche) 30%, var(--sc-sky));
+  --sc-mid: color-mix(in oklch, var(--mp-noche) 48%, var(--sc-sky));
+  --sc-sea1: color-mix(in oklch, var(--mp-ala) 40%, var(--sc-sky));
+  --sc-sea2: color-mix(in oklch, var(--mp-ala) 72%, var(--sc-sky));
+  --sc-sea3: color-mix(in oklch, var(--mp-noche) 80%, var(--mp-ala));
+  --sc-sand: color-mix(in oklab, var(--mp-melocoton) 30%, var(--sc-sky));
+  --sc-sand-2: color-mix(in oklab, var(--mp-melocoton) 48%, var(--sc-sky));
+  --sc-hill: color-mix(in oklab, var(--mp-liquen) 66%, var(--sc-sky));
+  --sc-hill-2: color-mix(in oklab, var(--mp-liquen) 80%, var(--mp-noche));
+  --sc-cape: color-mix(in oklab, var(--mp-liquen) 74%, var(--sc-sky));
+}
+
+/* ----- Piezas ----- */
+.s-sky {
+  fill: var(--sc-sky);
+}
+.s-sky-low {
+  fill: var(--sc-sky-low);
+}
+.s-far {
+  fill: var(--sc-far);
+}
+.s-mid {
+  fill: var(--sc-mid);
+}
+.s-sea1 {
+  fill: var(--sc-sea1);
+}
+.s-sea2 {
+  fill: var(--sc-sea2);
+}
+.s-sea3 {
+  fill: var(--sc-sea3);
+}
+.s-sand {
+  fill: var(--sc-sand);
+}
+.s-sand-2 {
+  fill: var(--sc-sand-2);
+}
+.s-rock {
+  fill: var(--sc-rock);
+}
+.s-hill {
+  fill: var(--sc-hill);
+}
+.s-hill-2 {
+  fill: var(--sc-hill-2);
+}
+.s-cape {
+  fill: var(--sc-cape);
+}
+.s-shallow {
+  fill: var(--sc-sea1);
+}
+.s-hill-hi {
+  fill: var(--sc-hill-hi);
+}
+.s-tree {
+  fill: var(--sc-tree);
+}
+.s-stone {
+  fill: var(--sc-stone);
+}
+.s-ink {
+  fill: var(--sc-ink);
+}
+.s-accent {
+  fill: var(--sc-accent);
+}
+.s-paper {
+  fill: var(--sc-paper);
+}
+.s-cyan {
+  fill: var(--mp-cian);
+}
+.s-blue {
+  fill: var(--mp-ala);
+}
+.s-sun {
+  fill: var(--sc-sun);
+}
+.s-sun-halo {
+  fill: var(--sc-sun-halo);
+}
+.s-cloud {
+  fill: var(--sc-cloud);
+}
+.s-cloud-2 {
+  fill: var(--sc-cloud-2);
+}
+
+.s-foam,
+.s-wave,
+.s-trail,
+.s-glint,
+.s-pole,
+.s-ray {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.s-foam {
+  stroke: var(--sc-foam);
+  stroke-width: 6;
+}
+.s-wave {
+  stroke: var(--sc-foam);
+  stroke-width: 3;
+}
+.s-trail {
+  stroke: var(--sc-trail);
+  stroke-width: 5;
+  stroke-dasharray: 1 12;
+}
+.s-glint {
+  stroke: var(--sc-sun);
+  stroke-width: 4;
+}
+.s-ray {
+  stroke: var(--sc-sun);
+  stroke-width: 5;
+}
+.s-pole {
+  stroke: var(--sc-ink);
+  stroke-width: 3;
+}
+.s-drop {
+  stroke: color-mix(in oklch, var(--mp-noche) 46%, var(--papel));
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+/* ----- Qué aparece en cada estado ----- */
+/* Sol: sobre el mar (playa), asomando tras la sierra (monte) o en medio (ambas). */
+.s-sun-g,
+.s-glint-g {
+  transform: translate(648px, 222px);
+  transition: transform 0.6s var(--ease-out);
+}
+.scene[data-focus='playa'] .s-sun-g {
+  transform: translate(372px, 226px);
+}
+.scene[data-focus='montana'] .s-sun-g {
+  transform: translate(1066px, 246px);
+}
+.s-glint-g {
+  transform: translate(648px, 0);
+}
+.scene[data-focus='playa'] .s-glint-g {
+  transform: translate(372px, 0);
+}
+.s-rays,
+.scene[data-focus='montana'] .s-glint-g,
+.scene[data-focus='ninguna'] .s-sun-g,
+.scene[data-focus='ninguna'] .s-glint-g,
+.scene[data-sky='lluvia'] .s-sun-g,
+.scene[data-sky='lluvia'] .s-glint-g,
+.scene[data-sky='nubes'] .s-glint-g {
+  display: none;
+}
+.scene[data-focus='montana'] .s-rays {
+  display: inline;
+}
+.scene[data-sky='nubes'] .s-rays {
+  display: none;
+}
+
+/* Nubes: una suelta con cielo claro; el banco entero con nubes o lluvia. */
+.s-bank,
+.s-rain {
+  display: none;
+}
+.scene[data-sky='nubes'] .s-bank,
+.scene[data-sky='lluvia'] .s-bank,
+.scene[data-sky='lluvia'] .s-rain {
+  display: inline;
+}
+
+/* La sombrilla y la toalla solo salen cuando el plan es de playa y no llueve. */
+.s-beach-kit {
+  display: none;
+}
+.scene[data-focus='playa']:not([data-sky='lluvia']) .s-beach-kit,
+.scene[data-focus='ambas']:not([data-sky='lluvia']) .s-beach-kit {
+  display: inline;
+}
+
+/* El banderín de la cima solo se enciende cuando el plan es de monte. */
+.scene[data-focus='playa'] .s-flag,
+.scene[data-focus='ninguna'] .s-flag {
+  display: none;
+}
+
+/* Degradado del cielo y trazo del lomo del pájaro. */
+.s-stop-a {
+  stop-color: var(--sc-sky);
+}
+.s-stop-b {
+  stop-color: var(--sc-sky-low);
+}
+.s-streak {
+  fill: none;
+  stroke: var(--mp-cian);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.scene[data-sky='nubes'] .s-lone,
+.scene[data-sky='lluvia'] .s-lone {
+  display: none;
+}

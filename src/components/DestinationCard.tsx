@@ -1,7 +1,7 @@
 import type { Dict } from '@/i18n';
 import type { ScoredItem } from '@/lib/core/result';
 import type { Base, TideEvent } from '@/lib/core/types';
-import { hhmm, round, scoreColor, uvLevel } from '@/lib/ui/format';
+import { hhmm, round, scoreColor, scoreInk, uvLevel } from '@/lib/ui/format';
 
 function mapsDirUrl(base: Base, lat: number, lon: number): string {
   return `https://www.google.com/maps/dir/?api=1&origin=${base.lat},${base.lon}&destination=${lat},${lon}&travelmode=driving`;
@@ -92,7 +92,10 @@ export function DestinationCard({
             <h3>{p.nombre}</h3>
             <div className="muted">{p.concello}</div>
           </div>
-          <span className="score-badge" style={{ background: scoreColor(item.score.total) }}>
+          <span
+            className="score-badge"
+            style={{ background: scoreColor(item.score.total), color: scoreInk(item.score.total) }}
+          >
             {round(item.score.total)}
           </span>
         </header>
@@ -142,7 +145,10 @@ export function DestinationCard({
           <h3>{r.nombre}</h3>
           <div className="muted">{r.concello}</div>
         </div>
-        <span className="score-badge" style={{ background: scoreColor(item.score.total) }}>
+        <span
+          className="score-badge"
+          style={{ background: scoreColor(item.score.total), color: scoreInk(item.score.total) }}
+        >
           {round(item.score.total)}
         </span>
       </header>

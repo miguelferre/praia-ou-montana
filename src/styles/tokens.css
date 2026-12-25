@@ -1,47 +1,63 @@
-/* Tokens de diseño (OKLCH). Paleta CLARA y restringida (registro "product").
-   Identidad atlántica: mar-teal de acento, monte y sol como semánticos del veredicto.
-   La calidez/amabilidad la cargan el acento, las formas y la tipografía — NUNCA un
-   fondo crema/arena (anti-referencia de PRODUCT.md). Ver DESIGN.md. */
+/* Tokens de diseño. Paleta del martín pescador (picapeixe) sobre la base fija de la
+   colección de aves de Miguel (`~/.claude/paletas/aves-paletas.json`, D-028 de MIA).
+   Los ocho colores del ave y los cuatro de la base llegan en hex y son la única fuente:
+   todo lo demás se deriva de ellos con `color-mix` en OKLCH. Ver DESIGN.md. */
 :root {
-  /* Superficies: blanco frío y nítido + una segunda capa neutra para paneles */
-  --bg: oklch(0.984 0.005 225);
-  --surface: oklch(1 0 0);
-  --panel: oklch(0.966 0.006 225);
-  --surface-2: oklch(0.95 0.007 225);
-  --ink: oklch(0.26 0.022 240);
+  /* Base fija de la colección */
+  --papel: #fbfaf6;
+  --tinta: #211f2b;
+  --secundario: #5f5c6c;
+  --linea: #dedce2;
+
+  /* Martín pescador: plumaje y entorno */
+  --mp-noche: #023453;
+  --mp-ala: #0960a0;
+  --mp-claro: #2d92fa;
+  --mp-cian: #5eceff;
+  --mp-naranja: #da4200;
+  --mp-melocoton: #ffb068;
+  --mp-liquen: #847f10;
+  --mp-liquen-claro: #eae254;
+
+  /* Superficies: papel de fondo, blanco para lo que se lee y una capa de panel */
+  --bg: var(--papel);
+  --surface: #fff;
+  --panel: color-mix(in oklch, var(--linea) 34%, var(--papel));
+  --surface-2: color-mix(in oklch, var(--linea) 70%, var(--papel));
+  --ink: var(--tinta);
   --text: var(--ink);
-  --muted: oklch(0.475 0.016 240);
-  --border: oklch(0.91 0.006 235);
-  --border-strong: oklch(0.84 0.009 235);
-  --shadow: oklch(0.4 0.04 240 / 0.1);
-  --shadow-lg: oklch(0.4 0.04 240 / 0.14);
+  --muted: var(--secundario);
+  --border: var(--linea);
+  --border-strong: color-mix(in oklch, var(--secundario) 38%, var(--linea));
+  --shadow: color-mix(in oklch, var(--mp-noche) 12%, transparent);
+  --shadow-lg: color-mix(in oklch, var(--mp-noche) 18%, transparent);
 
-  /* Acento único (acciones, selección, foco) + semánticos de la dualidad */
-  --accent: oklch(0.53 0.1 215);
-  --accent-deep: oklch(0.45 0.11 218);
-  --accent-wash: oklch(0.53 0.1 215 / 0.1);
-  --sea: var(--accent);
-  --mountain: oklch(0.52 0.11 150);
-  --sun: oklch(0.72 0.15 70);
+  /* Acción y selección: azul ala (papel `enlace` de la paleta, 6,3:1 sobre papel).
+     Lo recomendado se marca con el naranja del pecho; nunca como texto de cuerpo. */
+  --accent: var(--mp-ala);
+  --accent-deep: var(--mp-noche);
+  --accent-wash: color-mix(in oklch, var(--mp-cian) 22%, var(--papel));
+  --pick: var(--mp-naranja);
+  --pick-wash: color-mix(in oklch, var(--mp-melocoton) 30%, var(--papel));
 
-  /* Tintes del héroe (fondo del veredicto según el polo ganador) */
-  --sea-wash: oklch(0.53 0.1 215 / 0.09);
-  --mountain-wash: oklch(0.52 0.11 150 / 0.1);
-  --sun-wash: oklch(0.72 0.15 70 / 0.13);
+  /* Los dos polos de la decisión y el sol */
+  --sea: var(--mp-claro);
+  --mountain: var(--mp-liquen);
+  --sun: var(--mp-melocoton);
 
-  /* Escala de puntuación (se interpola en JS) */
-  --score-bad: oklch(0.58 0.16 25);
-  --score-mid: oklch(0.72 0.14 70);
-  --score-good: oklch(0.6 0.13 150);
+  /* Escala de puntuación: papel `escala` de la paleta (cian → azul noche). Más
+     intenso = mejor. La interpola `scoreColor` en `src/lib/ui/format.ts`; aquí queda
+     el extremo que usa la leyenda del mapa. */
+  --score-high: var(--mp-noche);
 
-  /* Tipografía: una grotesca para la UI; serif SOLO para el héroe del veredicto */
+  /* Tipografía: una grotesca para la UI; serif SOLO para el veredicto */
   --font-display: 'Newsreader Variable', Georgia, 'Times New Roman', serif;
   --font-sans: 'Hanken Grotesk Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-  /* Métricas — redondeadas y con aire (referencia outdoor) */
+  /* Métricas */
   --radius: 14px;
   --radius-sm: 10px;
-  --radius-lg: 20px;
+  --radius-lg: 22px;
   --radius-pill: 999px;
   --gap: 18px;
   --maxw: 1200px;

@@ -1,10 +1,19 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import maplibregl from 'maplibre-gl';
 import type { Dict } from '@/i18n';
 import type { ScoredPlaya, ScoredRuta } from '@/lib/core/result';
 import { GALICIA_CENTER } from '@/lib/core/geo';
 import type { Base } from '@/lib/core/types';
-import { hhmm, NEUTRAL_MARKER, round, scoreColor, sunsetColor, waterColor } from '@/lib/ui/format';
+import {
+  hhmm,
+  NEUTRAL_MARKER,
+  round,
+  scoreColor,
+  scoreInk,
+  sunsetColor,
+  waterColor,
+  waterInk,
+} from '@/lib/ui/format';
 
 // Estilo de mapa gratuito y sin API key.
 const STYLE = 'https://tiles.openfreemap.org/styles/liberty';
@@ -22,6 +31,8 @@ interface Props {
   onMetric: (m: MapMetric) => void;
   activeId: string | null;
   onSelect: (id: string) => void;
+  /** Lo que va delante en la barra del mapa (las pestañas Playas / Rutas). */
+  lead?: ReactNode;
   dict: Dict;
 }
 
@@ -42,6 +53,18 @@ function routeLabel(r: ScoredRuta, metric: MapMetric): string {
   return metric === 'viaje' ? `${r.travelMin}'` : `${round(r.score.total)}`;
 }
 
+/** Fondo y color de texto de un marcador. */
+interface MarkerPaint {
+  bg: string;
+  ink: string;
+}
+const INK = 'var(--tinta)';
+const NO_DATA: MarkerPaint = { bg: NEUTRAL_MARKER, ink: INK };
+const scorePaint = (total: number): MarkerPaint => ({
+  bg: scoreColor(total),
+  ink: scoreInk(total),
+});
+
 /** Rangos dinámicos (agua, ocaso) de las playas visibles, para normalizar el color. */
 interface MarkerRanges {
   sunMin: number;
@@ -55,23 +78,26 @@ interface MarkerRanges {
  * ocaso, ambos normalizados sobre el rango del día (`MarkerRanges`), y la escala de
  * puntuación para score/viaje. Sin dato en la métrica, gris neutro.
  */
-function beachMarkerColor(p: ScoredPlaya, metric: MapMetric, r: MarkerRanges): string {
+function beachMarkerColor(p: ScoredPlaya, metric: MapMetric, r: MarkerRanges): MarkerPaint {
   if (metric === 'agua') {
-    return p.tempAguaC !== undefined
-      ? waterColor(p.tempAguaC, r.aguaMin, r.aguaMax)
-      : NEUTRAL_MARKER;
+    if (p.tempAguaC === undefined) return NO_DATA;
+    return {
+      bg: waterColor(p.tempAguaC, r.aguaMin, r.aguaMax),
+      ink: waterInk(p.tempAguaC, r.aguaMin, r.aguaMax),
+    };
   }
   if (metric === 'sol') {
-    if (!p.effectiveSunsetIso) return NEUTRAL_MARKER;
+    if (!p.effectiveSunsetIso) return NO_DATA;
     const span = r.sunMax - r.sunMin;
     const t = span > 0 ? (new Date(p.effectiveSunsetIso).getTime() - r.sunMin) / span : 0.5;
-    return sunsetColor(t);
+    // Del melocotón al naranja: la tinta se lee sobre toda la escala.
+    return { bg: sunsetColor(t), ink: INK };
   }
-  return scoreColor(p.score.total);
+  return scorePaint(p.score.total);
 }
 
 export function MapDashboard(props: Props) {
-  const { base, playas, rutas, tab, metric, onMetric, activeId, onSelect, dict } = props;
+  const { base, playas, rutas, tab, metric, onMetric, activeId, onSelect, lead, dict } = props;
   // Agua y ocaso no aplican a rutas: en esa pestaña la métrica efectiva cae a 'score'
   // (y sus botones se deshabilitan) para que no queden inertes pero pulsables (F23).
   const effectiveMetric: MapMetric =
@@ -119,14 +145,17 @@ export function MapDashboard(props: Props) {
       id: string,
       lat: number,
       lon: number,
-      bg: string,
+      paint: MarkerPaint,
       label: string,
       isRuta: boolean,
     ) => {
       const el = document.createElement('button');
       el.type = 'button';
-      el.className = `marker${isRuta ? ' ruta' : ''}${activeIdRef.current === id ? ' is-active' : ''}`;
-      el.style.background = bg;
+      // El primero de la lista es el recomendado: lleva el aro naranja.
+      const top = markersRef.current.length === 0 ? ' is-top' : '';
+      el.className = `marker${isRuta ? ' ruta' : ''}${top}${activeIdRef.current === id ? ' is-active' : ''}`;
+      el.style.background = paint.bg;
+      el.style.color = paint.ink;
       // Las listas llegan ordenadas de mejor a peor: el mejor queda encima cuando los
       // marcadores se pisan (antes el orden del DOM dejaba encima a los peores).
       el.style.zIndex = String(Math.max(1, 200 - markersRef.current.length));
@@ -188,7 +217,7 @@ export function MapDashboard(props: Props) {
           r.ruta.id,
           r.ruta.latInicio,
           r.ruta.lonInicio,
-          scoreColor(r.score.total),
+          scorePaint(r.score.total),
           routeLabel(r, effectiveMetric),
           true,
         );
@@ -197,8 +226,7 @@ export function MapDashboard(props: Props) {
 
     // Marcador de la base.
     const baseEl = document.createElement('div');
-    baseEl.className = 'marker';
-    baseEl.style.background = 'var(--accent)';
+    baseEl.className = 'marker marker-base';
     // La base siempre a la vista: por encima de los destinos (1–200), por debajo del activo.
     baseEl.style.zIndex = '300';
     baseEl.textContent = '★';
@@ -223,32 +251,35 @@ export function MapDashboard(props: Props) {
   return (
     <div>
       <div className="map-toolbar">
-        <span className="map-toolbar-cap">{dict.map.show}</span>
-        <div className="seg" role="group" aria-label={dict.map.show}>
-          {MAP_METRICS.map((m) => {
-            const disabled = tab === 'ruta' && (m === 'agua' || m === 'sol');
-            return (
-              <button
-                key={m}
-                type="button"
-                aria-pressed={effectiveMetric === m}
-                disabled={disabled}
-                onClick={() => onMetric(m)}
-              >
-                {dict.map[m]}
-              </button>
-            );
-          })}
+        {lead}
+        <div className="map-metric">
+          <span className="map-toolbar-cap">{dict.map.show}</span>
+          <div className="seg" role="group" aria-label={dict.map.show}>
+            {MAP_METRICS.map((m) => {
+              const disabled = tab === 'ruta' && (m === 'agua' || m === 'sol');
+              return (
+                <button
+                  key={m}
+                  type="button"
+                  aria-pressed={effectiveMetric === m}
+                  disabled={disabled}
+                  onClick={() => onMetric(m)}
+                >
+                  {dict.map[m]}
+                </button>
+              );
+            })}
+          </div>
         </div>
       </div>
       <div className="map" ref={containerRef} role="application" aria-label={dict.map.aria} />
       <div className="map-legend">
         <span>
-          <span className="legend-dot" style={{ background: 'var(--accent)' }} />
+          <span className="legend-dot legend-base" />
           {base.nombre}
         </span>
         <span>
-          <span className="legend-dot" style={{ background: 'var(--score-good)' }} />
+          <span className="legend-dot legend-dest" />
           {tab === 'playa' ? dict.panel.beaches : dict.panel.routes}
         </span>
       </div>

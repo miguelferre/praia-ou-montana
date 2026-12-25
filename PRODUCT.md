@@ -27,7 +27,7 @@ de verano mediterráneo. Tres palabras: **práctico · galego · honesto**.
 ## Anti-references
 
 - **App del tiempo genérica** (azul corporativo, iconos de nube, cero criterio).
-- **Cliché SaaS "editorial" cream/sand/paper** — el fondo arena tibio es justo el tic de IA a evitar.
+- **Cliché SaaS "editorial" cream/sand** — el fondo arena tibio es justo el tic de IA a evitar. El fondo es el papel de la paleta de aves de Miguel (un blanco apenas cálido), no un crema.
 - **Caja negra**: nada de recomendaciones sin desglose. Si no se explica, no se muestra.
 - Postal mediterránea dorada: esto es el Atlántico, no la Toscana.
 
@@ -35,7 +35,7 @@ de verano mediterráneo. Tres palabras: **práctico · galego · honesto**.
 
 1. **Explica el porqué (PAIR).** Cada puntuación enseña su desglose; los pesos son del usuario.
 2. **La dualidad ES el sistema.** Playa y montaña son dos polos de color y de lectura, no un detalle.
-3. **Atlántico, no dorado.** Mar y monte cargan la identidad; el sol es solo un acento.
+3. **Atlántico, no dorado.** Mar y monte cargan la identidad, en un dibujo propio con la paleta del martín pescador; el sol es solo un acento.
 4. **Función primero.** El veredicto y el mapa mandan; nada compite con ellos.
 5. **Bilingüe sin fricción.** Galego y castellano de primera, no una traducción de relleno.
 

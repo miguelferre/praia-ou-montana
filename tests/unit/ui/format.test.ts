@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { baseTravelHint, hhmm, sunsetColor, waterColor } from '@/lib/ui/format';
+import {
+  baseTravelHint,
+  hhmm,
+  scoreColor,
+  scoreInk,
+  sunsetColor,
+  waterColor,
+  waterInk,
+} from '@/lib/ui/format';
 
 const COVERAGE = 150;
 
@@ -23,7 +31,15 @@ describe('waterColor / sunsetColor — escalas de color del mapa', () => {
   });
 
   it('rango degenerado (span 0) usa el punto medio sin romper', () => {
-    expect(lightness(waterColor(18, 18, 18))).toBeCloseTo(0.58, 2); // t=0.5 → L 0.58
+    expect(lightness(waterColor(18, 18, 18))).toBeCloseTo(0.52, 2); // t=0.5 → L 0.52
+  });
+
+  it('el número se lee: tinta sobre la mitad fría (clara), blanco sobre la cálida (oscura)', () => {
+    for (let c = 15; c <= 20; c += 0.25) {
+      const l = lightness(waterColor(c, 15, 20));
+      if (waterInk(c, 15, 20) === '#fff') expect(l).toBeLessThanOrEqual(0.52);
+      else expect(l).toBeGreaterThanOrEqual(0.64);
+    }
   });
 
   it('ocaso más tardío → más naranja (menor hue que el temprano)', () => {
@@ -33,6 +49,30 @@ describe('waterColor / sunsetColor — escalas de color del mapa', () => {
   it('acota t fuera de [0,1]', () => {
     expect(sunsetColor(-1)).toBe(sunsetColor(0));
     expect(sunsetColor(2)).toBe(sunsetColor(1));
+  });
+});
+
+describe('scoreColor / scoreInk — escala de puntuación (cian → azul noche)', () => {
+  it('mejor nota → azul más oscuro, siempre en azules', () => {
+    const ls = [35, 45, 62, 63, 76, 90].map((n) => lightness(scoreColor(n)));
+    for (let i = 1; i < ls.length; i++) expect(ls[i]).toBeLessThan(ls[i - 1] as number);
+    for (const n of [35, 62, 90]) {
+      expect(hue(scoreColor(n))).toBeGreaterThanOrEqual(220);
+      expect(hue(scoreColor(n))).toBeLessThanOrEqual(250);
+    }
+  });
+
+  it('evita los azules medios: fondo claro con tinta u oscuro con blanco', () => {
+    for (let n = 30; n <= 95; n++) {
+      const l = lightness(scoreColor(n));
+      if (scoreInk(n) === '#fff') expect(l).toBeLessThanOrEqual(0.52);
+      else expect(l).toBeGreaterThanOrEqual(0.72);
+    }
+  });
+
+  it('acota fuera del rango de notas', () => {
+    expect(scoreColor(0)).toBe(scoreColor(35));
+    expect(scoreColor(100)).toBe(scoreColor(90));
   });
 });
 

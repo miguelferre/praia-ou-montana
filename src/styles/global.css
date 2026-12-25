@@ -1,4 +1,5 @@
 @import './tokens.css';
+@import './scene.css';
 
 *,
 *::before,
@@ -54,22 +55,65 @@ a {
 }
 
 /* ---------- Layout ---------- */
-.app {
+/* La página va a todo el ancho; el contenido, en una columna centrada. Así el dibujo
+   puede ir de borde a borde sin sacar nada de su caja. */
+.wrap {
   max-width: var(--maxw);
   margin: 0 auto;
-  padding: clamp(16px, 3vw, 32px);
+  padding-inline: clamp(16px, 3vw, 32px);
+}
+
+.app {
+  padding-bottom: clamp(20px, 3vw, 36px);
+  /* Alto del dibujo: banda ancha en escritorio, bloque bajo en el móvil. */
+  --scene-h: clamp(184px, 27vw, 500px);
+  --lead-overlap: clamp(26px, 4.4vw, 64px);
 }
 
 .app-header {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: var(--gap);
+  padding-block: clamp(14px, 1.8vw, 22px);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.mark {
+  flex: none;
+  width: clamp(34px, 3.4vw, 44px);
+  height: auto;
+}
+.mark-sky {
+  fill: color-mix(in oklch, var(--mp-cian) 30%, var(--papel));
+}
+.mark-sun {
+  fill: var(--mp-melocoton);
+}
+.mark-hill {
+  fill: var(--mp-liquen);
+}
+.mark-sea {
+  fill: var(--mp-ala);
+}
+.mark-sand {
+  fill: color-mix(in oklch, var(--mp-melocoton) 54%, var(--papel));
+}
+.mark-foam {
+  fill: none;
+  stroke: var(--papel);
+  stroke-width: 1.6;
+  stroke-linecap: round;
 }
 
 .app-title {
-  font-size: clamp(1.6rem, 3.5vw, 2.3rem);
+  font-size: clamp(1.35rem, 2.6vw, 1.9rem);
   font-weight: 650;
   letter-spacing: -0.025em;
 }
@@ -83,25 +127,64 @@ a {
 
 .app-tagline {
   color: var(--muted);
-  font-size: 1rem;
-  margin: 4px 0 0;
+  font-size: clamp(0.86rem, 1.2vw, 0.98rem);
+  line-height: 1.35;
+  margin: 2px 0 0;
   max-width: 60ch;
+  text-wrap: pretty;
+}
+
+/* ---------- Cabecera de la página: el dibujo y el consejo ---------- */
+.lead-scene {
+  height: var(--scene-h);
+  overflow: hidden;
+  background: var(--panel);
+}
+
+.lead-main {
+  position: relative;
+  margin-top: calc(-1 * var(--lead-overlap));
 }
 
 .dashboard {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--gap);
+  margin-top: calc(var(--gap) * 1.5);
 }
 
 @media (min-width: 920px) {
   .dashboard {
-    grid-template-columns: minmax(0, 1.55fr) minmax(340px, 1fr);
-    align-items: start;
+    grid-template-columns: minmax(0, 1.5fr) minmax(330px, 1fr);
+    align-items: stretch;
   }
-  .col-map {
-    position: sticky;
-    top: 16px;
+
+  /* La lista ocupa el alto del mapa y su ficha y se desplaza por dentro: mapa, ficha y
+     lista quedan siempre a la vez en pantalla. */
+  .col-panel {
+    position: relative;
+    min-height: 560px;
+  }
+
+  .col-panel .list-wrap {
+    position: absolute;
+    inset: 50px 0 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: 0 1px 2px var(--shadow);
+  }
+
+  .col-panel .list {
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .col-panel .list-empty {
+    margin: 14px;
   }
 }
 
@@ -115,6 +198,89 @@ a {
     0 12px 30px -24px var(--shadow-lg);
 }
 
+/* ---------- Controles: barra en escritorio, plegados en el móvil ---------- */
+.controls-fold {
+  margin-top: var(--gap);
+}
+
+.controls-fold > summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 9px 16px;
+  list-style: none;
+  cursor: pointer;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.controls-fold > summary::-webkit-details-marker {
+  display: none;
+}
+
+.controls-fold > summary::after {
+  content: '';
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin-left: auto;
+  border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted);
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform 0.15s var(--ease-out);
+}
+
+.controls-fold[open] > summary::after {
+  transform: translateY(2px) rotate(-135deg);
+}
+
+.controls-fold[open] > summary {
+  border-bottom: 0;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.controls-fold[open] > .controls {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+  box-shadow: none;
+}
+
+/* Lo elegido: la base y, debajo, el modo y el tiempo de viaje. */
+.fold-values {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+
+.fold-values b {
+  font-weight: 600;
+}
+
+.fold-values span {
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+@media (min-width: 861px) {
+  .controls-fold > summary {
+    display: none;
+  }
+
+  .controls-fold[open] > .controls {
+    border-radius: var(--radius);
+    box-shadow:
+      0 1px 2px var(--shadow),
+      0 14px 34px -26px var(--shadow-lg);
+  }
+}
+
 /* ---------- Controls (panel de filtros) ---------- */
 .controls {
   display: grid;
@@ -122,8 +288,7 @@ a {
   gap: 14px 28px;
   align-items: start;
   padding: 16px 20px;
-  margin-bottom: var(--gap);
-  background: var(--panel);
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   box-shadow:
@@ -263,9 +428,22 @@ select:hover {
   padding: 0 10px;
 }
 
+/* Aviso de la búsqueda (sin resultados, error): texto en tinta con un punto naranja.
+   El naranja no llega a 4,5:1 como texto pequeño. */
 .base-search-msg {
   font-size: 0.8rem;
-  color: var(--score-bad);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.base-search-msg::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: var(--pick);
 }
 
 .field-hint {
@@ -341,121 +519,126 @@ input[type='range'] {
   width: 100%;
 }
 
-/* ---------- Verdict (héroe fotográfico + cristal) ---------- */
+/* ---------- Veredicto: una hoja sobre el borde del dibujo ---------- */
 .verdict {
-  position: relative;
-  display: flex;
-  align-items: flex-end;
-  min-height: 280px;
-  margin-bottom: var(--gap);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  color: white;
-  background-color: var(--surface-2);
-  background-size: cover;
-  background-position: center;
-  box-shadow: 0 18px 48px -20px var(--shadow-lg);
-}
-
-.verdict[data-kind='playa'] {
-  background-image: url('/img/playa.jpg');
-}
-.verdict[data-kind='montana'] {
-  background-image: url('/img/montana.jpg');
-}
-.verdict[data-kind='ambas'] {
-  background-image: url('/img/montana.jpg'), url('/img/playa.jpg');
-  background-position:
-    right center,
-    left center;
-  background-size:
-    50% 100%,
-    50% 100%;
-  background-repeat: no-repeat;
-}
-.verdict[data-kind='ninguna'] {
-  min-height: 0;
-  color: var(--ink);
-  background: var(--surface-2);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  padding: clamp(18px, 2.6vw, 30px) clamp(18px, 3vw, 36px);
+  background: var(--surface);
   border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow:
+    0 1px 2px var(--shadow),
+    0 22px 48px -28px var(--shadow-lg);
 }
 
-.verdict-scrim {
-  position: absolute;
-  inset: 0;
-  /* Dos velos: el de abajo sostiene el texto; el de la izquierda, el titular, y deja
-     ver la foto a la derecha. */
-  background:
-    linear-gradient(
-      to top,
-      oklch(0.15 0.03 245 / 0.88) 0%,
-      oklch(0.15 0.03 245 / 0.4) 45%,
-      oklch(0.15 0.03 245 / 0.05) 100%
-    ),
-    linear-gradient(to right, oklch(0.15 0.03 245 / 0.5) 0%, oklch(0.15 0.03 245 / 0) 62%);
-}
-.verdict[data-kind='ninguna'] .verdict-scrim {
-  display: none;
-}
+@media (min-width: 861px) {
+  .verdict {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(28px, 4vw, 56px);
+  }
 
-.verdict-content {
-  position: relative;
-  width: 100%;
-  padding: clamp(20px, 3vw, 32px);
+  /* El empate lleva un titular largo y dos destinos: se apila. */
+  .verdict[data-kind='ambas'],
+  .verdict[data-kind='ninguna'] {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
 }
 
 .verdict-eyebrow {
   margin: 0;
   font-size: 1rem;
-  color: oklch(1 0 0 / 0.88);
-}
-.verdict[data-kind='ninguna'] .verdict-eyebrow {
   color: var(--muted);
 }
 
-/* Aviso de forecast no actualizado: discreto, sobre el héroe (mismo tratamiento de
-   texto claro que el eyebrow) y legible también sobre el fondo claro de 'ninguna'. */
-.verdict-stale {
-  margin: 4px 0 0;
-  font-size: 0.82rem;
+.verdict-title {
+  font-family: var(--font-display);
   font-weight: 600;
-  color: oklch(1 0 0 / 0.92);
-}
-.verdict[data-kind='ninguna'] .verdict-stale {
-  color: var(--muted);
-}
-
-/* Con aviso encima, el titular baja: la tilde de la Ñ de MONTAÑA no lo pisa. */
-.verdict-stale + .verdict-title {
-  margin-top: 16px;
+  font-size: clamp(2.9rem, 7vw, 5rem);
+  /* 1.08: la tilde de la Ñ de MONTAÑA no pisa la entradilla. */
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--accent-deep);
+  margin: 2px 0 0;
 }
 
-/* Regla legible del veredicto: la desventaja estacional de la playa, ahora visible
-   (antes solo estaba en el código/SCORING.md). Discreta, bajo el desglose. */
-.verdict-margin,
-.verdict-handicap {
-  margin: 0;
-  padding: 5px 11px;
-  border: 1px solid oklch(1 0 0 / 0.18);
-  /* Radio contenido, no píldora: en el móvil la nota larga ocupa dos líneas. */
-  border-radius: var(--radius);
-  background: oklch(0.15 0.03 245 / 0.42);
-  font-size: 0.82rem;
+.verdict[data-kind='ambas'] .verdict-title,
+.verdict[data-kind='ninguna'] .verdict-title {
+  font-size: clamp(2.1rem, 4.6vw, 3.4rem);
+}
+
+/* Aviso de previsión no actualizada o calculada ayer: discreto, bajo el titular. */
+.verdict-stale {
+  margin: 8px 0 0;
+  max-width: 34ch;
+  font-size: 0.84rem;
   font-weight: 500;
-  font-variant-numeric: tabular-nums;
-  color: oklch(1 0 0 / 0.94);
-}
-.verdict-margin {
-  order: -1;
-}
-.verdict[data-kind='ninguna'] .verdict-margin,
-.verdict[data-kind='ninguna'] .verdict-handicap {
-  border-color: var(--border);
-  background: var(--surface);
   color: var(--muted);
 }
 
-/* Notas del veredicto (margen y desventaja de la playa): una fila de píldoras. */
+.verdict-why {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 32px;
+  align-items: center;
+}
+
+/* Destino recomendado: la nota en su color, el nombre y, debajo, los datos del día. */
+.why-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.why-score {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: var(--radius);
+  font-size: 1.4rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 0 0 3px var(--pick-wash);
+}
+
+.why-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.why-name {
+  font-size: clamp(1.14rem, 1.7vw, 1.36rem);
+  font-weight: 700;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.why-specs {
+  font-size: 0.96rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.why-none {
+  margin: 0;
+  max-width: 60ch;
+}
+
+.tie-note {
+  flex-basis: 100%;
+  color: var(--muted);
+}
+
+/* Notas del veredicto: el margen y la desventaja estacional de la playa (reglas
+   legibles, no pesos ocultos). */
 .verdict-notes {
   display: flex;
   flex-wrap: wrap;
@@ -463,74 +646,24 @@ input[type='range'] {
   margin-top: 14px;
 }
 
-.verdict-notes:empty {
-  display: none;
-}
-
-.verdict-title {
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: clamp(2.6rem, 7vw, 4rem);
-  /* 1.08 y margen superior: la tilde de la Ñ de MONTAÑA no pisa la entradilla. */
-  line-height: 1.08;
-  letter-spacing: -0.02em;
-  margin: 8px 0 16px;
-  text-shadow: 0 2px 28px oklch(0.15 0.03 245 / 0.55);
-}
-
-.verdict-why {
-  display: inline-flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 13px 18px;
-  background: oklch(1 0 0 / 0.14);
-  backdrop-filter: blur(16px) saturate(1.3);
-  -webkit-backdrop-filter: blur(16px) saturate(1.3);
-  border: 1px solid oklch(1 0 0 / 0.22);
+.verdict-margin,
+.verdict-handicap {
+  margin: 0;
+  padding: 5px 12px;
+  border: 1px solid var(--border);
+  /* Radio contenido, no píldora: en el móvil la nota larga ocupa dos líneas. */
   border-radius: var(--radius);
-  color: oklch(1 0 0 / 0.96);
-  font-size: 1rem;
-  line-height: 1.45;
-  max-width: 64ch;
-}
-
-/* Destino recomendado: el nombre manda; los datos van debajo, más ligeros. */
-.why-item {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.why-name {
-  font-size: 1.14rem;
+  background: var(--panel);
+  font-size: 0.84rem;
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
-}
-
-.why-specs {
-  font-size: 0.94rem;
-  font-variant-numeric: tabular-nums;
-  color: oklch(1 0 0 / 0.88);
-}
-
-.verdict[data-kind='ninguna'] .why-specs {
-  color: var(--muted);
-}
-.verdict[data-kind='ninguna'] .verdict-why {
-  background: var(--surface);
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-  border-color: var(--border);
   color: var(--ink);
 }
-.verdict-why b {
-  color: white;
-  font-weight: 700;
-}
-.verdict[data-kind='ninguna'] .verdict-why b {
-  color: var(--accent-deep);
-}
-.tie-note {
-  color: oklch(1 0 0 / 0.78);
+
+.verdict-margin {
+  border-color: color-mix(in oklch, var(--mp-melocoton) 70%, var(--papel));
+  background: var(--pick-wash);
+  font-weight: 600;
 }
 
 /* ---------- Map ---------- */
@@ -541,6 +674,14 @@ input[type='range'] {
   gap: 8px 10px;
   min-height: 40px;
   margin-bottom: 10px;
+}
+
+/* «Mostrar» y sus opciones van juntos: a la derecha si caben, debajo si no. */
+.map-metric {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
 }
 
 .map-toolbar-cap {
@@ -559,10 +700,11 @@ input[type='range'] {
 
 .map {
   width: 100%;
-  height: clamp(320px, 58vh, 660px);
-  border-radius: var(--radius);
+  height: clamp(300px, 48vh, 470px);
+  border-radius: var(--radius-lg);
   overflow: hidden;
   border: 1px solid var(--border);
+  box-shadow: 0 1px 2px var(--shadow);
 }
 
 /* Los marcadores llevan z-index propio (orden por puntuación). Se aíslan en su capa
@@ -589,6 +731,14 @@ input[type='range'] {
   vertical-align: middle;
 }
 
+.legend-base {
+  background: var(--ink);
+}
+
+.legend-dest {
+  background: var(--score-high);
+}
+
 .marker {
   display: grid;
   place-items: center;
@@ -597,16 +747,20 @@ input[type='range'] {
   padding: 0 7px;
   border-radius: var(--radius-pill);
   border: 2px solid var(--surface);
-  color: white;
-  /* El fondo del marcador varía por escala (puntuación, azules de agua, atardecer):
-     una sombra oscura mantiene el texto blanco legible también sobre los tonos claros. */
-  text-shadow: 0 1px 2px oklch(0.2 0.03 240 / 0.55);
-  font-size: 0.74rem;
+  /* Fondo y color de texto llegan en línea desde la escala de la métrica. */
+  font-size: 0.76rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  box-shadow: 0 1px 5px var(--shadow);
+  box-shadow: 0 1px 5px var(--shadow-lg);
   cursor: pointer;
   transition: transform 0.15s var(--ease-out);
+}
+
+/* El recomendado (primero de la lista): aro naranja. */
+.marker.is-top {
+  box-shadow:
+    0 0 0 3px var(--pick),
+    0 1px 5px var(--shadow-lg);
 }
 
 .marker:hover,
@@ -616,8 +770,19 @@ input[type='range'] {
   z-index: var(--z-overlay) !important;
 }
 
+.marker.is-active {
+  border-color: var(--ink);
+}
+
 .marker.ruta {
-  border-radius: 8px;
+  border-radius: 9px;
+}
+
+/* La base: estrella sobre tinta, siempre a la vista. */
+.marker-base {
+  background: var(--ink);
+  color: var(--papel);
+  cursor: default;
 }
 
 .maplibregl-popup-content {
@@ -627,8 +792,20 @@ input[type='range'] {
 }
 
 /* ---------- Panel / list ---------- */
+/* Cabecera de la lista: qué se lista, cuántos y la leyenda de la nota. */
+.panel-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 40px;
+  margin-bottom: 10px;
+}
+
+.panel-title {
+  font-size: 1.12rem;
+}
+
 .panel-count {
-  margin: 0 0 0 auto;
   font-size: 0.85rem;
   font-variant-numeric: tabular-nums;
 }
@@ -638,21 +815,8 @@ input[type='range'] {
 }
 
 .panel-tabs button {
-  padding: 6px 12px;
-  font-size: 0.84rem;
-}
-
-/* Cabecera del panel: pestañas y recuento, a la altura de la barra del mapa. */
-.panel-head {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-height: 40px;
-  margin-bottom: 10px;
-}
-
-.panel-head:empty {
-  display: none;
+  padding: 6px 14px;
+  font-size: 0.88rem;
 }
 
 .list {
@@ -666,12 +830,13 @@ input[type='range'] {
   overflow: hidden;
 }
 
+/* Fila: puesto, nombre con sus datos y, a la derecha, la nota en su color. */
 .dest {
   display: grid;
-  grid-template-columns: 22px auto minmax(0, 1fr);
+  grid-template-columns: 26px minmax(0, 1fr) auto;
   gap: 12px;
   align-items: center;
-  padding: 10px 14px 10px 10px;
+  padding: 11px 14px 11px 12px;
   width: 100%;
   text-align: left;
   color: inherit;
@@ -704,29 +869,30 @@ input[type='range'] {
 
 .score-badge {
   flex: none;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius);
   display: grid;
   place-items: center;
-  /* Tinta oscura, no blanco: sobre la escala de puntuación (L≈0.62) el blanco queda
-     en 3:1. La tinta a 1.2rem/700 cuenta como "texto grande" (≥18.66px bold), cuyo
-     umbral AA es 3:1 y el contraste real (~4.5:1) lo supera. Ver tests/e2e/a11y.spec.ts. */
-  color: var(--ink);
+  /* Fondo y color de texto llegan en línea (`scoreColor` y `scoreInk`): tinta sobre
+     la mitad clara de la escala y blanco sobre la oscura, siempre por encima de 4,5:1. */
   font-weight: 700;
-  font-size: 1.2rem;
+  font-size: 1.3rem;
   font-variant-numeric: tabular-nums;
+}
+
+.dest .score-badge {
+  order: 3;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  font-size: 1.08rem;
 }
 
 .dest-name {
   display: block;
   font-weight: 600;
   line-height: 1.3;
-}
-
-.dest .score-badge {
-  width: 40px;
-  height: 40px;
 }
 
 .dest-meta {
@@ -753,15 +919,31 @@ input[type='range'] {
 }
 
 .rank-num {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
   font-size: 0.8rem;
-  text-align: right;
+  font-weight: 600;
+}
+
+/* El primero es el recomendado: mismo naranja que su aro en el mapa. */
+.dest:first-child .rank-num {
+  background: var(--pick-wash);
+  box-shadow: inset 0 0 0 1.5px var(--pick);
+  color: var(--ink);
 }
 
 /* ---------- Detail ---------- */
 .detail {
   padding: 18px 20px;
+}
+
+.col-map .detail {
+  margin-top: var(--gap);
 }
 
 .detail-head {
@@ -941,8 +1123,7 @@ input[type='range'] {
    Plegados por defecto: el consejo va primero. Una sola capa: dentro del desplegable
    los paneles pierden su caja (nada de tarjetas anidadas, DESIGN.md). */
 .settings {
-  margin-bottom: var(--gap);
-  background: var(--panel);
+  margin-top: var(--gap);
 }
 
 .settings > summary,
@@ -1143,35 +1324,29 @@ input[type='range'] {
   background: var(--mountain);
 }
 
-/* Cabecera del panel de resultados + leyenda de color */
-.panel-bar {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 12px;
-  margin: 14px 0 8px;
-}
-
-.panel-bar[hidden] {
-  display: none;
-}
-
+/* Leyenda de la nota: la misma escala que pintan la lista y el mapa. */
 .score-legend {
   display: inline-flex;
   align-items: center;
   gap: 7px;
+  margin-left: auto;
   font-size: 0.76rem;
+}
+
+.score-legend[hidden] {
+  display: none;
 }
 
 .score-legend-bar {
   width: 64px;
-  height: 7px;
+  height: 8px;
   border-radius: var(--radius-pill);
   background: linear-gradient(
     90deg,
-    oklch(0.62 0.16 25),
-    oklch(0.62 0.16 82),
-    oklch(0.62 0.16 140)
+    oklch(0.9 0.07 226),
+    oklch(0.73 0.095 236) 50%,
+    oklch(0.52 0.095 236) 50%,
+    oklch(0.32 0.12 246)
   );
 }
 
@@ -1216,7 +1391,6 @@ input[type='range'] {
 .methodology {
   margin-top: calc(var(--gap) * 1.5);
   padding: 0;
-  background: var(--panel);
 }
 
 .methodology summary {
