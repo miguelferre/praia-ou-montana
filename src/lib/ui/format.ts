@@ -13,12 +13,12 @@ function scoreT(total: number): number {
 /**
  * Color de la puntuación (OKLCH): la escala del martín pescador, de cian claro a azul
  * noche. Más intenso = mejor. La mitad baja es clara (texto en tinta) y la alta oscura
- * (texto blanco): el salto en el centro evita los azules medios, donde ni la tinta ni
- * el blanco llegan a 4,5:1. Ver `scoreInk`.
+ * (texto blanco): un salto corto en el centro (L 0,67 → 0,54) evita los azules medios,
+ * donde ni la tinta ni el blanco llegan a 4,5:1. Ver `scoreInk`.
  */
 export function scoreColor(total: number): string {
   const t = scoreT(total);
-  const l = t < 0.5 ? 0.9 - 0.34 * t : 0.52 - 0.4 * (t - 0.5);
+  const l = t < 0.5 ? 0.9 - 0.46 * t : 0.54 - 0.44 * (t - 0.5);
   const c = 0.07 + 0.05 * t;
   const h = 226 + 20 * t;
   return `oklch(${l.toFixed(3)} ${c.toFixed(3)} ${h.toFixed(1)})`;

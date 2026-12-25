@@ -65,8 +65,8 @@ describe('scoreColor / scoreInk — escala de puntuación (cian → azul noche)'
   it('evita los azules medios: fondo claro con tinta u oscuro con blanco', () => {
     for (let n = 30; n <= 95; n++) {
       const l = lightness(scoreColor(n));
-      if (scoreInk(n) === '#fff') expect(l).toBeLessThanOrEqual(0.52);
-      else expect(l).toBeGreaterThanOrEqual(0.72);
+      if (scoreInk(n) === '#fff') expect(l).toBeLessThanOrEqual(0.54);
+      else expect(l).toBeGreaterThanOrEqual(0.67);
     }
   });
 

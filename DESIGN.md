@@ -41,8 +41,8 @@ colores llegan en hex y viven en `tokens.css`; todo lo demás se deriva de ellos
   fondo crema saturado sigue en pie.
 - **Escalas del mapa y de la lista** (`src/lib/ui/format.ts`, en OKLCH):
   **puntuación**, de cian claro a azul noche (`scoreColor`; más intenso = mejor, anclada
-  al rango real de notas ≈35–90, con un salto en el centro para que el texto de encima
-  sea siempre tinta o blanco a más de 4,5:1, `scoreInk`); **agua**, una escala de azules
+  al rango real de notas ≈35–90, con un salto corto en el centro para que el texto de
+  encima sea siempre tinta o blanco a más de 4,5:1, `scoreInk`); **agua**, una escala de azules
   normalizada sobre el rango del día, con el mismo salto (`waterColor`, `waterInk`); **ocaso**, del melocotón al naranja
   (`sunsetColor`); **viaje** usa la puntuación.
 - El color nunca es el único portador: el veredicto se nombra y cada nota lleva su número.
@@ -65,7 +65,8 @@ fotos de antes. Es decorativa (`aria-hidden`); el consejo se lee en el titular.
   habla el consejo (`preserveAspectRatio`). El cielo de arriba es prescindible.
 - **Marca**: `Mark.tsx` y `public/favicon.svg` son la misma escena reducida a cuatro
   piezas (sol, monte, mar, arena), redibujada para leerse a 16 px. `public/img/og.png`
-  es la escena en 1200×630 con el título; si el dibujo cambia, hay que volver a sacarla.
+  es la escena en 1200×630 con el título. Se sacó a mano con Playwright y no hay guion
+  en el repo: si el dibujo cambia, hay que rehacerla.
 - Colores y estados viven en `src/styles/scene.css`, siempre por token.
 
 ## Typography
@@ -110,6 +111,7 @@ Eje de contraste serif + sans (no dos sans parecidas):
 - Métricas: `--radius 14px`, `--radius-lg 22px`, `--gap 18px`, `--maxw 1200px`.
 - La página va a todo el ancho y el contenido en `.wrap`: el dibujo llega de borde a
   borde sin sacar nada de su caja (sin `100vw`, que desborda con barra de desplazamiento).
+  Por encima de 1900 px de ancho el dibujo deja de crecer y queda centrado.
 - Escala de z-index semántica (`--z-sticky/-overlay/-marker`), sin 999.
 - Motion intencional y discreto (`--ease-out`): el sol se desplaza al cambiar el consejo.
   Con `prefers-reduced-motion` no hay transición (`global.css`).
