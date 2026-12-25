@@ -32,6 +32,9 @@ export function scoreInk(total: number): string {
 /** Color neutro para un marcador sin dato en la métrica elegida (gris azulado). */
 export const NEUTRAL_MARKER = 'oklch(0.9 0.008 290)';
 
+/** Color de los puntos del mapa que no llevan etiqueta: gris azulado, sin escala. */
+export const DOT_MARKER = 'oklch(0.6 0.035 250)';
+
 /**
  * Escala de AZULES para la temperatura del agua, DINÁMICA por día: se normaliza sobre el
  * rango `[min,max]` de las playas visibles (lo calcula quien llama, con un span mínimo

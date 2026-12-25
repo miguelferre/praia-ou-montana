@@ -80,3 +80,17 @@ test('en el móvil los controles van plegados y se abren al tocarlos', async ({ 
   await page.locator('.controls-fold > summary').click();
   await expect(base).toBeVisible();
 });
+
+test('en el mapa solo los diez mejores llevan etiqueta y todos se anuncian con su nombre', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const markers = page.locator('.map button.marker');
+  await expect(markers.first()).toBeVisible();
+  const total = await markers.count();
+  const dots = await page.locator('.map button.marker.is-dot').count();
+  // No depende del día: con diez destinos o menos no hay puntos; con más, el resto lo son.
+  expect(dots).toBe(Math.max(0, total - 10));
+  // El nombre accesible es el destino y su dato, no solo la cifra.
+  await expect(markers.first()).toHaveAttribute('aria-label', /\D{3,}, \S+/);
+});

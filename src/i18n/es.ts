@@ -53,6 +53,8 @@ export const es = {
     sol: 'Ocaso',
     viaje: 'Viaje',
     aria: 'Mapa de Galicia',
+    legendTop: 'Los 10 mejores',
+    legendRest: 'El resto',
   },
   card: {
     travel: 'min en coche',

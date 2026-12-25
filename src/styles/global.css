@@ -138,7 +138,7 @@ a {
 .lead-scene {
   height: var(--scene-h);
   /* De borde a borde hasta 1900 px. Más ancho, el dibujo se queda centrado: si siguiera
-     creciendo, el recorte se comería el cielo con el sol, el faro y el banderín. */
+     creciendo, el recorte se comería el cielo con el sol. */
   max-width: 1900px;
   margin-inline: auto;
   overflow: hidden;
@@ -752,6 +752,12 @@ input[type='range'] {
   background: var(--score-high);
 }
 
+.legend-rest {
+  width: 8px;
+  height: 8px;
+  background: oklch(0.6 0.035 250);
+}
+
 .marker {
   display: grid;
   place-items: center;
@@ -760,7 +766,10 @@ input[type='range'] {
   padding: 0 7px;
   border-radius: var(--radius-pill);
   border: 2px solid var(--surface);
-  /* Fondo y color de texto llegan en línea desde la escala de la métrica. */
+  /* Fondo y color de texto llegan en línea (`--m-bg`, `--m-ink`) desde la escala de la
+     métrica. */
+  background: var(--m-bg);
+  color: var(--m-ink);
   font-size: 0.76rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
@@ -789,6 +798,34 @@ input[type='range'] {
 
 .marker.ruta {
   border-radius: 9px;
+}
+
+/* Fuera de los diez primeros, el marcador es un punto: el botón mide 24 px para poder
+   tocarlo y el punto se dibuja dentro. Al pasar por encima, con el foco o al elegirlo
+   se abre como los demás, con su cifra y su color. */
+.marker.is-dot:not(:hover, :focus-visible, .is-active) {
+  min-width: 24px;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+  font-size: 0;
+}
+
+.marker.is-dot:not(:hover, :focus-visible, .is-active)::before {
+  content: '';
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1.5px solid var(--surface);
+  background: var(--m-dot);
+  box-shadow: 0 1px 2px var(--shadow-lg);
+}
+
+.marker.ruta.is-dot:not(:hover, :focus-visible, .is-active)::before {
+  border-radius: 3px;
 }
 
 /* La base: estrella sobre tinta, siempre a la vista. */

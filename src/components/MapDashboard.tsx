@@ -5,6 +5,7 @@ import type { ScoredPlaya, ScoredRuta } from '@/lib/core/result';
 import { GALICIA_CENTER } from '@/lib/core/geo';
 import type { Base } from '@/lib/core/types';
 import {
+  DOT_MARKER,
   hhmm,
   NEUTRAL_MARKER,
   round,
@@ -15,8 +16,13 @@ import {
   waterInk,
 } from '@/lib/ui/format';
 
-// Estilo de mapa gratuito y sin API key.
-const STYLE = 'https://tiles.openfreemap.org/styles/liberty';
+// Estilo de mapa gratuito y sin API key. Base gris (Positron): el color queda para los
+// marcadores. Mismo proveedor y mismo host que antes, así que la CSP no cambia.
+const STYLE = 'https://tiles.openfreemap.org/styles/positron';
+
+/** Cuántos destinos llevan etiqueta en el mapa. El resto son puntos que se abren al
+ *  pasar por encima, al recibir el foco o al elegirlos. */
+export const MAP_LABELED = 10;
 
 /** Qué dato muestran los marcadores del mapa (etiqueta y escala de color). */
 export type MapMetric = 'score' | 'agua' | 'sol' | 'viaje';
@@ -102,6 +108,7 @@ export function MapDashboard(props: Props) {
   // (y sus botones se deshabilitan) para que no queden inertes pero pulsables (F23).
   const effectiveMetric: MapMetric =
     tab === 'ruta' && (metric === 'agua' || metric === 'sol') ? 'score' : metric;
+  const count = tab === 'playa' ? playas.length : rutas.length;
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
   const markersRef = useRef<maplibregl.Marker[]>([]);
@@ -147,15 +154,24 @@ export function MapDashboard(props: Props) {
       lon: number,
       paint: MarkerPaint,
       label: string,
+      name: string,
       isRuta: boolean,
     ) => {
       const el = document.createElement('button');
       el.type = 'button';
-      // El primero de la lista es el recomendado: lleva el aro naranja.
-      const top = markersRef.current.length === 0 ? ' is-top' : '';
-      el.className = `marker${isRuta ? ' ruta' : ''}${top}${activeIdRef.current === id ? ' is-active' : ''}`;
-      el.style.background = paint.bg;
-      el.style.color = paint.ink;
+      // Las listas llegan ordenadas de mejor a peor. El primero es el recomendado y
+      // lleva el aro naranja; los `MAP_LABELED` primeros llevan etiqueta; el resto son
+      // puntos. Así el mapa no se llena de etiquetas iguales que se pisan.
+      const rank = markersRef.current.length;
+      const top = rank === 0 ? ' is-top' : '';
+      const dot = rank >= MAP_LABELED ? ' is-dot' : '';
+      el.className = `marker${isRuta ? ' ruta' : ''}${top}${dot}${activeIdRef.current === id ? ' is-active' : ''}`;
+      el.style.setProperty('--m-bg', paint.bg);
+      el.style.setProperty('--m-ink', paint.ink);
+      // El punto solo lleva color cuando el color distingue (agua y ocaso, que se
+      // reparten sobre el rango del día). Con la nota irían casi todos igual.
+      el.style.setProperty('--m-dot', colorDots ? paint.bg : DOT_MARKER);
+      el.title = name;
       // Las listas llegan ordenadas de mejor a peor: el mejor queda encima cuando los
       // marcadores se pisan (antes el orden del DOM dejaba encima a los peores).
       el.style.zIndex = String(Math.max(1, 200 - markersRef.current.length));
@@ -165,10 +181,14 @@ export function MapDashboard(props: Props) {
         onSelectRef.current(id);
       });
       const marker = new maplibregl.Marker({ element: el }).setLngLat([lon, lat]).addTo(map);
+      // Después de `addTo`: MapLibre pone ahí su propio nombre genérico («Map marker»).
+      el.setAttribute('aria-label', `${name}, ${label}`);
       markersRef.current.push(marker);
       markersById.current.set(id, el);
       bounds.extend([lon, lat]);
     };
+
+    const colorDots = tab === 'playa' && (effectiveMetric === 'agua' || effectiveMetric === 'sol');
 
     if (tab === 'playa') {
       // Rango dinámico de la métrica sobre las playas visibles (agua y ocaso), para que
@@ -208,6 +228,7 @@ export function MapDashboard(props: Props) {
           p.playa.lon,
           beachMarkerColor(p, effectiveMetric, ranges),
           beachLabel(p, effectiveMetric),
+          p.playa.nombre,
           false,
         );
       }
@@ -219,6 +240,7 @@ export function MapDashboard(props: Props) {
           r.ruta.lonInicio,
           scorePaint(r.score.total),
           routeLabel(r, effectiveMetric),
+          r.ruta.nombre,
           true,
         );
       }
@@ -280,8 +302,18 @@ export function MapDashboard(props: Props) {
         </span>
         <span>
           <span className="legend-dot legend-dest" />
-          {tab === 'playa' ? dict.panel.beaches : dict.panel.routes}
+          {count > MAP_LABELED
+            ? dict.map.legendTop
+            : tab === 'playa'
+              ? dict.panel.beaches
+              : dict.panel.routes}
         </span>
+        {count > MAP_LABELED && (
+          <span>
+            <span className="legend-dot legend-rest" />
+            {dict.map.legendRest}
+          </span>
+        )}
       </div>
     </div>
   );

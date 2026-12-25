@@ -53,6 +53,8 @@ export const gl: Dict = {
     sol: 'Solpor',
     viaje: 'Viaxe',
     aria: 'Mapa de Galicia',
+    legendTop: 'Os 10 mellores',
+    legendRest: 'O resto',
   },
   card: {
     travel: 'min en coche',
