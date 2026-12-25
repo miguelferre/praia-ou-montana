@@ -17,7 +17,7 @@ interface Props {
 export function RoutePrefs({ rutaPref, onChange, dict }: Props) {
   return (
     <section className="card weights route-prefs">
-      <h2 className="weights-title">{dict.rutaPref.title}</h2>
+      <h3 className="weights-title">{dict.rutaPref.title}</h3>
       <div className="route-prefs-grid">
         <div className="field field-travel">
           <label htmlFor="ruta-km">

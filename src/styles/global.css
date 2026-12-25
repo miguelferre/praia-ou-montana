@@ -711,6 +711,66 @@ input[type='range'] {
   font-size: 0.82rem;
 }
 
+/* ---------- Ajustes plegables (pesos + ruta ideal) ----------
+   Plegados por defecto: el consejo va primero. Una sola capa: dentro del desplegable
+   los paneles pierden su caja (nada de tarjetas anidadas, DESIGN.md). */
+.settings {
+  margin-bottom: var(--gap);
+  background: var(--panel);
+}
+
+.settings > summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 20px;
+  cursor: pointer;
+  list-style: none;
+  border-radius: var(--radius);
+}
+
+.settings > summary::-webkit-details-marker {
+  display: none;
+}
+
+.settings > summary::after {
+  content: '';
+  width: 9px;
+  height: 9px;
+  margin-left: auto;
+  border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted);
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform 0.15s var(--ease-out);
+}
+
+.settings[open] > summary::after {
+  transform: translateY(2px) rotate(-135deg);
+}
+
+.settings-body {
+  padding: 0 20px 18px;
+}
+
+.settings .weights {
+  padding: 0;
+  margin: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+
+.settings .route-prefs {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  border-radius: 0;
+}
+
+.settings .weights-head .sliders-hint {
+  margin: 0;
+}
+
 /* ---------- Weights (panel de control 1–5) ---------- */
 .weights {
   padding: 18px 20px;

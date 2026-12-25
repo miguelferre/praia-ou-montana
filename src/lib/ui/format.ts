@@ -94,3 +94,21 @@ export function uvLevel(uv: number): UvLevel {
   if (uv < 11) return 'veryHigh';
   return 'extreme';
 }
+
+/** Qué previsión enseñar y con qué aviso (ver `pickForecast`). */
+export type ForecastPick = 'today' | 'early' | 'stale';
+
+/**
+ * Elige la previsión del día. La ingesta diaria puede llegar tarde (GitHub retrasa
+ * los cron varias horas): si la previsión servida (`latestDate`) no es de hoy pero la
+ * de «mañana» de la ingesta anterior (`nextDate`) sí lo es, se usa esa (`early`).
+ * Si ninguna es de hoy, se enseña la antigua con aviso (`stale`).
+ */
+export function pickForecast(
+  today: string,
+  latestDate: string | undefined,
+  nextDate: string | undefined,
+): ForecastPick {
+  if (latestDate === undefined || latestDate === today) return 'today';
+  return nextDate === today ? 'early' : 'stale';
+}

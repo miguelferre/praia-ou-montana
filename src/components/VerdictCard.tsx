@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import type { Dict } from '@/i18n';
 import type { VerdictResult } from '@/lib/verdict';
-import { hhmm, round } from '@/lib/ui/format';
+import { hhmm, round, type ForecastPick } from '@/lib/ui/format';
 
 function why(v: VerdictResult, dict: Dict): ReactNode {
   const { beach, route } = v;
@@ -47,13 +47,14 @@ function shortDate(iso: string): string {
 export function VerdictCard({
   verdict,
   dict,
-  stale = false,
+  freshness = 'today',
   forecastDate,
 }: {
   verdict: VerdictResult;
   dict: Dict;
-  /** El forecast servido no es de hoy: se avisa para no vender una meteo caducada como "hoy". */
-  stale?: boolean;
+  /** `stale`: la previsión servida no es de hoy, se avisa para no vender una meteo
+   *  caducada como "hoy". `early`: es de hoy, pero calculada en la ingesta de ayer. */
+  freshness?: ForecastPick;
   forecastDate?: string;
 }) {
   const title =
@@ -70,9 +71,14 @@ export function VerdictCard({
       <div className="verdict-scrim" aria-hidden="true" />
       <div className="verdict-content">
         <p className="verdict-eyebrow">{dict.verdict.heading}</p>
-        {stale && forecastDate && (
+        {freshness === 'stale' && forecastDate && (
           <p className="verdict-stale" role="status">
             🕒 {shortDate(forecastDate)} — {dict.verdict.staleNote}
+          </p>
+        )}
+        {freshness === 'early' && (
+          <p className="verdict-stale" role="status">
+            🕒 {dict.verdict.earlyNote}
           </p>
         )}
         <h2 className="verdict-title">{title}</h2>

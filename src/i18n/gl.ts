@@ -26,6 +26,7 @@ export const gl: Dict = {
   verdict: {
     heading: 'Hoxe mellor…',
     staleNote: 'a predición de hoxe aínda non está',
+    earlyNote: 'Predición calculada onte. Actualízase ao longo da mañá.',
     playa: 'PRAIA',
     montana: 'MONTAÑA',
     ambas: 'Bo día para as dúas',

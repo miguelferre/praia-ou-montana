@@ -32,9 +32,12 @@ test('el cambio de idioma ES→GL actualiza texto y URL', async ({ page }) => {
 
 test('ajustar un peso lo persiste en la URL y sobrevive a la recarga', async ({ page }) => {
   await page.goto('/');
+  // Los ajustes finos van plegados (el consejo es lo primero): se abren para tocarlos.
+  await page.getByRole('heading', { name: 'Ajusta lo que te importa' }).click();
   await page.getByRole('radio', { name: 'Cercanía: 5 de 5' }).click();
   await expect(page).toHaveURL(/[?&]w=/);
 
+  // Un enlace con pesos propios abre los ajustes al cargar, para que se vean.
   await page.reload();
   await expect(page.getByRole('radio', { name: 'Cercanía: 5 de 5' })).toBeChecked();
 });

@@ -23,7 +23,8 @@ export interface UrlState {
   pesos: Pesos;
   /** Ruta ideal del usuario (km y desnivel objetivo) que alimenta el factor de dureza. */
   rutaPref: RutaPref;
-  tab: PanelTab;
+  /** Pestaña elegida a mano. Ausente = automática: la lista sigue al veredicto. */
+  tab?: PanelTab;
 }
 
 /** Id reservado para la base introducida por el usuario (geocoding). */
@@ -122,7 +123,8 @@ export function readUrlState(search: string, fallbackBase: string): UrlState {
         DEFAULT_RUTA_PREF.desnivelObjetivo,
       ),
     },
-    tab: tabRaw === 'ruta' ? 'ruta' : 'playa',
+    // Solo una pestaña explícita y válida fija la lista; sin ella, sigue al veredicto.
+    ...(tabRaw === 'ruta' || tabRaw === 'playa' ? { tab: tabRaw } : {}),
   };
 }
 
@@ -149,6 +151,6 @@ export function writeUrlState(state: UrlState): void {
   if (state.rutaPref.desnivelObjetivo !== DEFAULT_RUTA_PREF.desnivelObjetivo) {
     p.set('rd', String(state.rutaPref.desnivelObjetivo));
   }
-  if (state.tab === 'ruta') p.set('tab', state.tab);
+  if (state.tab !== undefined) p.set('tab', state.tab);
   window.history.replaceState(null, '', `${window.location.pathname}?${p.toString()}`);
 }

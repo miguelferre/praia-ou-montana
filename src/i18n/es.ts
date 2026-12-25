@@ -26,6 +26,7 @@ export const es = {
   verdict: {
     heading: 'Hoy mejor…',
     staleNote: 'la predicción de hoy aún no está',
+    earlyNote: 'Previsión calculada ayer. Se actualiza a lo largo de la mañana.',
     playa: 'PLAYA',
     montana: 'MONTAÑA',
     ambas: 'Buen día para ambas',

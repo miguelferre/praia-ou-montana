@@ -9,13 +9,16 @@ import { RoutePrefs } from '@/components/RoutePrefs';
 import { VerdictCard } from '@/components/VerdictCard';
 import { WeightSliders } from '@/components/WeightSliders';
 import { DEFAULT_LANG, getDict, type Lang } from '@/i18n';
-import { DEFAULT_PESOS } from '@/lib/core/prefs';
+import { DEFAULT_PESOS, DEFAULT_RUTA_PREF } from '@/lib/core/prefs';
 import type { ScoredItem } from '@/lib/core/result';
 import type { Base, Modo, Pesos, Playa, RutaPref, Ruta, UserPrefs } from '@/lib/core/types';
+import { withBase } from '@/lib/data/base-url';
 import { loadAppData, type AppData } from '@/lib/data/load';
 import type { GeoPlace } from '@/lib/data/geocode';
 import { fetchCustomTravel, type TravelPoint } from '@/lib/data/travel';
 import { plan } from '@/lib/planner';
+import { pickForecast } from '@/lib/ui/format';
+import { effectiveTab } from '@/lib/ui/tab';
 import { CUSTOM_BASE_ID, readUrlState, writeUrlState } from '@/lib/ui/url-state';
 
 function idOf(it: ScoredItem): string {
@@ -51,14 +54,25 @@ export default function Dashboard({ lang: initialLang = DEFAULT_LANG }: { lang?:
   // Cambiar de idioma navega a la ruta espejo, conservando el estado (va en la query).
   function switchLang(next: Lang) {
     if (next === lang) return;
-    window.location.assign((next === 'gl' ? '/gl/' : '/') + window.location.search);
+    window.location.assign(withBase(next === 'gl' ? '/gl/' : '/') + window.location.search);
   }
   const [modo, setModo] = useState<Modo>(initial.modo);
   const [requierePmr, setRequierePmr] = useState(initial.requierePmr);
   const [maxViajeMin, setMaxViajeMin] = useState(initial.maxViajeMin);
   const [pesos, setPesos] = useState<Pesos>(initial.pesos);
   const [rutaPref, setRutaPref] = useState<RutaPref>(initial.rutaPref);
-  const [tab, setTab] = useState<Tab>(initial.tab);
+  // Pestaña elegida a mano; sin elección, la lista sigue al veredicto (effectiveTab).
+  const [tab, setTab] = useState<Tab | undefined>(initial.tab);
+  // Ajustes finos (pesos y ruta ideal) plegados por defecto para que el consejo sea lo
+  // primero. Si el enlace ya trae ajustes propios, se abren para que se vean.
+  const [settingsOpen, setSettingsOpen] = useState(
+    () =>
+      (Object.keys(DEFAULT_PESOS) as (keyof Pesos)[]).some(
+        (k) => initial.pesos[k] !== DEFAULT_PESOS[k],
+      ) ||
+      initial.rutaPref.kmObjetivo !== DEFAULT_RUTA_PREF.kmObjetivo ||
+      initial.rutaPref.desnivelObjetivo !== DEFAULT_RUTA_PREF.desnivelObjetivo,
+  );
   const [mapMetric, setMapMetric] = useState<MapMetric>('score');
   const [activeId, setActiveId] = useState<string | null>(null);
   const [date] = useState(() => new Date());
@@ -88,7 +102,7 @@ export default function Dashboard({ lang: initialLang = DEFAULT_LANG }: { lang?:
       maxViajeMin,
       pesos,
       rutaPref,
-      tab,
+      ...(tab !== undefined ? { tab } : {}),
     });
   }, [baseId, customBase, modo, requierePmr, maxViajeMin, pesos, rutaPref, tab]);
 
@@ -157,8 +171,21 @@ export default function Dashboard({ lang: initialLang = DEFAULT_LANG }: { lang?:
   const basesForSelect: Base[] =
     base?.id === CUSTOM_BASE_ID ? [...(data?.bases ?? []), base] : (data?.bases ?? []);
 
+  // Previsión del día. La ingesta puede llegar tarde: mientras `latest` no es de hoy
+  // (fecha en Europe/Madrid, como la escribe la ingesta), se usa la de «mañana» de la
+  // ingesta anterior, que sí es de hoy. Si tampoco, se enseña la antigua con aviso.
+  const todayMadrid = useMemo(
+    () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid' }).format(date),
+    [date],
+  );
+  const latestDate = data ? Object.values(data.forecast)[0]?.fecha : undefined;
+  const nextDate = data?.forecastNext ? Object.values(data.forecastNext)[0]?.fecha : undefined;
+  const forecastPick = pickForecast(todayMadrid, latestDate, nextDate);
+  const forecast =
+    forecastPick === 'early' && data?.forecastNext ? data.forecastNext : data?.forecast;
+
   const result = useMemo(() => {
-    if (!data || !base || !catalogForPlan) return null;
+    if (!data || !base || !catalogForPlan || !forecast) return null;
     const prefs: UserPrefs = {
       baseId: base.id,
       modo,
@@ -172,10 +199,10 @@ export default function Dashboard({ lang: initialLang = DEFAULT_LANG }: { lang?:
       catalog: catalogForPlan,
       base,
       date,
-      forecast: data.forecast,
+      forecast,
       prefs,
     });
-  }, [data, base, catalogForPlan, modo, maxViajeMin, requierePmr, pesos, rutaPref, date]);
+  }, [data, base, catalogForPlan, forecast, modo, maxViajeMin, requierePmr, pesos, rutaPref, date]);
 
   // Recorte a las mejores para no saturar mapa/lista. Memoizado para que la REFERENCIA
   // sea estable entre renders: un .slice() suelto crea un array nuevo en cada render, y
@@ -199,18 +226,11 @@ export default function Dashboard({ lang: initialLang = DEFAULT_LANG }: { lang?:
     );
   }
 
-  const effTab: Tab = modo === 'solo_playa' ? 'playa' : modo === 'solo_ruta' ? 'ruta' : tab;
+  const effTab: Tab = effectiveTab(modo, tab, result.verdict.veredicto);
   const list: ScoredItem[] = effTab === 'playa' ? playasTop : rutasTop;
   const totalEnRango =
     effTab === 'playa' ? result.beaches.ranked.length : result.routes.ranked.length;
   const selected: ScoredItem | undefined = list.find((it) => idOf(it) === activeId) ?? list[0];
-
-  // Frescura del forecast: el bundle servido puede quedarse atrás si la ingesta diaria
-  // falla. Se compara su fecha (Europe/Madrid, como la escribe la ingesta) con hoy para
-  // no vender una meteo caducada como "hoy mejor…".
-  const todayMadrid = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid' }).format(date);
-  const forecastDate = Object.values(data.forecast)[0]?.fecha;
-  const forecastStale = forecastDate !== undefined && forecastDate !== todayMadrid;
 
   return (
     <div className="app">
@@ -222,6 +242,13 @@ export default function Dashboard({ lang: initialLang = DEFAULT_LANG }: { lang?:
           <div className="app-tagline">{dict.tagline}</div>
         </div>
       </header>
+
+      <VerdictCard
+        verdict={result.verdict}
+        dict={dict}
+        freshness={forecastPick}
+        {...(latestDate !== undefined ? { forecastDate: latestDate } : {})}
+      />
 
       <Controls
         bases={basesForSelect}
@@ -240,23 +267,27 @@ export default function Dashboard({ lang: initialLang = DEFAULT_LANG }: { lang?:
         dict={dict}
       />
 
-      <WeightSliders
-        pesos={pesos}
-        onChange={setPesos}
-        onReset={() => setPesos({ ...DEFAULT_PESOS })}
-        dict={dict}
-      />
+      <details
+        className="card settings"
+        open={settingsOpen}
+        onToggle={(e) => setSettingsOpen(e.currentTarget.open)}
+      >
+        <summary>
+          <h2 className="weights-title">{dict.sliders.title}</h2>
+        </summary>
+        <div className="settings-body">
+          <WeightSliders
+            pesos={pesos}
+            onChange={setPesos}
+            onReset={() => setPesos({ ...DEFAULT_PESOS })}
+            dict={dict}
+          />
 
-      {modo !== 'solo_playa' && (
-        <RoutePrefs rutaPref={rutaPref} onChange={setRutaPref} dict={dict} />
-      )}
-
-      <VerdictCard
-        verdict={result.verdict}
-        dict={dict}
-        stale={forecastStale}
-        {...(forecastDate !== undefined ? { forecastDate } : {})}
-      />
+          {modo !== 'solo_playa' && (
+            <RoutePrefs rutaPref={rutaPref} onChange={setRutaPref} dict={dict} />
+          )}
+        </div>
+      </details>
 
       <div className="dashboard">
         <div className="col-map">

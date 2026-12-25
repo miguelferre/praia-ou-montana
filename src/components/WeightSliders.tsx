@@ -21,7 +21,7 @@ export function WeightSliders({ pesos, onChange, onReset, dict }: Props) {
   return (
     <section className="card weights">
       <div className="weights-head">
-        <h2 className="weights-title">{dict.sliders.title}</h2>
+        <p className="muted sliders-hint">{dict.sliders.hint}</p>
         <button className="btn btn-sm" onClick={onReset}>
           {dict.sliders.reset}
         </button>
@@ -42,7 +42,6 @@ export function WeightSliders({ pesos, onChange, onReset, dict }: Props) {
           </div>
         </div>
       ))}
-      <p className="muted sliders-hint">{dict.sliders.hint}</p>
     </section>
   );
 }

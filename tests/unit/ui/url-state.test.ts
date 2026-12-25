@@ -11,7 +11,8 @@ describe('readUrlState — valores por defecto', () => {
     expect(s.maxViajeMin).toBe(90);
     expect(s.pesos).toEqual(DEFAULT_PESOS);
     expect(s.rutaPref).toEqual(DEFAULT_RUTA_PREF);
-    expect(s.tab).toBe('playa');
+    // Sin pestaña explícita queda en automático: la lista sigue al veredicto.
+    expect(s.tab).toBeUndefined();
   });
 });
 
@@ -114,7 +115,11 @@ describe('readUrlState — pestaña', () => {
     expect(readUrlState('?tab=ruta', 'santiago').tab).toBe('ruta');
   });
 
-  it('cualquier otro valor cae a playa', () => {
-    expect(readUrlState('?tab=montana', 'santiago').tab).toBe('playa');
+  it('acepta tab=playa (elección manual aunque el veredicto sea montaña)', () => {
+    expect(readUrlState('?tab=playa', 'santiago').tab).toBe('playa');
+  });
+
+  it('cualquier otro valor deja la pestaña en automático', () => {
+    expect(readUrlState('?tab=montana', 'santiago').tab).toBeUndefined();
   });
 });

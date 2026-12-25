@@ -1,6 +1,7 @@
 import type { z } from 'zod';
 import { BasesSchema, ForecastIndexSchema, PlayasSchema, RutasSchema } from '@/lib/data/schemas';
 import type { Base, ForecastIndex, Playa, Ruta } from '@/lib/core/types';
+import { withBase } from '@/lib/data/base-url';
 
 /**
  * Carga de los bundles estáticos servidos en /data. El JSON lo escribe la ingesta
@@ -14,6 +15,9 @@ export interface AppData {
   playas: Playa[];
   rutas: Ruta[];
   forecast: ForecastIndex;
+  /** Previsión de mañana, generada en la misma ingesta que `forecast`. Sirve de
+   *  previsión de hoy a primera hora, mientras la ingesta del día no ha corrido. */
+  forecastNext?: ForecastIndex;
 }
 
 /**
@@ -35,12 +39,22 @@ async function fetchValidated<T>(url: string, schema: z.ZodTypeAny): Promise<T> 
   return data as T;
 }
 
+/** Bundle opcional: si no existe o no valida, se sigue sin él (nunca rompe la carga). */
+async function fetchOptional<T>(url: string, schema: z.ZodTypeAny): Promise<T | undefined> {
+  try {
+    return await fetchValidated<T>(url, schema);
+  } catch {
+    return undefined;
+  }
+}
+
 export async function loadAppData(): Promise<AppData> {
-  const [bases, playas, rutas, forecast] = await Promise.all([
-    fetchValidated<Base[]>('/data/meta/bases.json', BasesSchema),
-    fetchValidated<Playa[]>('/data/catalog/playas.json', PlayasSchema),
-    fetchValidated<Ruta[]>('/data/catalog/rutas.json', RutasSchema),
-    fetchValidated<ForecastIndex>('/data/forecast/latest.json', ForecastIndexSchema),
+  const [bases, playas, rutas, forecast, forecastNext] = await Promise.all([
+    fetchValidated<Base[]>(withBase('/data/meta/bases.json'), BasesSchema),
+    fetchValidated<Playa[]>(withBase('/data/catalog/playas.json'), PlayasSchema),
+    fetchValidated<Ruta[]>(withBase('/data/catalog/rutas.json'), RutasSchema),
+    fetchValidated<ForecastIndex>(withBase('/data/forecast/latest.json'), ForecastIndexSchema),
+    fetchOptional<ForecastIndex>(withBase('/data/forecast/next.json'), ForecastIndexSchema),
   ]);
-  return { bases, playas, rutas, forecast };
+  return { bases, playas, rutas, forecast, ...(forecastNext ? { forecastNext } : {}) };
 }
