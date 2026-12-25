@@ -1,5 +1,5 @@
 import { BaseSearch } from '@/components/BaseSearch';
-import type { Dict, Lang } from '@/i18n';
+import type { Dict } from '@/i18n';
 import type { GeoPlace } from '@/lib/data/geocode';
 import { DEFAULT_MAX_MIN } from '@/lib/data/travel';
 import { baseTravelHint, type TravelState } from '@/lib/ui/format';
@@ -17,8 +17,6 @@ interface Props {
   onPmr: (v: boolean) => void;
   maxViajeMin: number;
   onMax: (v: number) => void;
-  lang: Lang;
-  onLang: (l: Lang) => void;
   travelState?: TravelState;
   dict: Dict;
 }
@@ -35,8 +33,6 @@ export function Controls(props: Props) {
     onPmr,
     maxViajeMin,
     onMax,
-    lang,
-    onLang,
     travelState = 'idle',
     dict,
   } = props;
@@ -45,22 +41,24 @@ export function Controls(props: Props) {
 
   return (
     <div className="controls">
-      <div className="field">
+      <div className="field field-base">
         <label htmlFor="base">{dict.controls.base}</label>
-        <select id="base" value={baseId} onChange={(e) => onBase(e.target.value)}>
-          {bases.map((b) => (
-            <option key={b.id} value={b.id}>
-              {b.nombre}
-            </option>
-          ))}
-        </select>
-        <BaseSearch onPick={onCustomBase} dict={dict} />
+        <div className="base-row">
+          <select id="base" value={baseId} onChange={(e) => onBase(e.target.value)}>
+            {bases.map((b) => (
+              <option key={b.id} value={b.id}>
+                {b.nombre}
+              </option>
+            ))}
+          </select>
+          <BaseSearch onPick={onCustomBase} dict={dict} />
+        </div>
         {baseId === CUSTOM_BASE_ID && travelHint && (
           <span className="field-hint">{dict.controls[travelHint]}</span>
         )}
       </div>
 
-      <div className="field">
+      <div className="field field-mode">
         <label>{dict.controls.mode}</label>
         <div className="seg" role="group" aria-label={dict.controls.mode}>
           <button aria-pressed={modo === 'auto'} onClick={() => onModo('auto')}>
@@ -94,15 +92,6 @@ export function Controls(props: Props) {
         <input type="checkbox" checked={requierePmr} onChange={(e) => onPmr(e.target.checked)} />
         {dict.controls.pmr}
       </label>
-
-      <div className="seg lang-toggle" role="group" aria-label="idioma">
-        <button aria-pressed={lang === 'es'} onClick={() => onLang('es')}>
-          ES
-        </button>
-        <button aria-pressed={lang === 'gl'} onClick={() => onLang('gl')}>
-          GL
-        </button>
-      </div>
     </div>
   );
 }

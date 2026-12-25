@@ -8,19 +8,28 @@ function why(v: VerdictResult, dict: Dict): ReactNode {
   if (v.veredicto === 'ninguna') return dict.panel.noResults;
 
   const beachBits = beach ? (
-    <>
-      <b>{beach.playa.nombre}</b> ({round(beach.score.total)})
-      {beach.effectiveSunsetIso ? ` · ${dict.card.sunset} ${hhmm(beach.effectiveSunsetIso)}` : ''}
-      {beach.tempAguaC !== undefined ? ` · ${dict.verdict.water} ${round(beach.tempAguaC)}°` : ''}
-      {` · ${beach.travelMin} ${dict.verdict.minCar}`}
-    </>
+    <span className="why-item">
+      <span className="why-name">
+        <b>{beach.playa.nombre}</b> ({round(beach.score.total)})
+      </span>
+      <span className="why-specs">
+        {beach.effectiveSunsetIso ? `${dict.card.sunset} ${hhmm(beach.effectiveSunsetIso)} · ` : ''}
+        {beach.tempAguaC !== undefined ? `${dict.verdict.water} ${round(beach.tempAguaC)}° · ` : ''}
+        {`${beach.travelMin} ${dict.verdict.minCar}`}
+      </span>
+    </span>
   ) : null;
 
   const routeBits = route ? (
-    <>
-      <b>{route.ruta.nombre}</b> ({round(route.score.total)}) · {route.ruta.km} km ·{' '}
-      {route.ruta.desnivelPosM} m {dict.card.elevation} · {route.travelMin} {dict.verdict.minCar}
-    </>
+    <span className="why-item">
+      <span className="why-name">
+        <b>{route.ruta.nombre}</b> ({round(route.score.total)})
+      </span>
+      <span className="why-specs">
+        {route.ruta.km} km · {route.ruta.desnivelPosM} m {dict.card.elevation} · {route.travelMin}{' '}
+        {dict.verdict.minCar}
+      </span>
+    </span>
   ) : null;
 
   if (v.veredicto === 'playa' && beachBits) return beachBits;
@@ -28,9 +37,7 @@ function why(v: VerdictResult, dict: Dict): ReactNode {
   return (
     <>
       {beachBits}
-      <br />
       {routeBits}
-      <br />
       <span className="tie-note">{dict.verdict.tie}</span>
     </>
   );
@@ -83,18 +90,20 @@ export function VerdictCard({
         )}
         <h2 className="verdict-title">{title}</h2>
         <div className="verdict-why">{why(verdict, dict)}</div>
-        {verdict.beach &&
-          verdict.route &&
-          (verdict.veredicto === 'playa' || verdict.veredicto === 'montana') && (
-            <p className="verdict-margin">
-              {dict.verdict.winsBy} {round(Math.abs(verdict.margin))}
+        <div className="verdict-notes">
+          {verdict.beach &&
+            verdict.route &&
+            (verdict.veredicto === 'playa' || verdict.veredicto === 'montana') && (
+              <p className="verdict-margin">
+                {dict.verdict.winsBy} {round(Math.abs(verdict.margin))}
+              </p>
+            )}
+          {verdict.seasonalHandicap > 0 && verdict.beach && verdict.route && (
+            <p className="verdict-handicap">
+              −{verdict.seasonalHandicap} {dict.verdict.handicap}
             </p>
           )}
-        {verdict.seasonalHandicap > 0 && verdict.beach && verdict.route && (
-          <p className="verdict-handicap">
-            −{verdict.seasonalHandicap} {dict.verdict.handicap}
-          </p>
-        )}
+        </div>
       </div>
     </section>
   );

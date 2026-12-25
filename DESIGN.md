@@ -49,10 +49,14 @@ Eje de contraste serif + sans (no dos sans parecidas):
 
 ## Components
 
-- **Veredicto (héroe)**: tarjeta con **tinte de fondo suave** del polo ganador (`--sea-wash`/`--mountain-wash`/`--sun-wash`) sobre un scrim, y el titular en Newsreader. **Sin franja lateral de color** (`border-left` de acento está prohibido). El "Hoxe mellor…" es una entradilla en minúscula, no un eyebrow en mayúsculas. Bajo el desglose puede aparecer, en su caso, el aviso de forecast no actualizado y la desventaja estacional de la playa (reglas legibles, no pesos ocultos).
-- **Marcadores de mapa**: pastilla con el dato elegido (puntuación/agua/sol/viaje); color = la escala de esa métrica (ver Color). Base = estrella ámbar.
+- **Veredicto (héroe)**: tarjeta con **tinte de fondo suave** del polo ganador (`--sea-wash`/`--mountain-wash`/`--sun-wash`) sobre un scrim, y el titular en Newsreader. **Sin franja lateral de color** (`border-left` de acento está prohibido). El "Hoxe mellor…" es una entradilla en minúscula, no un eyebrow en mayúsculas. El destino recomendado va en un cristal con el nombre arriba y los datos debajo; el margen y la desventaja estacional de la playa, en una fila de notas (reglas legibles, no pesos ocultos). Sobre el titular puede aparecer el aviso de previsión no actualizada o calculada el día anterior.
+- **Marcadores de mapa**: pastilla con el dato elegido (puntuación/agua/sol/viaje); color = la escala de esa métrica (ver Color). Base = estrella ámbar. Cuando se pisan, el mejor puntuado queda encima.
 - **Controles de peso**: escala 1–5 con círculos numerados (`RatingControl`), navegable por teclado, con una ⓘ que explica cada factor. Los objetivos de ruta (km/desnivel) son sliders aparte (`RoutePrefs`), visibles solo cuando el modo incluye rutas.
-- **Lista/fichas**: una sola capa. **Nada de tarjetas anidadas**: las estadísticas van en una fila limpia con divisores, no en cajitas dentro de la tarjeta.
+- **Orden de la página**: cabecera (con el conmutador ES/GL a la derecha) → veredicto → barra de controles → ajustes plegados → mapa y panel → metodología. El consejo es lo primero que se ve, también en el móvil.
+- **Barra de controles**: rejilla de tres columnas (base, modo, tiempo de viaje) con las etiquetas arriba y todos los controles a 40 px de alto; en pantallas estrechas pasa a una columna.
+- **Ajustes plegados**: pesos y ruta ideal viven en un `<details>` cerrado por defecto (se abre solo si el enlace trae ajustes propios). Dentro no hay cajas: una sola capa. Metodología usa el mismo plegable.
+- **Panel**: pestañas Playas/Rutas y recuento arriba, a la altura de la barra del mapa; debajo la ficha, la leyenda de color y la lista.
+- **Lista/fichas**: una sola capa. La lista es **una superficie con divisores**, no una tarjeta por fila: puesto, nota y datos. La fila activa se marca con el tinte de acento y el nombre en acento (sin franja lateral). **Nada de tarjetas anidadas**: las estadísticas de la ficha van en una fila limpia de tres columnas con divisores, no en cajitas dentro de la tarjeta.
 - **Etiquetas**: minúscula natural, pequeñas y `--muted`. **Nada de mayúsculas con tracking** como scaffolding en cada sección.
 
 ## Layout & Motion

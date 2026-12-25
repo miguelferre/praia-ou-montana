@@ -66,7 +66,7 @@ function Breakdown({ item, dict }: { item: ScoredItem; dict: Dict }) {
             <span className="bd-bar">
               <span className="bd-fill" style={{ width: `${round(share)}%` }} />
             </span>
-            <span style={{ textAlign: 'right' }}>{round(b.points)}</span>
+            <span className="bd-pts">{round(b.points)}</span>
           </div>
         );
       })}
@@ -87,14 +87,15 @@ export function DestinationCard({
     const p = item.playa;
     return (
       <section className="card detail">
-        <span
-          className="score-badge"
-          style={{ background: scoreColor(item.score.total), float: 'right' }}
-        >
-          {round(item.score.total)}
-        </span>
-        <h3>{p.nombre}</h3>
-        <div className="muted">{p.concello}</div>
+        <header className="detail-head">
+          <div>
+            <h3>{p.nombre}</h3>
+            <div className="muted">{p.concello}</div>
+          </div>
+          <span className="score-badge" style={{ background: scoreColor(item.score.total) }}>
+            {round(item.score.total)}
+          </span>
+        </header>
         <div className="detail-grid">
           <Stat k={dict.card.travel} v={`${item.travelMin} min`} />
           {item.tempAguaC !== undefined && (
@@ -111,7 +112,7 @@ export function DestinationCard({
           )}
         </div>
         <Tides mareas={item.mareas} dict={dict} />
-        <div>
+        <div className="tags">
           {p.acceso === 'ferry' && <span className="tag">🚤 {dict.card.ferryAccess}</span>}{' '}
           {p.banderaAzul && <span className="tag">{dict.card.blueFlag}</span>}{' '}
           {p.pmr && (p.pmr.rampa || p.pmr.sillaAnfibia) && <span className="tag">PMR</span>}{' '}
@@ -136,14 +137,15 @@ export function DestinationCard({
   const r = item.ruta;
   return (
     <section className="card detail">
-      <span
-        className="score-badge"
-        style={{ background: scoreColor(item.score.total), float: 'right' }}
-      >
-        {round(item.score.total)}
-      </span>
-      <h3>{r.nombre}</h3>
-      <div className="muted">{r.concello}</div>
+      <header className="detail-head">
+        <div>
+          <h3>{r.nombre}</h3>
+          <div className="muted">{r.concello}</div>
+        </div>
+        <span className="score-badge" style={{ background: scoreColor(item.score.total) }}>
+          {round(item.score.total)}
+        </span>
+      </header>
       <div className="detail-grid">
         <Stat k={dict.card.travel} v={`${item.travelMin} min`} />
         <Stat k={dict.card.km} v={`${r.km}`} />

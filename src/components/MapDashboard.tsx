@@ -127,6 +127,9 @@ export function MapDashboard(props: Props) {
       el.type = 'button';
       el.className = `marker${isRuta ? ' ruta' : ''}${activeIdRef.current === id ? ' is-active' : ''}`;
       el.style.background = bg;
+      // Las listas llegan ordenadas de mejor a peor: el mejor queda encima cuando los
+      // marcadores se pisan (antes el orden del DOM dejaba encima a los peores).
+      el.style.zIndex = String(Math.max(1, 200 - markersRef.current.length));
       el.textContent = label;
       el.addEventListener('click', (e) => {
         e.stopPropagation();

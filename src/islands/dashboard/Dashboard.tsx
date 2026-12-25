@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Controls } from '@/components/Controls';
 import { DestinationCard } from '@/components/DestinationCard';
 import { Footer } from '@/components/Footer';
-import { DestinationList, type Tab } from '@/components/DestinationList';
+import { DestinationList, PanelTabs, type Tab } from '@/components/DestinationList';
 import { MapDashboard, type MapMetric } from '@/components/MapDashboard';
 import { Methodology } from '@/components/Methodology';
 import { RoutePrefs } from '@/components/RoutePrefs';
@@ -241,6 +241,14 @@ export default function Dashboard({ lang: initialLang = DEFAULT_LANG }: { lang?:
           </h1>
           <div className="app-tagline">{dict.tagline}</div>
         </div>
+        <div className="seg lang-toggle" role="group" aria-label="idioma">
+          <button aria-pressed={lang === 'es'} onClick={() => switchLang('es')}>
+            ES
+          </button>
+          <button aria-pressed={lang === 'gl'} onClick={() => switchLang('gl')}>
+            GL
+          </button>
+        </div>
       </header>
 
       <VerdictCard
@@ -261,8 +269,6 @@ export default function Dashboard({ lang: initialLang = DEFAULT_LANG }: { lang?:
         onPmr={setRequierePmr}
         maxViajeMin={maxViajeMin}
         onMax={setMaxViajeMin}
-        lang={lang}
-        onLang={switchLang}
         travelState={baseId === CUSTOM_BASE_ID ? travelState : 'idle'}
         dict={dict}
       />
@@ -304,11 +310,14 @@ export default function Dashboard({ lang: initialLang = DEFAULT_LANG }: { lang?:
           />
         </div>
         <div className="col-panel">
-          {selected && <DestinationCard item={selected} base={base} dict={dict} />}
-          <div className="panel-bar">
+          <div className="panel-head">
+            {modo === 'auto' && <PanelTabs tab={effTab} onTab={setTab} dict={dict} />}
             {totalEnRango > list.length && (
               <span className="panel-count muted">{`${list.length} / ${totalEnRango}`}</span>
             )}
+          </div>
+          {selected && <DestinationCard item={selected} base={base} dict={dict} />}
+          <div className="panel-bar" hidden={list.length === 0}>
             <span className="score-legend" aria-hidden="true">
               <span className="muted">{dict.panel.scoreLow}</span>
               <span className="score-legend-bar" />
@@ -317,13 +326,11 @@ export default function Dashboard({ lang: initialLang = DEFAULT_LANG }: { lang?:
           </div>
           <DestinationList
             tab={effTab}
-            onTab={setTab}
             playas={playasTop}
             rutas={rutasTop}
             activeId={selected ? idOf(selected) : null}
             onSelect={setActiveId}
             dict={dict}
-            showTabs={modo === 'auto'}
           />
         </div>
       </div>

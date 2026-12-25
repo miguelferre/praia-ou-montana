@@ -4,40 +4,41 @@ import { hhmm, round, scoreColor } from '@/lib/ui/format';
 
 export type Tab = 'playa' | 'ruta';
 
+/** Pestañas Playas / Rutas. Van en la cabecera del panel: mandan sobre la ficha y la lista. */
+export function PanelTabs({ tab, onTab, dict }: { tab: Tab; onTab: (t: Tab) => void; dict: Dict }) {
+  return (
+    <div
+      className="panel-tabs seg"
+      role="group"
+      aria-label={`${dict.panel.beaches} / ${dict.panel.routes}`}
+    >
+      <button aria-pressed={tab === 'playa'} onClick={() => onTab('playa')}>
+        {dict.panel.beaches}
+      </button>
+      <button aria-pressed={tab === 'ruta'} onClick={() => onTab('ruta')}>
+        {dict.panel.routes}
+      </button>
+    </div>
+  );
+}
+
 interface Props {
   tab: Tab;
-  onTab: (t: Tab) => void;
   playas: ScoredPlaya[];
   rutas: ScoredRuta[];
   activeId: string | null;
   onSelect: (id: string) => void;
   dict: Dict;
-  showTabs: boolean;
 }
 
 export function DestinationList(props: Props) {
-  const { tab, onTab, playas, rutas, activeId, onSelect, dict, showTabs } = props;
+  const { tab, playas, rutas, activeId, onSelect, dict } = props;
   const items = tab === 'playa' ? playas : rutas;
 
   return (
     <div>
-      {showTabs && (
-        <div
-          className="panel-tabs seg"
-          role="group"
-          aria-label={`${dict.panel.beaches} / ${dict.panel.routes}`}
-        >
-          <button aria-pressed={tab === 'playa'} onClick={() => onTab('playa')}>
-            {dict.panel.beaches}
-          </button>
-          <button aria-pressed={tab === 'ruta'} onClick={() => onTab('ruta')}>
-            {dict.panel.routes}
-          </button>
-        </div>
-      )}
-
       {items.length === 0 ? (
-        <p className="muted">{dict.panel.noResults}</p>
+        <p className="muted list-empty">{dict.panel.noResults}</p>
       ) : (
         <div className="list">
           {items.map((it, i) =>
@@ -94,8 +95,9 @@ function BeachRow({
       onClick={() => onSelect(item.playa.id)}
       aria-pressed={active}
     >
+      <span className="rank-num">{rank}</span>
       <Badge total={item.score.total} />
-      <span>
+      <span className="dest-text">
         <span className="dest-name">{item.playa.nombre}</span>
         <span className="dest-meta">
           <span>
@@ -113,7 +115,6 @@ function BeachRow({
           )}
         </span>
       </span>
-      <span className="rank-num">#{rank}</span>
     </button>
   );
 }
@@ -137,8 +138,9 @@ function RouteRow({
       onClick={() => onSelect(item.ruta.id)}
       aria-pressed={active}
     >
+      <span className="rank-num">{rank}</span>
       <Badge total={item.score.total} />
-      <span>
+      <span className="dest-text">
         <span className="dest-name">{item.ruta.nombre}</span>
         <span className="dest-meta">
           <span>
@@ -151,7 +153,6 @@ function RouteRow({
           <span>{item.ruta.tipo === 'circular' ? dict.card.circular : dict.card.linear}</span>
         </span>
       </span>
-      <span className="rank-num">#{rank}</span>
     </button>
   );
 }
