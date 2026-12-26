@@ -249,9 +249,6 @@
   stroke-width: 3;
   stroke-linecap: round;
 }
-.s-stop-a {
-  stop-color: var(--sc-sky);
-}
 
 /* ----- Qué aparece en cada estado ----- */
 .s-bank,

@@ -12,7 +12,7 @@ const HALF: Record<Side, string> = {
 /** Dónde cae el sol: en la mitad que gana o, con empate, sobre el corte. */
 const SUN: Record<Side | 'ambas', string> = {
   playa: 'translate(430 232)',
-  montana: 'translate(1096 232)',
+  montana: 'translate(1096 218)',
   ambas: 'translate(821 228)',
 };
 
@@ -116,7 +116,7 @@ export function Scene({ focus, sky }: { focus: SceneFocus; sky: SceneSky }) {
           {cloud('s-cloud s-lone', 'translate(600 150) scale(0.62)')}
           <g className="s-bank">
             {cloud('s-cloud-2', 'translate(20 150) scale(1 0.85)')}
-            {cloud('s-cloud', 'translate(176 166) scale(1.15 0.95)')}
+            {cloud('s-cloud', 'translate(150 166) scale(1.15 0.95)')}
             {cloud('s-cloud-2', 'translate(640 154) scale(1.15 0.95)')}
           </g>
         </>,

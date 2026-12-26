@@ -17,7 +17,8 @@ un ave de aquí: azules de agua, el naranja del pecho y el verde oliva del lique
 La paleta es la del **martín pescador** de la colección de aves de Miguel
 (`aves-paletas.json`, decisión D-028 de MIA), sobre la base fija de la colección. Los doce
 colores llegan en hex y viven en `tokens.css`; todo lo demás se deriva de ellos con
-`color-mix`. Los componentes nunca llevan un color suelto: usan un token.
+`color-mix`. Aparte hay dos grises sin tinte, `--gris-luz` y `--gris-sombra`, solo para la
+mitad apagada del dibujo. Los componentes nunca llevan un color suelto: usan un token.
 
 | Rol                          | Token                               | Valor                |
 | ---------------------------- | ----------------------------------- | -------------------- |

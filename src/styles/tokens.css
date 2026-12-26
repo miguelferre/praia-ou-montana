@@ -1,7 +1,8 @@
 /* Tokens de diseño. Paleta del martín pescador (picapeixe) sobre la base fija de la
    colección de aves de Miguel (`~/.claude/paletas/aves-paletas.json`, D-028 de MIA).
-   Los ocho colores del ave y los cuatro de la base llegan en hex y son la única fuente:
-   todo lo demás se deriva de ellos con `color-mix` en OKLCH. Ver DESIGN.md. */
+   Los ocho colores del ave y los cuatro de la base llegan en hex y son la fuente:
+   lo demás se deriva de ellos con `color-mix`. Aparte, dos grises sin tinte para la
+   mitad apagada del dibujo. Ver DESIGN.md. */
 :root {
   /* Base fija de la colección */
   --papel: #fbfaf6;
