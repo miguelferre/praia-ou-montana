@@ -19,6 +19,10 @@
   --mp-liquen: #847f10;
   --mp-liquen-claro: #eae254;
 
+  /* Grises sin tinte para la mitad del dibujo que pierde */
+  --gris-luz: oklch(96% 0 0);
+  --gris-sombra: oklch(32% 0 0);
+
   /* Superficies: papel de fondo, blanco para lo que se lee y una capa de panel */
   --bg: var(--papel);
   --surface: #fff;

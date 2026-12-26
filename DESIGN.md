@@ -34,7 +34,7 @@ colores llegan en hex y viven en `tokens.css`; todo lo demás se deriva de ellos
 | Monte                        | `--mountain` / `--mp-liquen`        | `#847f10`            |
 
 - **El naranja marca lo recomendado** y nada más: el aro del mejor marcador, el puesto 1
-  de la lista y el halo de la nota del veredicto. El dibujo no lleva naranja.
+  de la lista y el halo de la nota del veredicto. En el dibujo solo aparece en la mitad que gana.
   Sobre papel da 4,2:1: no se usa como texto de cuerpo ni como fondo de texto blanco.
 - **El papel de la base es un blanco cálido**, no un fondo arena. Viene con la paleta que
   pidió Miguel (2026-12-25) y sustituye al blanco frío anterior; la regla contra el
@@ -49,27 +49,28 @@ colores llegan en hex y viven en `tokens.css`; todo lo demás se deriva de ellos
 
 ## El dibujo
 
-`src/components/Scene.tsx` es la marca de la cabecera llevada a formato ancho, en SVG:
-pocas formas planas (cielo, sol, una sierra al fondo, mar en dos tonos del mismo azul,
-arena con su línea de espuma y un monte con el sendero punteado). No lleva figuras ni
-objetos: Miguel pidió un dibujo sencillo, con poco color y sin el pájaro (2026-12-26).
-Es decorativa (`aria-hidden`); el consejo se lee en el titular.
+`src/components/Scene.tsx` es una escena en SVG partida en dos por un corte inclinado con
+una línea de papel. A la izquierda, la playa: cabo con faro, islas, ría con velero y dos
+bateas, arena, sombrilla y toalla. A la derecha, el monte: sierras, valle, árboles, sendero
+punteado, piedras y banderín. Es el primer dibujo a mano sin el martín pescador, que
+Miguel pidió quitar (2026-12-26). Es decorativa (`aria-hidden`); el consejo se lee en el
+titular.
 
-- **El consejo decide qué lado lleva el color** (`data-focus`): con PLAYA el sol está
-  sobre el mar y el monte se apaga hasta el tono de la sierra; con MONTAÑA el sol asoma
-  tras el monte, se marca el sendero y la arena se apaga; con empate, los dos lados a
-  todo color; sin opciones cerca, la escena entera en una sola tinta y sin sol.
-- **Colores**: los de la marca (cielo, melocotón del sol y de la arena, azul ala del
-  mar, liquen del monte). Ningún acento más.
+- **El consejo decide qué mitad lleva el color** (`data-tone` de cada mitad). La que gana
+  va a todo color y tiene el sol. La que pierde va en gris sin tinte (`--gris-luz`,
+  `--gris-sombra`), con poco contraste y sin velero, sombrilla, banderín ni olas. Con
+  empate, las dos en color y el sol sobre el corte. Sin opciones cerca, las dos en gris y
+  sin sol.
 - **La previsión del destino recomendado decide el cielo** (`data-sky`, función pura
   `sceneSky` en `src/lib/ui/scene.ts`): claro, nubes (cubierto ≥ 60 % o lluvia ≥ 30 %) o
-  lluvia (≥ 50 %). Con empate se pinta el cielo más benigno de los dos destinos.
-- **Recorte**: en pantalla ancha se ve entera; con poco ancho se enseña el lado del que
-  habla el consejo (`preserveAspectRatio`). El cielo de arriba es prescindible.
-- **Marca**: `Mark.tsx` y `public/favicon.svg` son el origen del dibujo: cuatro piezas
-  (sol, monte, mar, arena) que se leen a 16 px. `public/img/og.png`
-  es la escena en 1200×630 con el título. Se sacó a mano con Playwright y no hay guion
-  en el repo: si el dibujo cambia, hay que rehacerla.
+  lluvia (≥ 50 %). Nubes y lluvia se pintan en la mitad que gana. Con lluvia no hay sol
+  ni sombrilla.
+- **Recorte**: centrado (`xMidYMax slice`), para que el corte se vea siempre. Por debajo
+  de 560 px cada paisaje se arrima al corte (`.s-shift`) y así faro y cima siguen a la
+  vista. El cielo de arriba es prescindible.
+- **Marca**: `Mark.tsx` y `public/favicon.svg` no cambian (sol, monte, mar, arena).
+  `public/img/og.png` es la escena de empate en 1200×630 con el título. Se saca a mano
+  con Playwright y no hay guion en el repo: si el dibujo cambia, hay que rehacerla.
 - Colores y estados viven en `src/styles/scene.css`, siempre por token.
 
 ## Typography
@@ -123,7 +124,7 @@ Eje de contraste serif + sans (no dos sans parecidas):
   borde sin sacar nada de su caja (sin `100vw`, que desborda con barra de desplazamiento).
   Por encima de 1900 px de ancho el dibujo deja de crecer y queda centrado.
 - Escala de z-index semántica (`--z-sticky/-overlay/-marker`), sin 999.
-- Motion intencional y discreto (`--ease-out`): el sol se desplaza al cambiar el consejo.
+- Motion intencional y discreto (`--ease-out`). El dibujo no se mueve.
   Con `prefers-reduced-motion` no hay transición (`global.css`).
 
 ## Reglas duras (no romper)
