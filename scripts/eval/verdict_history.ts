@@ -5,12 +5,14 @@
  *
  * Escribe data/eval/cases.json y data/eval/coverage.json.
  */
-import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { defaultPrefs } from '@/lib/core/prefs';
 import type { Base, Forecast, ForecastIndex, Playa, Ruta } from '@/lib/core/types';
 import { plan, type Catalog, type Plan } from '@/lib/planner';
+
+import { expandSummary, type ForecastSummary } from './summary';
 
 const ROOT = process.cwd();
 const DESDE = '2026-06-25';
@@ -49,9 +51,9 @@ const rutas = readJson<Ruta[]>('public', 'data', 'catalog', 'rutas.json');
 const bases = readJson<Base[]>('public', 'data', 'meta', 'bases.json');
 const observations = readJson<Observations>('data', 'eval', 'observations.json');
 
-const forecastDir = existsSync(join(ROOT, 'data', 'forecast-archive'))
-  ? join(ROOT, 'data', 'forecast-archive')
-  : join(ROOT, 'public', 'data', 'forecast');
+// El resumen diario guarda todo lo que puntúa (scripts/ingest/forecast_summary.py); las
+// copias completas de más de 30 días se borran, así que la evaluación lee el resumen.
+const forecastDir = join(ROOT, 'data', 'forecast-summary');
 const days = readdirSync(forecastDir)
   .filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f))
   .map((f) => f.slice(0, 10))
@@ -82,9 +84,9 @@ const perDay: unknown[] = [];
 const lines: string[] = [];
 
 for (const day of days) {
-  const forecast = JSON.parse(
-    readFileSync(join(forecastDir, `${day}.json`), 'utf8'),
-  ) as ForecastIndex;
+  const forecast = expandSummary(
+    JSON.parse(readFileSync(join(forecastDir, `${day}.json`), 'utf8')) as ForecastSummary,
+  );
 
   const webIds = new Set<string>();
   const ids = new Set<string>();

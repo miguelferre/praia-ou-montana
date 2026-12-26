@@ -17,7 +17,7 @@ apuntase. Tampoco se mide si los pesos del motor son los correctos.
 ## Unidad y periodo
 
 - Un caso = un día por una base preset (Santiago, Esteiro, Sanxenxo).
-- Días: todos los que tienen fichero en el archivo de previsiones, del 2026-06-25 al
+- Días: todos los que tienen resumen de previsión (`data/forecast-summary/`), del 2026-06-25 al
   2026-12-24. El 25-12 queda fuera: su observación diaria no está cerrada.
 - Preferencias por defecto (`defaultPrefs()`): modo automático, 90 min de viaje máximo,
   pesos por defecto, ruta ideal de 10 km y 400 m.

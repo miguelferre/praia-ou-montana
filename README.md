@@ -25,7 +25,7 @@ Publicada en GitHub Pages: <https://miguelferre.github.io/praia-ou-montana/>. La
 - **Sin backend**: páginas estáticas (Astro) + una isla React (el dashboard de mapa). Los datos se sirven como JSON estático en `public/data/` y los genera la ingesta Python (en producción, vía GitHub Actions; las API keys nunca llegan al cliente). Los tiempos de la base libre se piden a OSRM directamente desde el navegador.
 - **Motor explicable**: cada destino muestra su desglose de puntuación y tú ajustas los pesos con sliders. Ver [`docs/SCORING.md`](docs/SCORING.md).
 - **Previsión siempre del día**: cada ingesta guarda la previsión de hoy y la de mañana. Si a primera hora la ingesta del día aún no ha corrido, la web usa la que se calculó ayer para hoy y lo avisa.
-- **Se mide**: el archivo diario de previsiones (`data/forecast-archive/`) y el registro del consejo permiten comprobar cuánto acierta. Protocolo y resultados en [`docs/EVAL.md`](docs/EVAL.md).
+- **Se mide**: el resumen diario de cada previsión (`data/forecast-summary/`) y el registro del consejo permiten comprobar cuánto acierta. Protocolo y resultados en [`docs/EVAL.md`](docs/EVAL.md).
 - **Modular**: los comparadores de playas y rutas son independientes (no se importan entre sí), listos para escindir una app de solo playas.
 
 ## Documentación

@@ -50,6 +50,7 @@ def generation_hours() -> dict[str, int]:
             "--",
             "public/data/forecast",
             "data/forecast-archive",
+            "data/forecast-summary",
         ],
         cwd=ROOT,
         capture_output=True,

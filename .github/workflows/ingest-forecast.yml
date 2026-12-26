@@ -1,8 +1,10 @@
 name: ingest-forecast
 
 # Predicción diaria (Open-Meteo, sin API key). Escribe public/data/forecast/*
-# (hoy y mañana), archiva la de hoy en data/forecast-archive/, apunta el consejo del
-# día en data/eval/verdict-log.jsonl, lo commitea y publica la web en GitHub Pages.
+# (hoy y mañana), guarda el resumen de la de hoy en data/forecast-summary/ y la copia
+# completa en data/forecast-archive/ (solo los últimos 30 días: las anteriores se
+# borran), apunta el consejo del día en data/eval/verdict-log.jsonl, lo commitea y
+# publica la web en GitHub Pages.
 #
 # GitHub lanza los cron con retraso (en diciembre de 2026, de 6 a 8 horas). Por eso hay
 # dos horas programadas y, sobre todo, por eso se guarda la previsión de mañana: la web
@@ -40,7 +42,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add public/data/forecast data/forecast-archive data/eval/verdict-log.jsonl
+          git add public/data/forecast data/forecast-archive data/forecast-summary data/eval/verdict-log.jsonl
           if git diff --staged --quiet; then
             echo "sin cambios en el forecast"
           else

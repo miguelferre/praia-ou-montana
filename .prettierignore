@@ -16,4 +16,5 @@ __pycache__
 
 # archivo de previsiones y datos de la evaluación (los escribe la ingesta)
 data/forecast-archive/
+data/forecast-summary/
 data/eval/

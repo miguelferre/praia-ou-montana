@@ -9,8 +9,11 @@ playas, y escribe:
 - public/data/forecast/next.json — la de mañana. La web la usa a primera hora, mientras
   la ingesta del día no ha corrido: así nunca enseña la previsión de ayer como si
   fuese de hoy, aunque GitHub lance el cron con horas de retraso.
-- data/forecast-archive/YYYY-MM-DD.json — copia fechada de la de hoy. Es el archivo
-  para evaluar (docs/EVAL.md); vive fuera de public/ para no publicarse con la web.
+- data/forecast-summary/YYYY-MM-DD.json — resumen fechado de la de hoy: los campos que
+  puntúan, sin mareas. Es lo que lee la evaluación (docs/EVAL.md) y se conserva siempre.
+- data/forecast-archive/YYYY-MM-DD.json — copia completa de la de hoy. Solo se guardan
+  los últimos 30 días: las anteriores se borran si su resumen las reproduce
+  (forecast_summary.py). Las dos carpetas viven fuera de public/ y no se publican.
 
 Es la única fuente meteo del MVP (v0). En v1 se añaden MeteoGalicia y AEMET con
 sus keys, manteniendo Open-Meteo como fallback (ver docs/DATA.md).
@@ -23,10 +26,11 @@ from __future__ import annotations
 
 import json
 import sys
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 from common import chunks, make_session
+from forecast_summary import SUMMARY, backfill, prune, write_summary
 
 ROOT = Path(__file__).resolve().parents[2]
 CATALOG = ROOT / "public" / "data" / "catalog"
@@ -230,6 +234,13 @@ def main() -> None:
             json.dumps(tomorrow, ensure_ascii=False, indent=2), encoding="utf-8"
         )
     archive_leftovers()
+    # Resumen del día, resumen de los días que aún no lo tengan y poda de las copias
+    # completas antiguas. La poda no borra un día cuyo resumen falte o no coincida.
+    write_summary(today, SUMMARY)
+    backfill(ARCHIVE, SUMMARY)
+    borrados = prune(ARCHIVE, SUMMARY, date.fromisoformat(fecha))
+    if borrados:
+        print(f"archivo: {len(borrados)} copias completas de más de 30 días borradas")
     print(
         f"OK: {len(rep_by_concello)} concellos -> {len(today)} destinos para {fecha} "
         f"-> forecast/latest.json; {len(tomorrow)} para mañana -> forecast/next.json"
