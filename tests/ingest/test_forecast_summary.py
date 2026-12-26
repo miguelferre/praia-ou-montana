@@ -119,3 +119,18 @@ def test_prune_ignores_files_that_are_not_a_day(tmp_path):
     (archive / "2026-13-45.json").write_text("{}", encoding="utf-8")
     assert prune(archive, folder, date(2026, 12, 25)) == []
     assert len(list(archive.iterdir())) == 2
+
+
+def test_a_broken_old_file_does_not_stop_backfill_and_is_never_pruned(tmp_path, capsys):
+    archive, folder = tmp_path / "archive", tmp_path / "summary"
+    write_full(archive, "2026-10-01")
+    write_full(archive, "2026-10-02")
+    mixed = day("2026-10-01")
+    mixed["ruta-b"]["fecha"] = "2026-09-30"
+    (archive / "2026-10-01.json").write_text(json.dumps(mixed), encoding="utf-8")
+    created = backfill(archive, folder)
+    assert [p.name for p in created] == ["2026-10-02.json"]
+    assert "2026-10-01.json" in capsys.readouterr().err
+    deleted = prune(archive, folder, date(2026, 12, 25))
+    assert [p.name for p in deleted] == ["2026-10-02.json"]
+    assert (archive / "2026-10-01.json").exists()

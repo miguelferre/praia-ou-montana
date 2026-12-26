@@ -24,6 +24,7 @@ Uso (lo llama fetch_forecast.py; a mano, para rellenar y podar sin descargar nad
 from __future__ import annotations
 
 import json
+import sys
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -128,7 +129,12 @@ def backfill(archive: Path, folder: Path) -> list[Path]:
         full = _load(full_path)
         if not full:
             continue
-        created.append(write_summary(full, folder))
+        try:
+            created.append(write_summary(full, folder))
+        except (ValueError, KeyError, TypeError, AttributeError) as err:
+            # Un fichero antiguo defectuoso no para la ingesta del día. Se queda sin
+            # resumen y, por tanto, la poda no lo borra.
+            print(f"AVISO: sin resumen para {full_path.name}: {err}", file=sys.stderr)
     return created
 
 

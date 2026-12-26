@@ -759,6 +759,14 @@ input[type='range'] {
   background: oklch(0.52 0.035 250);
 }
 
+.legend-rest.is-agua {
+  background: var(--mp-claro);
+}
+
+.legend-rest.is-sol {
+  background: var(--mp-melocoton);
+}
+
 .marker {
   display: grid;
   place-items: center;

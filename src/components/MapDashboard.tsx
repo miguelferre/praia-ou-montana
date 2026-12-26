@@ -109,6 +109,13 @@ export function MapDashboard(props: Props) {
   const effectiveMetric: MapMetric =
     tab === 'ruta' && (metric === 'agua' || metric === 'sol') ? 'score' : metric;
   const count = tab === 'playa' ? playas.length : rutas.length;
+  // En agua y ocaso los puntos llevan la escala del dato: el de la leyenda, también.
+  const restScale =
+    tab === 'playa' && effectiveMetric === 'agua'
+      ? ' is-agua'
+      : tab === 'playa' && effectiveMetric === 'sol'
+        ? ' is-sol'
+        : '';
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
   const markersRef = useRef<maplibregl.Marker[]>([]);
@@ -310,7 +317,7 @@ export function MapDashboard(props: Props) {
         </span>
         {count > MAP_LABELED && (
           <span>
-            <span className="legend-dot legend-rest" />
+            <span className={`legend-dot legend-rest${restScale}`} />
             {dict.map.legendRest}
           </span>
         )}
