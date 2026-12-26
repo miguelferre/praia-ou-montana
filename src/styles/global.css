@@ -755,7 +755,8 @@ input[type='range'] {
 .legend-rest {
   width: 8px;
   height: 8px;
-  background: oklch(0.6 0.035 250);
+  /* Mismo color que DOT_MARKER (src/lib/ui/format.ts). */
+  background: oklch(0.52 0.035 250);
 }
 
 .marker {

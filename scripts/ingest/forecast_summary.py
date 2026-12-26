@@ -94,7 +94,8 @@ def write_summary(index: dict[str, dict], folder: Path) -> Path:
     folder.mkdir(parents=True, exist_ok=True)
     path = folder / f"{summary['fecha']}.json"
     text = json.dumps(summary, ensure_ascii=False, separators=(",", ":"))
-    path.write_text(text + "\n", encoding="utf-8")
+    # Salto de línea fijo: en Windows no debe escribir CRLF.
+    path.write_text(text + "\n", encoding="utf-8", newline="\n")
     return path
 
 
