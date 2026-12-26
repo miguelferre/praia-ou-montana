@@ -2,9 +2,9 @@ name: ingest-forecast
 
 # Predicción diaria (Open-Meteo, sin API key). Escribe public/data/forecast/*
 # (hoy y mañana), guarda el resumen de la de hoy en data/forecast-summary/ y la copia
-# completa en data/forecast-archive/ (solo los últimos 30 días: las anteriores se
-# borran), apunta el consejo del día en data/eval/verdict-log.jsonl, lo commitea y
-# publica la web en GitHub Pages.
+# completa en data/forecast-archive/ (el borrado de las de más de 30 días está
+# preparado y apagado: PRUNE_OLD_COPIES en fetch_forecast.py), apunta el consejo del
+# día en data/eval/verdict-log.jsonl, lo commitea y publica la web en GitHub Pages.
 #
 # GitHub lanza los cron con retraso (en diciembre de 2026, de 6 a 8 horas). Por eso hay
 # dos horas programadas y, sobre todo, por eso se guarda la previsión de mañana: la web

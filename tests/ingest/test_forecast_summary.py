@@ -134,3 +134,19 @@ def test_a_broken_old_file_does_not_stop_backfill_and_is_never_pruned(tmp_path, 
     deleted = prune(archive, folder, date(2026, 12, 25))
     assert [p.name for p in deleted] == ["2026-10-02.json"]
     assert (archive / "2026-10-01.json").exists()
+
+
+def test_prune_dry_run_lists_without_deleting(tmp_path):
+    archive, folder = tmp_path / "archive", tmp_path / "summary"
+    for fecha in ("2026-10-01", "2026-12-25"):
+        write_full(archive, fecha)
+    backfill(archive, folder)
+    listed = prune(archive, folder, date(2026, 12, 25), dry_run=True)
+    assert [p.name for p in listed] == ["2026-10-01.json"]
+    assert sorted(p.name for p in archive.iterdir()) == ["2026-10-01.json", "2026-12-25.json"]
+
+
+def test_the_daily_ingest_does_not_delete_until_confirmed():
+    import fetch_forecast
+
+    assert fetch_forecast.PRUNE_OLD_COPIES is False

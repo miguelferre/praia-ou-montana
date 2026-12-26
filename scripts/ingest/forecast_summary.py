@@ -7,8 +7,10 @@ campos de `FIELDS` por destino. Este módulo:
 
 - escribe el resumen del día en data/forecast-summary/YYYY-MM-DD.json (unos 50 KB);
 - crea el resumen de los días del archivo que aún no lo tienen;
-- borra las copias completas de más de `KEEP_FULL_DAYS` días, y solo si su resumen
-  reproduce el fichero completo campo a campo (todo menos las mareas).
+- sabe borrar las copias completas de más de `KEEP_FULL_DAYS` días, y solo si su
+  resumen reproduce el fichero completo campo a campo (todo menos las mareas). El
+  borrado está apagado hasta que Miguel lo confirme: la ingesta solo dice qué borraría
+  (`PRUNE_OLD_COPIES` en fetch_forecast.py) y este guion solo borra con `--borrar`.
 
 Formato del resumen: una fila por destino, con los valores en el orden de `campos`.
 Los nulos del final de la fila se omiten (las rutas no tienen datos marinos).
@@ -17,12 +19,14 @@ Los nulos del final de la fila se omiten (las rutas no tienen datos marinos).
      "campos": ["tempMaxC", "precipProb", ...],
      "destinos": {"carnota-area-maior": [14, 93, 1.1, 72, 35, 2, 15.1, 8.5], ...}}
 
-Uso (lo llama fetch_forecast.py; a mano, para rellenar y podar sin descargar nada):
-    python scripts/ingest/forecast_summary.py
+Uso (lo llama fetch_forecast.py; a mano, sin descargar nada):
+    python scripts/ingest/forecast_summary.py            # crea resúmenes y lista lo borrable
+    python scripts/ingest/forecast_summary.py --borrar   # además, borra
 """
 
 from __future__ import annotations
 
+import argparse
 import json
 import sys
 from datetime import date, timedelta
@@ -138,14 +142,21 @@ def backfill(archive: Path, folder: Path) -> list[Path]:
     return created
 
 
-def prune(archive: Path, folder: Path, today: date, keep_days: int = KEEP_FULL_DAYS) -> list[Path]:
-    """Borra las copias completas anteriores a `today - keep_days`.
+def prune(
+    archive: Path,
+    folder: Path,
+    today: date,
+    keep_days: int = KEEP_FULL_DAYS,
+    dry_run: bool = False,
+) -> list[Path]:
+    """Copias completas anteriores a `today - keep_days` que se pueden borrar.
 
-    Un día solo se borra si su resumen reproduce el fichero completo. Si falta el
-    resumen, está roto o no coincide, el fichero se queda. Devuelve los borrados.
+    Un día solo entra si su resumen reproduce el fichero completo. Si falta el
+    resumen, está roto o no coincide, el fichero se queda. Con `dry_run` no se borra
+    nada: solo se devuelve la lista de lo que se borraría.
     """
     limit = today - timedelta(days=keep_days)
-    deleted: list[Path] = []
+    selected: list[Path] = []
     for full_path in sorted(archive.glob(DAY_GLOB)):
         try:
             day = date.fromisoformat(full_path.stem)
@@ -154,15 +165,36 @@ def prune(archive: Path, folder: Path, today: date, keep_days: int = KEEP_FULL_D
         if day >= limit:
             continue
         if summary_matches(folder / full_path.name, full_path):
-            full_path.unlink()
-            deleted.append(full_path)
-    return deleted
+            if not dry_run:
+                full_path.unlink()
+            selected.append(full_path)
+    return selected
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument(
+        "--borrar",
+        action="store_true",
+        help="borra de verdad las copias completas antiguas (sin esto, solo las lista)",
+    )
+    args = parser.parse_args()
     created = backfill(ARCHIVE, SUMMARY)
-    deleted = prune(ARCHIVE, SUMMARY, date.today())
-    print(f"OK: {len(created)} resúmenes creados, {len(deleted)} copias completas borradas")
+    days = sorted(p.stem for p in ARCHIVE.glob(DAY_GLOB))
+    today = date.fromisoformat(days[-1]) if days else date.today()
+    selected = prune(ARCHIVE, SUMMARY, today, dry_run=not args.borrar)
+    size_mb = sum(p.stat().st_size for p in selected if p.exists()) / 1e6
+    print(f"OK: {len(created)} resúmenes creados")
+    if args.borrar:
+        print(f"{len(selected)} copias completas borradas")
+    elif selected:
+        print(
+            f"Se borrarían {len(selected)} copias completas "
+            f"({selected[0].stem} a {selected[-1].stem}, {size_mb:.1f} MB). "
+            "No se ha borrado nada: repite con --borrar."
+        )
+    else:
+        print("No hay copias completas que borrar")
 
 
 if __name__ == "__main__":

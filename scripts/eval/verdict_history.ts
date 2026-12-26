@@ -52,7 +52,7 @@ const bases = readJson<Base[]>('public', 'data', 'meta', 'bases.json');
 const observations = readJson<Observations>('data', 'eval', 'observations.json');
 
 // El resumen diario guarda todo lo que puntúa (scripts/ingest/forecast_summary.py); las
-// copias completas de más de 30 días se borran, así que la evaluación lee el resumen.
+// copias completas de más de 30 días se podrán borrar, así que la evaluación lee el resumen.
 const forecastDir = join(ROOT, 'data', 'forecast-summary');
 const days = readdirSync(forecastDir)
   .filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f))

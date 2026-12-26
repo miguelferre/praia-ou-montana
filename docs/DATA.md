@@ -68,7 +68,7 @@ La curación manual (`data/mapping/curado_*.csv`) es el activo de calidad: marca
 - `forecast/latest.json` — previsión de hoy, diaria.
 - `forecast/next.json` — previsión de mañana, de la misma ingesta. La web la usa cuando `latest.json` todavía es de ayer (GitHub lanza los cron con horas de retraso) y lo avisa.
 
-Fuera de `public/` (no se publica): `data/forecast-summary/YYYY-MM-DD.json`, resumen fechado de cada previsión para evaluar (`docs/EVAL.md`): los campos que puntúan por destino, sin mareas, unos 45 KB al día; `data/forecast-archive/YYYY-MM-DD.json`, copia completa de los últimos 30 días (la ingesta borra las anteriores cuando su resumen las reproduce, `scripts/ingest/forecast_summary.py`); y `data/eval/verdict-log.jsonl`, el consejo emitido en cada ingesta.
+Fuera de `public/` (no se publica): `data/forecast-summary/YYYY-MM-DD.json`, resumen fechado de cada previsión para evaluar (`docs/EVAL.md`): los campos que puntúan por destino, sin mareas, unos 45 KB al día; `data/forecast-archive/YYYY-MM-DD.json`, copia completa de cada día (el borrado de las de más de 30 días, cuando su resumen las reproduce, está preparado en `scripts/ingest/forecast_summary.py` y apagado hasta confirmarlo: `PRUNE_OLD_COPIES`); y `data/eval/verdict-log.jsonl`, el consejo emitido en cada ingesta.
 
 - `meta/bases.json` — bases disponibles.
 

@@ -11,9 +11,10 @@ playas, y escribe:
   fuese de hoy, aunque GitHub lance el cron con horas de retraso.
 - data/forecast-summary/YYYY-MM-DD.json — resumen fechado de la de hoy: los campos que
   puntúan, sin mareas. Es lo que lee la evaluación (docs/EVAL.md) y se conserva siempre.
-- data/forecast-archive/YYYY-MM-DD.json — copia completa de la de hoy. Solo se guardan
-  los últimos 30 días: las anteriores se borran si su resumen las reproduce
-  (forecast_summary.py). Las dos carpetas viven fuera de public/ y no se publican.
+- data/forecast-archive/YYYY-MM-DD.json — copia completa de la de hoy. Está preparado
+  el borrado de las de más de 30 días cuando su resumen las reproduce
+  (forecast_summary.py), pero apagado: ver PRUNE_OLD_COPIES. Las dos carpetas viven
+  fuera de public/ y no se publican.
 
 Es la única fuente meteo del MVP (v0). En v1 se añaden MeteoGalicia y AEMET con
 sus keys, manteniendo Open-Meteo como fallback (ver docs/DATA.md).
@@ -37,6 +38,9 @@ CATALOG = ROOT / "public" / "data" / "catalog"
 OUT = ROOT / "public" / "data" / "forecast"
 ARCHIVE = ROOT / "data" / "forecast-archive"
 DAYS = 2  # hoy y mañana
+# Borrado de las copias completas de más de 30 días. Apagado hasta que Miguel lo
+# confirme (2026-12-26): con False la ingesta solo dice cuántas borraría.
+PRUNE_OLD_COPIES = False
 
 FORECAST_URL = "https://api.open-meteo.com/v1/forecast"
 MARINE_URL = "https://marine-api.open-meteo.com/v1/marine"
@@ -238,9 +242,10 @@ def main() -> None:
     # completas antiguas. La poda no borra un día cuyo resumen falte o no coincida.
     write_summary(today, SUMMARY)
     backfill(ARCHIVE, SUMMARY)
-    borrados = prune(ARCHIVE, SUMMARY, date.fromisoformat(fecha))
-    if borrados:
-        print(f"archivo: {len(borrados)} copias completas de más de 30 días borradas")
+    antiguas = prune(ARCHIVE, SUMMARY, date.fromisoformat(fecha), dry_run=not PRUNE_OLD_COPIES)
+    if antiguas:
+        verbo = "borradas" if PRUNE_OLD_COPIES else "que se borrarían (poda apagada)"
+        print(f"archivo: {len(antiguas)} copias completas de más de 30 días {verbo}")
     print(
         f"OK: {len(rep_by_concello)} concellos -> {len(today)} destinos para {fecha} "
         f"-> forecast/latest.json; {len(tomorrow)} para mañana -> forecast/next.json"
