@@ -8,9 +8,9 @@ campos de `FIELDS` por destino. Este módulo:
 - escribe el resumen del día en data/forecast-summary/YYYY-MM-DD.json (unos 50 KB);
 - crea el resumen de los días del archivo que aún no lo tienen;
 - sabe borrar las copias completas de más de `KEEP_FULL_DAYS` días, y solo si su
-  resumen reproduce el fichero completo campo a campo (todo menos las mareas). El
-  borrado está apagado hasta que Miguel lo confirme: la ingesta solo dice qué borraría
-  (`PRUNE_OLD_COPIES` en fetch_forecast.py) y este guion solo borra con `--borrar`.
+  resumen reproduce el fichero completo campo a campo (todo menos las mareas). La
+  ingesta diaria lo hace sola (`PRUNE_OLD_COPIES` en fetch_forecast.py); este guion,
+  solo con `--borrar`.
 
 Formato del resumen: una fila por destino, con los valores en el orden de `campos`.
 Los nulos del final de la fila se omiten (las rutas no tienen datos marinos).

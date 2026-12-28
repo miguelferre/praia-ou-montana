@@ -146,7 +146,7 @@ def test_prune_dry_run_lists_without_deleting(tmp_path):
     assert sorted(p.name for p in archive.iterdir()) == ["2026-10-01.json", "2026-12-25.json"]
 
 
-def test_the_daily_ingest_does_not_delete_until_confirmed():
+def test_the_daily_ingest_prunes_old_copies():
     import fetch_forecast
 
-    assert fetch_forecast.PRUNE_OLD_COPIES is False
+    assert fetch_forecast.PRUNE_OLD_COPIES is True
